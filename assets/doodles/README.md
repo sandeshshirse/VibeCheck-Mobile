@@ -1,0 +1,2 @@
+# Doodle assets
+school.svg is the editable standalone school illustration. Complete animated/dynamic avatars, school hero, logo, settings, Tribes, Duel and VP illustrations are React Native SVG source in apps/mobile/src/shared/components/*Artwork.tsx. These TSX files are the canonical asset source, not missing standalone SVG files. Font license files remain under apps/mobile/assets/licenses. Verify ownership/licensing of reference-derived illustrations before public release.

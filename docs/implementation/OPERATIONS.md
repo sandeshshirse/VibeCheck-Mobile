@@ -1,0 +1,4 @@
+# Operations and release plan
+Keep development and production separate. Build CI validates mobile typecheck/web export, source inventory and pure domain policies. Add emulator integration tests and real-device workflows once corresponding code exists.
+Before release: pagination/read budgets, bounded listeners, notifications deduplication, structured redacted logs, crash alerts, failed job retries, backup/restore drill, account deletion completion tracking, rollback-compatible schemas and staged builds. Budget alerts do not enforce a hard spending cap.
+Firestore is the initial database recommendation from the TRD; scaling decisions must be based on query/read cost and measured activity. Cloud Storage and deploying Functions require Blaze billing under current Firebase requirements; older free-plan claims in the supplied docs must not be relied upon.

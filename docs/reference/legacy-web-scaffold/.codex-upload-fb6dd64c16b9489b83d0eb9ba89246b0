@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A verified user in the VibeCheck ecosystem",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "realName": { "type": "string" },
+        "username": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "tags": { "type": "array" },
+        "referralCount": { "type": "number" },
+        "approved": { "type": "boolean" },
+        "approvedAt": { "type": "string", "format": "date-time" },
+        "phone": { "type": "string" },
+        "bio": { "type": "string" }
+      },
+      "required": ["uid", "email", "realName", "username", "approved"]
+    },
+    "PendingUser": {
+      "title": "Pending User",
+      "description": "A user awaiting identity verification",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "realName": { "type": "string" },
+        "username": { "type": "string" },
+        "idPhotoURL": { "type": "string" },
+        "phone": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "rejected"] },
+        "submittedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "realName", "username", "idPhotoURL", "status"]
+    },
+    "Tag": {
+      "title": "Vibe Tag",
+      "description": "A personality tag used for matching",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "isCustom": { "type": "boolean" },
+        "createdBy": { "type": "string" }
+      }
+    },
+    "Group": {
+      "title": "Tribe Meeting Group",
+      "description": "A group for vibe friends to chat",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "members": { "type": "array" },
+        "type": { "type": "string", "enum": ["public", "private"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string" }
+      }
+    },
+    "Message": {
+      "title": "Chat Message",
+      "description": "A message in a group or global chat",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "isDeleted": { "type": "boolean" }
+      }
+    },
+    "AdminSetting": {
+      "title": "Admin Setting",
+      "description": "Global settings for the college instance",
+      "type": "object",
+      "properties": {
+        "collegeName": { "type": "string" },
+        "globalAnnouncement": { "type": "string" },
+        "reservedUsernames": { "type": "array" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Verified users"
+    },
+    "/pending_users/{userId}": {
+      "schema": "PendingUser",
+      "description": "Users awaiting approval"
+    },
+    "/tags/{tagId}": {
+      "schema": "Tag",
+      "description": "Global vibe tags"
+    },
+    "/groups/{groupId}": {
+      "schema": "Group",
+      "description": "Tribe meeting groups"
+    },
+    "/groups/{groupId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Messages within a group"
+    },
+    "/global_chat/{messageId}": {
+      "schema": "Message",
+      "description": "Global Yap Zone messages"
+    },
+    "/admin_settings/{settingId}": {
+      "schema": "AdminSetting",
+      "description": "Global admin controls"
+    },
+    "/followers/{followId}": {
+      "schema": "object",
+      "description": "Follower relationships between users"
+    },
+    "/admins/{userId}": {
+      "schema": "object",
+      "description": "List of admin users"
+    }
+  }
+}

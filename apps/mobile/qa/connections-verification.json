@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-02T04:06:07.856Z",
+  "status": "passed",
+  "checks": [
+    "Incoming requests, empty mutuals and decline Undo",
+    "Accept atomically removes incoming request and adds mutual friend",
+    "Mutual-only round setup selects category without simulating a live game",
+    "Mutual profile states and combined search/college filters",
+    "Acceptance survives reload without re-seeding accepted requests",
+    "Friend management confirmation, cancellation and synchronized removal",
+    "Incoming empty state and 320/390/768px friends/round layouts",
+    "Failed removal keeps mutual friendship and permits retry",
+    "Failed acceptance leaves incoming request intact",
+    "Legacy requests migrate with stable IDs and no incoming/outgoing overlap",
+    "No browser runtime errors; four accessibility scans pass"
+  ],
+  "backend": "not connected",
+  "nativeDeviceTesting": "not performed"
+}

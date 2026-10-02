@@ -1,0 +1,14 @@
+{
+  "name": "vibecheck",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "setup:mobile": "npm --prefix apps/mobile ci",
+    "web": "npm --prefix apps/mobile run web",
+    "start": "npm --prefix apps/mobile start",
+    "typecheck": "npm --prefix apps/mobile run typecheck",
+    "build:web": "npm --prefix apps/mobile run export:web",
+    "test:domain": "node --test backend/functions/test/*.test.mjs",
+    "verify:package": "python tools/verify_package.py"
+  }
+}

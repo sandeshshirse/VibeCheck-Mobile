@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "checks": [
+    "coverage not strength",
+    "rating save/clear/reload",
+    "save failure retry",
+    "dirty back guard/discard",
+    "four grouped views",
+    "shared tags not percentage",
+    "mini web hidden/double tap",
+    "320px/keyboard",
+    "six axe scans"
+  ],
+  "errors": []
+}

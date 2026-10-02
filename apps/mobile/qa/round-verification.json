@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "checks": [
+    "10-question barrier",
+    "skip denominator",
+    "both prediction directions",
+    "zero denominator",
+    "waiting reload",
+    "failed-write retry",
+    "keyboard",
+    "320px",
+    "axe five screens"
+  ],
+  "errors": []
+}

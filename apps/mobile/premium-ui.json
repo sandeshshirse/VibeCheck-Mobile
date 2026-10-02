@@ -1,0 +1,44 @@
+{
+  "profile": "product-admin",
+  "sourceRoots": [
+    "src",
+    "App.tsx"
+  ],
+  "locale": "en-IN",
+  "canonicalMap": "UX-CONTRACT.md",
+  "requiredCapabilities": [
+    "Form",
+    "Scrollbar",
+    "Toast"
+  ],
+  "ownership": {
+    "Form": "authored",
+    "Scrollbar": "native",
+    "Toast": "authored"
+  },
+  "requiredCommands": [
+    "typecheck",
+    "e2e"
+  ],
+  "commands": {
+    "typecheck": "npm run typecheck",
+    "e2e": "npm run test:ui && npm run test:lab && npm run test:discover && npm run test:connections && npm run test:rounds && npm run test:tribes && npm run test:profile-flow && npm run test:dna-extra && npm run test:duels && npm run test:settings && npm run test:onboarding && npm run test:admin && npm run test:vp && npm run test:branding && npm run test:clubs"
+  },
+  "evidence": {
+    "profileFlow": "qa/verification.json",
+    "dnaFlow": "qa/dna-verification.json",
+    "discoverFlow": "qa/discover-verification.json",
+    "connectionsFlow": "qa/connections-verification.json",
+    "roundFlow": "qa/round-verification.json",
+    "tribesFlow": "qa/tribes-verification.json",
+    "profileFlowUpdate": "qa/profileflow-verification.json",
+    "dnaTools": "qa/dna-extra-verification.json",
+    "expandedDuel": "qa/duel-verification.json",
+    "settingsFlow": "qa/settings-verification.json",
+    "onboarding": "qa/onboarding-verification.json",
+    "admin": "qa/admin-verification.json",
+    "vpControl": "qa/vp-verification.json",
+    "brandingGroups": "qa/branding-verification.json",
+    "clubs": "qa/clubs-verification.json"
+  }
+}

@@ -1,0 +1,17 @@
+node_modules/
+.expo/
+dist/
+lib/
+native-export/
+previews/web/
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*-service-account*.json
+firebase-debug.log
+firestore-debug.log
+test-results/
+playwright-report/
+.DS_Store

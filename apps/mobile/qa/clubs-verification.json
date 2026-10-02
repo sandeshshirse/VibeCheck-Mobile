@@ -1,0 +1,10 @@
+{
+  "studentEntry": true,
+  "vpEntry": true,
+  "backNavigation": true,
+  "keyboard": true,
+  "narrow": true,
+  "reducedMotion": true,
+  "axeViolations": 0,
+  "runtimeErrors": []
+}

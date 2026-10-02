@@ -1,0 +1,31 @@
+# Target data model — specification, not deployed schema
+Use Firebase Auth UID as identity. Keep public profile records separate from private verification records; Firestore rules cannot return just selected fields from a readable document.
+
+| Collection/path | Contents and access |
+|---|---|
+| users/{uid} | Public username, avatar, bio, permitted DNA summary; visibility policy |
+| privateUsers/{uid} | Real name, phone, email; owner and narrowly scoped support use |
+| colleges/{collegeId} | Directory information, creatorUid, VP roster, branding |
+| colleges/{collegeId}/members/{uid} | Server-controlled status/role/permissions |
+| colleges/{collegeId}/enrollments/{requestId} | Owner and scoped reviewing VP; private ID object reference, status and reason |
+| colleges/{collegeId}/tribes/{tribeId} | Topic configuration and membership |
+| .../tribes/{tribeId}/messages/{messageId} | Author, text, timestamps, moderation state; authorised room members |
+| .../tribes/{tribeId}/plans/{planId} | Plan details, attendance, cancelled state |
+| colleges/{collegeId}/dnaCategories/{id} | Versioned category/tag/question definitions |
+| users/{uid}/dnaResponses/{id} | Private answers; versioned test/question IDs |
+| connectionRequests/{requestId} | Participant IDs, pending/accepted/declined/cancelled |
+| connections/{pairId} | Server-approved pair membership |
+| duelSessions/{sessionId} | College, participants, category/question version, state |
+| .../answers/{uid} | Owner writes; opponent sees only after reveal policy |
+| colleges/{collegeId}/announcements/{id} | Draft/published/archived; scoped writer and audience |
+| colleges/{collegeId}/polls/{id} | Options, end time, choice mode and audience |
+| .../votes/{uid} | One server-validated voting record; aggregate policy |
+| colleges/{collegeId}/auditEvents/{id} | Redacted, append-only privileged mutation history |
+| dmThreads/{threadId} | Participant/device routing metadata; no plaintext message body |
+| .../ciphertexts/{messageId} | Protocol envelope and encrypted payload; participants only |
+| users/{uid}/devices/{deviceId} | Push token and public encryption material; secret keys never here |
+| reports/{reportId} | Reporter, target, reason and review state; evidence disclosure policy |
+| deliveryJobs/{jobId} | Server-only retry/idempotency bookkeeping |
+
+Storage layout: verification/{collegeId}/{uid}/{requestId}/id; avatars/{uid}; branding/{collegeId}; tribe-media/{collegeId}/{tribeId}; dm-media/{threadId} encrypted before upload. Use controlled object paths, content-type/size limits, upload validation and no permanent public ID-card URLs.
+Indexes are defined from actual bounded queries. Use cursors and latest-message windows, server timestamps, attachment references, stable IDs and version fields. Decide retention/recovery/deletion policy explicitly before beta. Private phone/ID data never enters generic member exports.

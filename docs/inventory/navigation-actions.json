@@ -1,0 +1,1192 @@
+[
+  {
+    "source": "apps/mobile/src/features/admin-onboarding/screens/AdminScreens.tsx",
+    "line": 337,
+    "owner": "AdminConfirmIDScreen",
+    "operation": "navigate",
+    "target": "AdminIdentity"
+  },
+  {
+    "source": "apps/mobile/src/features/admin-onboarding/screens/AdminScreens.tsx",
+    "line": 434,
+    "owner": "AdminCreateGroupScreen",
+    "operation": "navigate",
+    "target": "AdminBranding"
+  },
+  {
+    "source": "apps/mobile/src/features/admin-onboarding/screens/AdminScreens.tsx",
+    "line": 591,
+    "owner": "AdminBrandingScreen",
+    "operation": "navigate",
+    "target": "AdminBrandPreview"
+  },
+  {
+    "source": "apps/mobile/src/features/admin-onboarding/screens/AdminScreens.tsx",
+    "line": 671,
+    "owner": "AdminBrandPreviewScreen",
+    "operation": "navigate",
+    "target": "AdminMemberPreview"
+  },
+  {
+    "source": "apps/mobile/src/features/admin-onboarding/screens/AdminScreens.tsx",
+    "line": 681,
+    "owner": "AdminBrandPreviewScreen",
+    "operation": "navigate",
+    "target": "AdminBranding"
+  },
+  {
+    "source": "apps/mobile/src/features/admin-onboarding/screens/AdminScreens.tsx",
+    "line": 958,
+    "owner": "AdminMemberPreviewScreen",
+    "operation": "navigate",
+    "target": "VPCommunityDNA"
+  },
+  {
+    "source": "apps/mobile/src/features/admin-onboarding/screens/AdminScreens.tsx",
+    "line": 981,
+    "owner": "AdminMemberPreviewScreen",
+    "operation": "navigate",
+    "target": "Tribes"
+  },
+  {
+    "source": "apps/mobile/src/features/branding/screens/BrandScreens.tsx",
+    "line": 96,
+    "owner": "BrandHomeScreen",
+    "operation": "navigate",
+    "target": "CollegeInfo"
+  },
+  {
+    "source": "apps/mobile/src/features/branding/screens/BrandScreens.tsx",
+    "line": 469,
+    "owner": "BrandPreviewScreen",
+    "operation": "navigate",
+    "target": "BrandSummary"
+  },
+  {
+    "source": "apps/mobile/src/features/branding/screens/BrandScreens.tsx",
+    "line": 495,
+    "owner": "BrandPreviewScreen",
+    "operation": "navigate",
+    "target": "BrandMorePreview"
+  },
+  {
+    "source": "apps/mobile/src/features/branding/screens/BrandScreens.tsx",
+    "line": 543,
+    "owner": "BrandSummaryScreen",
+    "operation": "navigate",
+    "target": "BrandPublish"
+  },
+  {
+    "source": "apps/mobile/src/features/branding/screens/BrandScreens.tsx",
+    "line": 564,
+    "owner": "BrandSummaryScreen",
+    "operation": "navigate",
+    "target": "BrandIdentity"
+  },
+  {
+    "source": "apps/mobile/src/features/branding/screens/BrandScreens.tsx",
+    "line": 568,
+    "owner": "BrandSummaryScreen",
+    "operation": "navigate",
+    "target": "BrandColors"
+  },
+  {
+    "source": "apps/mobile/src/features/branding/screens/BrandScreens.tsx",
+    "line": 641,
+    "owner": "BrandPublishScreen",
+    "operation": "navigate",
+    "target": "BrandPublished"
+  },
+  {
+    "source": "apps/mobile/src/features/branding/screens/BrandScreens.tsx",
+    "line": 661,
+    "owner": "BrandPublishedScreen",
+    "operation": "navigate",
+    "target": "VPDashboard"
+  },
+  {
+    "source": "apps/mobile/src/features/branding/screens/BrandScreens.tsx",
+    "line": 678,
+    "owner": "BrandPublishedScreen",
+    "operation": "navigate",
+    "target": "AdminMemberPreview"
+  },
+  {
+    "source": "apps/mobile/src/features/branding/screens/BrandScreens.tsx",
+    "line": 682,
+    "owner": "BrandPublishedScreen",
+    "operation": "navigate",
+    "target": "GMGroups"
+  },
+  {
+    "source": "apps/mobile/src/features/branding/screens/BrandScreens.tsx",
+    "line": 716,
+    "owner": "CollegeInfoScreen",
+    "operation": "navigate",
+    "target": "BrandHome"
+  },
+  {
+    "source": "apps/mobile/src/features/branding/screens/BrandScreens.tsx",
+    "line": 720,
+    "owner": "CollegeInfoScreen",
+    "operation": "navigate",
+    "target": "GMMembers"
+  },
+  {
+    "source": "apps/mobile/src/features/connections/screens/ConnectionsScreens.tsx",
+    "line": 44,
+    "owner": null,
+    "operation": "navigate",
+    "target": "Friends"
+  },
+  {
+    "source": "apps/mobile/src/features/connections/screens/ConnectionsScreens.tsx",
+    "line": 124,
+    "owner": "RequestsScreen",
+    "operation": "navigate",
+    "target": "Friends"
+  },
+  {
+    "source": "apps/mobile/src/features/connections/screens/ConnectionsScreens.tsx",
+    "line": 156,
+    "owner": "RequestsScreen",
+    "operation": "navigate",
+    "target": "Student"
+  },
+  {
+    "source": "apps/mobile/src/features/connections/screens/ConnectionsScreens.tsx",
+    "line": 210,
+    "owner": "RequestsScreen",
+    "operation": "navigate",
+    "target": "Friends"
+  },
+  {
+    "source": "apps/mobile/src/features/connections/screens/ConnectionsScreens.tsx",
+    "line": 364,
+    "owner": "FriendsScreen",
+    "operation": "navigate",
+    "target": "Student"
+  },
+  {
+    "source": "apps/mobile/src/features/connections/screens/ConnectionsScreens.tsx",
+    "line": 390,
+    "owner": "FriendsScreen",
+    "operation": "navigate",
+    "target": "FriendRound"
+  },
+  {
+    "source": "apps/mobile/src/features/connections/screens/ConnectionsScreens.tsx",
+    "line": 427,
+    "owner": "FriendsScreen",
+    "operation": "navigate",
+    "target": "Requests"
+  },
+  {
+    "source": "apps/mobile/src/features/connections/screens/ConnectionsScreens.tsx",
+    "line": 521,
+    "owner": "FriendRoundScreen",
+    "operation": "navigate",
+    "target": "Requests"
+  },
+  {
+    "source": "apps/mobile/src/features/connections/screens/ConnectionsScreens.tsx",
+    "line": 537,
+    "owner": "FriendRoundScreen",
+    "operation": "navigate",
+    "target": "RoundPlay"
+  },
+  {
+    "source": "apps/mobile/src/features/discovery/screens/DiscoverScreens.tsx",
+    "line": 99,
+    "owner": null,
+    "operation": "navigate",
+    "target": "Requests"
+  },
+  {
+    "source": "apps/mobile/src/features/discovery/screens/DiscoverScreens.tsx",
+    "line": 195,
+    "owner": "DiscoverScreen",
+    "operation": "navigate",
+    "target": "Requests"
+  },
+  {
+    "source": "apps/mobile/src/features/discovery/screens/DiscoverScreens.tsx",
+    "line": 207,
+    "owner": "DiscoverScreen",
+    "operation": "navigate",
+    "target": "Student"
+  },
+  {
+    "source": "apps/mobile/src/features/discovery/screens/DiscoverScreens.tsx",
+    "line": 240,
+    "owner": "DiscoverScreen",
+    "operation": "navigate",
+    "target": "Student"
+  },
+  {
+    "source": "apps/mobile/src/features/discovery/screens/DiscoverScreens.tsx",
+    "line": 353,
+    "owner": "StudentScreen",
+    "operation": "navigate",
+    "target": "FriendRound"
+  },
+  {
+    "source": "apps/mobile/src/features/dna/screens/DNAExtraScreens.tsx",
+    "line": 124,
+    "owner": "DNAOverviewScreen",
+    "operation": "navigate",
+    "target": "ProfileDNA"
+  },
+  {
+    "source": "apps/mobile/src/features/dna/screens/DNAExtraScreens.tsx",
+    "line": 129,
+    "owner": "DNAOverviewScreen",
+    "operation": "navigate",
+    "target": "ExploreTags"
+  },
+  {
+    "source": "apps/mobile/src/features/dna/screens/DNAExtraScreens.tsx",
+    "line": 134,
+    "owner": "DNAOverviewScreen",
+    "operation": "navigate",
+    "target": "DNARings"
+  },
+  {
+    "source": "apps/mobile/src/features/dna/screens/DNAExtraScreens.tsx",
+    "line": 139,
+    "owner": "DNAOverviewScreen",
+    "operation": "navigate",
+    "target": "EditDNA"
+  },
+  {
+    "source": "apps/mobile/src/features/dna/screens/DNAExtraScreens.tsx",
+    "line": 144,
+    "owner": "DNAOverviewScreen",
+    "operation": "navigate",
+    "target": "DNACategoryView"
+  },
+  {
+    "source": "apps/mobile/src/features/dna/screens/DNAExtraScreens.tsx",
+    "line": 149,
+    "owner": "DNAOverviewScreen",
+    "operation": "navigate",
+    "target": "DNAMini"
+  },
+  {
+    "source": "apps/mobile/src/features/dna/screens/DNAExtraScreens.tsx",
+    "line": 316,
+    "owner": "DNACategoryViewScreen",
+    "operation": "navigate",
+    "target": "VPCommunityDNA"
+  },
+  {
+    "source": "apps/mobile/src/features/dna/screens/DNAExtraScreens.tsx",
+    "line": 328,
+    "owner": "DNACategoryViewScreen",
+    "operation": "navigate",
+    "target": "Category"
+  },
+  {
+    "source": "apps/mobile/src/features/dna/screens/DNAExtraScreens.tsx",
+    "line": 365,
+    "owner": "DNACategoryViewScreen",
+    "operation": "navigate",
+    "target": "EditDNA"
+  },
+  {
+    "source": "apps/mobile/src/features/dna/screens/DNAExtraScreens.tsx",
+    "line": 396,
+    "owner": "DNARingsScreen",
+    "operation": "navigate",
+    "target": "Discover"
+  },
+  {
+    "source": "apps/mobile/src/features/dna/screens/DNAExtraScreens.tsx",
+    "line": 452,
+    "owner": "DNARingsScreen",
+    "operation": "navigate",
+    "target": "Student"
+  },
+  {
+    "source": "apps/mobile/src/features/dna/screens/DNAExtraScreens.tsx",
+    "line": 486,
+    "owner": "DNAMiniScreen",
+    "operation": "navigate",
+    "target": "ProfileDNA"
+  },
+  {
+    "source": "apps/mobile/src/features/dna/screens/DNAExtraScreens.tsx",
+    "line": 540,
+    "owner": "DNAMiniScreen",
+    "operation": "navigate",
+    "target": "EditDNA"
+  },
+  {
+    "source": "apps/mobile/src/features/dna/screens/LabScreens.tsx",
+    "line": 259,
+    "owner": "LabScreen",
+    "operation": "navigate",
+    "target": "Categories"
+  },
+  {
+    "source": "apps/mobile/src/features/dna/screens/LabScreens.tsx",
+    "line": 275,
+    "owner": "LabScreen",
+    "operation": "navigate",
+    "target": "Category"
+  },
+  {
+    "source": "apps/mobile/src/features/dna/screens/LabScreens.tsx",
+    "line": 279,
+    "owner": "LabScreen",
+    "operation": "navigate",
+    "target": "Web"
+  },
+  {
+    "source": "apps/mobile/src/features/dna/screens/LabScreens.tsx",
+    "line": 307,
+    "owner": "LabScreen",
+    "operation": "navigate",
+    "target": "Category"
+  },
+  {
+    "source": "apps/mobile/src/features/dna/screens/LabScreens.tsx",
+    "line": 375,
+    "owner": "CategoriesScreen",
+    "operation": "navigate",
+    "target": "Category"
+  },
+  {
+    "source": "apps/mobile/src/features/dna/screens/LabScreens.tsx",
+    "line": 431,
+    "owner": "WebScreen",
+    "operation": "navigate",
+    "target": "Category"
+  },
+  {
+    "source": "apps/mobile/src/features/dna/screens/LabScreens.tsx",
+    "line": 445,
+    "owner": "WebScreen",
+    "operation": "navigate",
+    "target": "Category"
+  },
+  {
+    "source": "apps/mobile/src/features/dna/screens/LabScreens.tsx",
+    "line": 480,
+    "owner": "CategoryScreen",
+    "operation": "navigate",
+    "target": "Questions"
+  },
+  {
+    "source": "apps/mobile/src/features/dna/screens/LabScreens.tsx",
+    "line": 626,
+    "owner": "QuestionsScreen",
+    "operation": "replace",
+    "target": "Result"
+  },
+  {
+    "source": "apps/mobile/src/features/dna/screens/LabScreens.tsx",
+    "line": 803,
+    "owner": "ResultScreen",
+    "operation": "replace",
+    "target": "Questions"
+  },
+  {
+    "source": "apps/mobile/src/features/dna/screens/LabScreens.tsx",
+    "line": 811,
+    "owner": "ResultScreen",
+    "operation": "navigate",
+    "target": "Web"
+  },
+  {
+    "source": "apps/mobile/src/features/duels/screens/DuelScreens.tsx",
+    "line": 172,
+    "owner": "DuelStartScreen",
+    "operation": "navigate",
+    "target": "DuelCategories"
+  },
+  {
+    "source": "apps/mobile/src/features/duels/screens/DuelScreens.tsx",
+    "line": 216,
+    "owner": "DuelStartScreen",
+    "operation": "navigate",
+    "target": "DuelBoard"
+  },
+  {
+    "source": "apps/mobile/src/features/duels/screens/DuelScreens.tsx",
+    "line": 270,
+    "owner": "DuelCategoriesScreen",
+    "operation": "navigate",
+    "target": "DuelOpponents"
+  },
+  {
+    "source": "apps/mobile/src/features/duels/screens/DuelScreens.tsx",
+    "line": 351,
+    "owner": "DuelOpponentsScreen",
+    "operation": "navigate",
+    "target": "DuelLobby"
+  },
+  {
+    "source": "apps/mobile/src/features/duels/screens/DuelScreens.tsx",
+    "line": 410,
+    "owner": "DuelOpponentsScreen",
+    "operation": "navigate",
+    "target": "Requests"
+  },
+  {
+    "source": "apps/mobile/src/features/duels/screens/DuelScreens.tsx",
+    "line": 470,
+    "owner": "DuelLobbyScreen",
+    "operation": "replace",
+    "target": "DuelQuestion"
+  },
+  {
+    "source": "apps/mobile/src/features/duels/screens/DuelScreens.tsx",
+    "line": 669,
+    "owner": "DuelQuestionScreen",
+    "operation": "replace",
+    "target": "DuelReveal"
+  },
+  {
+    "source": "apps/mobile/src/features/duels/screens/DuelScreens.tsx",
+    "line": 1015,
+    "owner": "DuelResultScreen",
+    "operation": "navigate",
+    "target": "DuelReveal"
+  },
+  {
+    "source": "apps/mobile/src/features/duels/screens/DuelScreens.tsx",
+    "line": 1020,
+    "owner": "DuelResultScreen",
+    "operation": "navigate",
+    "target": "Student"
+  },
+  {
+    "source": "apps/mobile/src/features/duels/screens/DuelScreens.tsx",
+    "line": 1024,
+    "owner": "DuelResultScreen",
+    "operation": "navigate",
+    "target": "DuelBoard"
+  },
+  {
+    "source": "apps/mobile/src/features/group-management/screens/GroupScreens.tsx",
+    "line": 99,
+    "owner": "GMGroupsScreen",
+    "operation": "navigate",
+    "target": "GMCreate"
+  },
+  {
+    "source": "apps/mobile/src/features/group-management/screens/GroupScreens.tsx",
+    "line": 103,
+    "owner": "GMGroupsScreen",
+    "operation": "navigate",
+    "target": "Clubs"
+  },
+  {
+    "source": "apps/mobile/src/features/group-management/screens/GroupScreens.tsx",
+    "line": 156,
+    "owner": "GMGroupsScreen",
+    "operation": "navigate",
+    "target": "GMDetail"
+  },
+  {
+    "source": "apps/mobile/src/features/group-management/screens/GroupScreens.tsx",
+    "line": 202,
+    "owner": "GMGroupsScreen",
+    "operation": "navigate",
+    "target": "BrandHome"
+  },
+  {
+    "source": "apps/mobile/src/features/group-management/screens/GroupScreens.tsx",
+    "line": 206,
+    "owner": "GMGroupsScreen",
+    "operation": "navigate",
+    "target": "AdminCreateGroup"
+  },
+  {
+    "source": "apps/mobile/src/features/group-management/screens/GroupScreens.tsx",
+    "line": 210,
+    "owner": "GMGroupsScreen",
+    "operation": "navigate",
+    "target": "CollegeInfo"
+  },
+  {
+    "source": "apps/mobile/src/features/group-management/screens/GroupScreens.tsx",
+    "line": 214,
+    "owner": "GMGroupsScreen",
+    "operation": "navigate",
+    "target": "VPDNA"
+  },
+  {
+    "source": "apps/mobile/src/features/group-management/screens/GroupScreens.tsx",
+    "line": 355,
+    "owner": "GMDetailScreen",
+    "operation": "navigate",
+    "target": "VPComposeAnnouncement"
+  },
+  {
+    "source": "apps/mobile/src/features/group-management/screens/GroupScreens.tsx",
+    "line": 363,
+    "owner": "GMDetailScreen",
+    "operation": "navigate",
+    "target": "VPComposePoll"
+  },
+  {
+    "source": "apps/mobile/src/features/group-management/screens/GroupScreens.tsx",
+    "line": 372,
+    "owner": "GMDetailScreen",
+    "operation": "navigate",
+    "target": "TribeRoom"
+  },
+  {
+    "source": "apps/mobile/src/features/group-management/screens/GroupScreens.tsx",
+    "line": 387,
+    "owner": "GMDetailScreen",
+    "operation": "navigate",
+    "target": "CollegeInfo"
+  },
+  {
+    "source": "apps/mobile/src/features/group-management/screens/GroupScreens.tsx",
+    "line": 423,
+    "owner": "GMMembersScreen",
+    "operation": "navigate",
+    "target": "GMAdd"
+  },
+  {
+    "source": "apps/mobile/src/features/group-management/screens/GroupScreens.tsx",
+    "line": 467,
+    "owner": "GMMembersScreen",
+    "operation": "navigate",
+    "target": "GMPromote"
+  },
+  {
+    "source": "apps/mobile/src/features/group-management/screens/GroupScreens.tsx",
+    "line": 474,
+    "owner": "GMMembersScreen",
+    "operation": "navigate",
+    "target": "GMRemove"
+  },
+  {
+    "source": "apps/mobile/src/features/group-management/screens/GroupScreens.tsx",
+    "line": 528,
+    "owner": "GMAddScreen",
+    "operation": "navigate",
+    "target": "VPSouls"
+  },
+  {
+    "source": "apps/mobile/src/features/group-management/screens/GroupScreens.tsx",
+    "line": 939,
+    "owner": "GMEventsScreen",
+    "operation": "navigate",
+    "target": "GMCreateEvent"
+  },
+  {
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx",
+    "line": 484,
+    "owner": "EntrySignInScreen",
+    "operation": "navigate",
+    "target": "EntryAlternative"
+  },
+  {
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx",
+    "line": 490,
+    "owner": "EntrySignInScreen",
+    "operation": "navigate",
+    "target": "EntryAlternative"
+  },
+  {
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx",
+    "line": 499,
+    "owner": "EntrySignInScreen",
+    "operation": "navigate",
+    "target": "EntryPolicies"
+  },
+  {
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx",
+    "line": 503,
+    "owner": "EntrySignInScreen",
+    "operation": "navigate",
+    "target": "EntryHelp"
+  },
+  {
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx",
+    "line": 748,
+    "owner": "EntryCollegesScreen",
+    "operation": "navigate",
+    "target": "EntryMissingCollege"
+  },
+  {
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx",
+    "line": 974,
+    "owner": "EntryConfirmScreen",
+    "operation": "navigate",
+    "target": "EntryID"
+  },
+  {
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx",
+    "line": 1054,
+    "owner": "EntryPendingScreen",
+    "operation": "navigate",
+    "target": "EntryHelp"
+  },
+  {
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx",
+    "line": 1356,
+    "owner": "EntryProfilePreviewScreen",
+    "operation": "navigate",
+    "target": "EntryProfile"
+  },
+  {
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx",
+    "line": 1425,
+    "owner": "EntryVibeQuestionScreen",
+    "operation": "navigate",
+    "target": "EntryVibeResult"
+  },
+  {
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx",
+    "line": 1563,
+    "owner": "EntryVibeResultScreen",
+    "operation": "navigate",
+    "target": "EntryVibeQuestion"
+  },
+  {
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx",
+    "line": 1567,
+    "owner": "EntryVibeResultScreen",
+    "operation": "navigate",
+    "target": "EntryProfile"
+  },
+  {
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx",
+    "line": 1596,
+    "owner": "EntryHomeScreen",
+    "operation": "navigate",
+    "target": "AdminMemberPreview"
+  },
+  {
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx",
+    "line": 1603,
+    "owner": "EntryHomeScreen",
+    "operation": "navigate",
+    "target": "Clubs"
+  },
+  {
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx",
+    "line": 1608,
+    "owner": "EntryHomeScreen",
+    "operation": "navigate",
+    "target": "Tribes"
+  },
+  {
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx",
+    "line": 1612,
+    "owner": "EntryHomeScreen",
+    "operation": "navigate",
+    "target": "Discover"
+  },
+  {
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx",
+    "line": 1616,
+    "owner": "EntryHomeScreen",
+    "operation": "navigate",
+    "target": "Profile"
+  },
+  {
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx",
+    "line": 1620,
+    "owner": "EntryHomeScreen",
+    "operation": "navigate",
+    "target": "DuelStart"
+  },
+  {
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx",
+    "line": 1624,
+    "owner": "EntryHomeScreen",
+    "operation": "navigate",
+    "target": "Settings"
+  },
+  {
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx",
+    "line": 1667,
+    "owner": "EntryHelpScreen",
+    "operation": "navigate",
+    "target": "EntryPolicies"
+  },
+  {
+    "source": "apps/mobile/src/features/profile/screens/ProfileFlowScreens.tsx",
+    "line": 53,
+    "owner": null,
+    "operation": "navigate",
+    "target": "Lab"
+  },
+  {
+    "source": "apps/mobile/src/features/profile/screens/ProfileFlowScreens.tsx",
+    "line": 61,
+    "owner": null,
+    "operation": "navigate",
+    "target": "DNAOverview"
+  },
+  {
+    "source": "apps/mobile/src/features/profile/screens/ProfileFlowScreens.tsx",
+    "line": 114,
+    "owner": null,
+    "operation": "navigate",
+    "target": "Category"
+  },
+  {
+    "source": "apps/mobile/src/features/profile/screens/ProfileFlowScreens.tsx",
+    "line": 136,
+    "owner": null,
+    "operation": "navigate",
+    "target": "ExploreTags"
+  },
+  {
+    "source": "apps/mobile/src/features/profile/screens/ProfileFlowScreens.tsx",
+    "line": 140,
+    "owner": null,
+    "operation": "navigate",
+    "target": "VibePeek"
+  },
+  {
+    "source": "apps/mobile/src/features/profile/screens/ProfileFlowScreens.tsx",
+    "line": 357,
+    "owner": "ExploreTagsScreen",
+    "operation": "navigate",
+    "target": "Category"
+  },
+  {
+    "source": "apps/mobile/src/features/profile/screens/ProfileFlowScreens.tsx",
+    "line": 451,
+    "owner": "ExploreTagsScreen",
+    "operation": "navigate",
+    "target": "Category"
+  },
+  {
+    "source": "apps/mobile/src/features/profile/screens/ProfileScreen.tsx",
+    "line": 355,
+    "owner": "ProfileScreen",
+    "operation": "navigate",
+    "target": "VibePeek"
+  },
+  {
+    "source": "apps/mobile/src/features/profile/screens/ProfileScreen.tsx",
+    "line": 386,
+    "owner": "ProfileScreen",
+    "operation": "navigate",
+    "target": "ProfileDNA"
+  },
+  {
+    "source": "apps/mobile/src/features/profile/screens/ProfileScreen.tsx",
+    "line": 405,
+    "owner": "ProfileScreen",
+    "operation": "navigate",
+    "target": "ExploreTags"
+  },
+  {
+    "source": "apps/mobile/src/features/profile/screens/ProfileScreen.tsx",
+    "line": 424,
+    "owner": "ProfileScreen",
+    "operation": "navigate",
+    "target": "Friends"
+  },
+  {
+    "source": "apps/mobile/src/features/profile/screens/ProfileScreen.tsx",
+    "line": 429,
+    "owner": "ProfileScreen",
+    "operation": "navigate",
+    "target": "DuelStart"
+  },
+  {
+    "source": "apps/mobile/src/features/profile/screens/ProfileScreen.tsx",
+    "line": 724,
+    "owner": "ProfileScreen",
+    "operation": "navigate",
+    "target": "Settings"
+  },
+  {
+    "source": "apps/mobile/src/features/profile/screens/ProfileScreen.tsx",
+    "line": 764,
+    "owner": "ProfileScreen",
+    "operation": "navigate",
+    "target": "Lab"
+  },
+  {
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx",
+    "line": 102,
+    "owner": "SettingsHomeScreen",
+    "operation": "navigate",
+    "target": "SettingsAccount"
+  },
+  {
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx",
+    "line": 270,
+    "owner": "SettingsPrivacyScreen",
+    "operation": "navigate",
+    "target": "SettingsSafety"
+  },
+  {
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx",
+    "line": 278,
+    "owner": "SettingsPrivacyScreen",
+    "operation": "navigate",
+    "target": "SettingsInfo"
+  },
+  {
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx",
+    "line": 284,
+    "owner": "SettingsPrivacyScreen",
+    "operation": "navigate",
+    "target": "SettingsData"
+  },
+  {
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx",
+    "line": 367,
+    "owner": "SettingsNotificationsScreen",
+    "operation": "navigate",
+    "target": "SettingsQuiet"
+  },
+  {
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx",
+    "line": 374,
+    "owner": "SettingsNotificationsScreen",
+    "operation": "navigate",
+    "target": "SettingsInfo"
+  },
+  {
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx",
+    "line": 522,
+    "owner": "SettingsLabScreen",
+    "operation": "navigate",
+    "target": "SettingsInsights"
+  },
+  {
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx",
+    "line": 530,
+    "owner": "SettingsLabScreen",
+    "operation": "navigate",
+    "target": "SettingsRetake"
+  },
+  {
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx",
+    "line": 603,
+    "owner": "SettingsInsightsScreen",
+    "operation": "navigate",
+    "target": "EditDNA"
+  },
+  {
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx",
+    "line": 621,
+    "owner": "SettingsRetakeScreen",
+    "operation": "navigate",
+    "target": "Questions"
+  },
+  {
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx",
+    "line": 796,
+    "owner": "SettingsTribesScreen",
+    "operation": "navigate",
+    "target": "SettingsInfo"
+  },
+  {
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx",
+    "line": 803,
+    "owner": "SettingsTribesScreen",
+    "operation": "navigate",
+    "target": "TribeRoom"
+  },
+  {
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx",
+    "line": 817,
+    "owner": "SettingsTribesScreen",
+    "operation": "push",
+    "target": "SettingsTribes"
+  },
+  {
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx",
+    "line": 1032,
+    "owner": "SettingsAccountScreen",
+    "operation": "navigate",
+    "target": "Profile"
+  },
+  {
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx",
+    "line": 1039,
+    "owner": "SettingsAccountScreen",
+    "operation": "navigate",
+    "target": "SettingsInfo"
+  },
+  {
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx",
+    "line": 1052,
+    "owner": "SettingsAccountScreen",
+    "operation": "navigate",
+    "target": "SettingsInfo"
+  },
+  {
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx",
+    "line": 1058,
+    "owner": "SettingsAccountScreen",
+    "operation": "navigate",
+    "target": "SettingsData"
+  },
+  {
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx",
+    "line": 1065,
+    "owner": "SettingsAccountScreen",
+    "operation": "navigate",
+    "target": "SettingsInfo"
+  },
+  {
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx",
+    "line": 1163,
+    "owner": "SettingsAppearanceScreen",
+    "operation": "navigate",
+    "target": "SettingsAbout"
+  },
+  {
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx",
+    "line": 1189,
+    "owner": "SettingsWellbeingScreen",
+    "operation": "navigate",
+    "target": "SettingsQuiet"
+  },
+  {
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx",
+    "line": 1347,
+    "owner": "SettingsDataScreen",
+    "operation": "navigate",
+    "target": "SettingsPermissions"
+  },
+  {
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx",
+    "line": 1353,
+    "owner": "SettingsDataScreen",
+    "operation": "navigate",
+    "target": "SettingsInfo"
+  },
+  {
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx",
+    "line": 1449,
+    "owner": "SettingsSupportScreen",
+    "operation": "navigate",
+    "target": "SettingsInfo"
+  },
+  {
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx",
+    "line": 1458,
+    "owner": "SettingsSupportScreen",
+    "operation": "navigate",
+    "target": "SettingsInfo"
+  },
+  {
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx",
+    "line": 1466,
+    "owner": "SettingsSupportScreen",
+    "operation": "navigate",
+    "target": "SettingsInfo"
+  },
+  {
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx",
+    "line": 1473,
+    "owner": "SettingsSupportScreen",
+    "operation": "navigate",
+    "target": "SettingsFeedback"
+  },
+  {
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx",
+    "line": 1610,
+    "owner": "SettingsInfoScreen",
+    "operation": "navigate",
+    "target": "SettingsFeedback"
+  },
+  {
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx",
+    "line": 1640,
+    "owner": "SettingsAboutScreen",
+    "operation": "navigate",
+    "target": "SettingsInfo"
+  },
+  {
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx",
+    "line": 1646,
+    "owner": "SettingsAboutScreen",
+    "operation": "navigate",
+    "target": "SettingsInfo"
+  },
+  {
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx",
+    "line": 1651,
+    "owner": "SettingsAboutScreen",
+    "operation": "navigate",
+    "target": "SettingsSupport"
+  },
+  {
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx",
+    "line": 1745,
+    "owner": "SettingsDangerScreen",
+    "operation": "navigate",
+    "target": "SettingsInfo"
+  },
+  {
+    "source": "apps/mobile/src/features/tribes/screens/TribeScreens.tsx",
+    "line": 50,
+    "owner": null,
+    "operation": "navigate",
+    "target": "TribePlan"
+  },
+  {
+    "source": "apps/mobile/src/features/tribes/screens/TribeScreens.tsx",
+    "line": 151,
+    "owner": "TribesScreen",
+    "operation": "navigate",
+    "target": "TribeRoom"
+  },
+  {
+    "source": "apps/mobile/src/features/tribes/screens/TribeScreens.tsx",
+    "line": 276,
+    "owner": "TribeRoomScreen",
+    "operation": "navigate",
+    "target": "CreateTribePlan"
+  },
+  {
+    "source": "apps/mobile/src/features/tribes/screens/TribeScreens.tsx",
+    "line": 401,
+    "owner": "TribeRoomScreen",
+    "operation": "navigate",
+    "target": "CreateTribePlan"
+  },
+  {
+    "source": "apps/mobile/src/features/tribes/screens/TribeScreens.tsx",
+    "line": 453,
+    "owner": "CreateTribePlanScreen",
+    "operation": "replace",
+    "target": "TribePlan"
+  },
+  {
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx",
+    "line": 163,
+    "owner": "VPDashboardScreen",
+    "operation": "navigate",
+    "target": "VPQuick"
+  },
+  {
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx",
+    "line": 265,
+    "owner": "VPSoulsScreen",
+    "operation": "navigate",
+    "target": "VPSoul"
+  },
+  {
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx",
+    "line": 318,
+    "owner": "VPSoulScreen",
+    "operation": "navigate",
+    "target": "VPSouls"
+  },
+  {
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx",
+    "line": 581,
+    "owner": "VPManageScreen",
+    "operation": "navigate",
+    "target": "VPAccess"
+  },
+  {
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx",
+    "line": 686,
+    "owner": "VPAnnouncementsScreen",
+    "operation": "navigate",
+    "target": "VPComposeAnnouncement"
+  },
+  {
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx",
+    "line": 905,
+    "owner": "VPPollsScreen",
+    "operation": "navigate",
+    "target": "VPComposePoll"
+  },
+  {
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx",
+    "line": 932,
+    "owner": "VPPollsScreen",
+    "operation": "navigate",
+    "target": "VPPoll"
+  },
+  {
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx",
+    "line": 1197,
+    "owner": "VPPollScreen",
+    "operation": "navigate",
+    "target": "VPPolls"
+  },
+  {
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx",
+    "line": 1278,
+    "owner": "VPAnalyticsScreen",
+    "operation": "navigate",
+    "target": "VPActivity"
+  },
+  {
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx",
+    "line": 1282,
+    "owner": "VPAnalyticsScreen",
+    "operation": "navigate",
+    "target": "VPExport"
+  },
+  {
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx",
+    "line": 1684,
+    "owner": "VPAccountScreen",
+    "operation": "navigate",
+    "target": "VPHelp"
+  },
+  {
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx",
+    "line": 1705,
+    "owner": "VPHelpScreen",
+    "operation": "navigate",
+    "target": "VPPrivacy"
+  },
+  {
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx",
+    "line": 1709,
+    "owner": "VPHelpScreen",
+    "operation": "navigate",
+    "target": "VPSettings"
+  },
+  {
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx",
+    "line": 1729,
+    "owner": "VPLogoutScreen",
+    "operation": "navigate",
+    "target": "VPDashboard"
+  },
+  {
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx",
+    "line": 1756,
+    "owner": "VPDNAScreen",
+    "operation": "navigate",
+    "target": "VPCreateDNA"
+  },
+  {
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx",
+    "line": 1804,
+    "owner": "VPDNAScreen",
+    "operation": "navigate",
+    "target": "VPCommunityDNA"
+  },
+  {
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx",
+    "line": 1808,
+    "owner": "VPDNAScreen",
+    "operation": "navigate",
+    "target": "AdminTags"
+  },
+  {
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx",
+    "line": 2044,
+    "owner": "VPCommunityDNAScreen",
+    "operation": "navigate",
+    "target": "VPCommunityCategory"
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "typecheck": "passed",
+  "webExport": "passed",
+  "strictUIAudit": "passed; zero findings",
+  "existingUiSuites": 14,
+  "existingUiSuitesPassed": 14,
+  "clubsChecks": {
+    "studentEntry": true,
+    "vpEntry": true,
+    "backNavigation": true,
+    "keyboard": true,
+    "narrow": true,
+    "reducedMotion": true,
+    "axeViolations": 0,
+    "runtimeErrors": []
+  },
+  "domainPolicies": "10 tests passed",
+  "nativeDeviceBuild": "not run",
+  "firebaseEmulators": "not run",
+  "backendHandlers": "not implemented",
+  "e2ee": "not implemented",
+  "screenExports": 158,
+  "uiEventBindings": 629,
+  "sourceScope": "complete local cumulative snapshot plus restored Clubs placeholder",
+  "dependencyInstall": "used existing dependency cache; clean npm ci on target machine pending"
+}

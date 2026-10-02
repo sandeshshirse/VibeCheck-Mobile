@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "checks": [
+    "six topic rooms",
+    "search/clear/no-results",
+    "message post/persistence/retry",
+    "draft navigation",
+    "plan validation/persistence/retry",
+    "join/leave/keyboard",
+    "320px",
+    "reduced motion/manual pause",
+    "five axe scans"
+  ],
+  "errors": []
+}

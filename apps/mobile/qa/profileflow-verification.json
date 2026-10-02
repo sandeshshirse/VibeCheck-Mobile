@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "checks": [
+    "hidden/single tap/double tap/long press/keyboard DNA",
+    "tag save/reload/six cap/failure",
+    "category sheet/Escape/focus",
+    "unsaved guard",
+    "peek identity",
+    "compatibility navigation",
+    "320px",
+    "six axe scans"
+  ],
+  "errors": []
+}

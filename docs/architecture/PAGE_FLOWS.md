@@ -1,0 +1,56 @@
+# Connected page flows
+Exact exported screens: ../inventory/SCREENS.md. Literal navigation actions: ../inventory/navigation-actions.json. Dynamic route maps, reset/goBack, dialogs and provider mutations need runtime verification; the generated action list is not a complete behavioural proof.
+
+```mermaid
+flowchart TD
+ Splash["Splash and creator intro"] --> Role["Choose role"]
+ Role --> SignIn["Google sign-in"]
+ SignIn --> Student["Student: choose college"]
+ SignIn --> VP["VP: verify identity"]
+ Student --> Submit["College email and private ID submission"]
+ Submit --> Pending["Pending review"]
+ Pending --> Decision{"VP decision"}
+ Decision -->|Approve| Profile["Profile and avatar"]
+ Decision -->|Reject| Retry["Reason and resubmission"]
+ Retry --> Submit
+ Profile --> Test["Six-question onboarding"]
+ Test --> Home["Campus home"]
+ VP --> Create["Create and brand group"]
+ Create --> Access["Permissions and VP dashboard"]
+ Access --> Decision
+```
+
+```mermaid
+flowchart TD
+ Home["Student campus home"] --> Tribes["Tribes rooms and plans"]
+ Home --> Discover["Discover people"]
+ Discover --> Requests["Connection requests"]
+ Requests --> Friends["Friends and mutual rounds"]
+ Friends --> DM["Personal encrypted DMs: later"]
+ Home --> Profile["Profile"]
+ Profile --> DNA["DNA graph, categories and edit"]
+ Profile --> Tags["Interest tags and vibe preview"]
+ Home --> Duel["Category, opponent and lobby"]
+ Duel --> Questions["Questions and answer reveal"]
+ Questions --> Results["Compatibility and leaderboard"]
+ Home --> Settings["Privacy, alerts, support and account"]
+ Home --> Clubs["Clubs Coming soon: placeholder"]
+```
+
+```mermaid
+flowchart TD
+ VP["VP dashboard"] --> Review["Pending souls and ID review"]
+ VP --> Groups["Groups and members"]
+ Groups --> Roles["Promote, remove and scoped settings"]
+ VP --> Broadcast["Announcements and poll creation"]
+ VP --> Analytics["College growth and activity"]
+ VP --> DNA["College DNA categories"]
+ VP --> Branding["Logo, identity and theme"]
+ Branding --> Preview["Live branding preview"]
+ Preview --> Publish["Summary and publish"]
+ VP --> Settings["VP preferences and access"]
+ Settings --> Seats["Creator-protected three VP seats"]
+ Groups --> Clubs["Clubs Coming soon: later"]
+```
+
+Canonical interaction contract: Back restores owning page/draft; Cancel discards only after existing confirmation; successful save returns to owning view; validation preserves entered values. Existing app-specific exceptions are in apps/mobile/UX-CONTRACT.md. All remote workflows need loading/empty/error/offline/permission-denied states.

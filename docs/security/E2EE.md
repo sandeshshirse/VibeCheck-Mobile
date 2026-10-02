@@ -1,0 +1,6 @@
+# Personal DM encryption — unresolved implementation gate
+Firebase TLS, at-rest encryption and Security Rules do not provide end-to-end encryption. Select a reviewed, maintained protocol/SDK that supports the chosen React Native runtime and licensing before implementation. No home-made cryptographic protocol.
+
+Decide: asynchronous key exchange/prekeys, forward secrecy, identity verification, multi-device enrollment/revocation, lost-device recovery, encrypted attachments, key backups, message deletion semantics and metadata exposure. Store private keys in platform-secure device storage; never in Firestore, plain AsyncStorage, VP exports or server logs.
+Use Firestore only as candidate ciphertext transport after compatibility/performance evaluation. VP moderation sees only metadata unless a user explicitly submits report evidence; reporting disclosure must be explained. Push payloads must not leak plaintext.
+Acceptance: two real devices communicate offline/online; message replay/ordering and key changes handled; added/revoked device tested; server/VP cannot decrypt; attachments encrypted; recovery design verified. Independent security review is a release prerequisite for an E2EE claim.

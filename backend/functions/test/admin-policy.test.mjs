@@ -1,0 +1,14 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { changeVPs } from '../src/domain/admin-policy.mjs';
+const base={creatorUid:'creator',currentVPs:['creator'],actorUid:'creator',targetUid:'second',operation:'appoint'};
+test('creator can appoint a second VP',()=>assert.deepEqual(changeVPs(base),['creator','second']));
+test('third seat permitted',()=>assert.equal(changeVPs({...base,currentVPs:['creator','a']}).length,3));
+test('fourth seat rejected',()=>assert.throws(()=>changeVPs({...base,currentVPs:['creator','a','b']}),/VP_LIMIT/));
+test('creator cannot be removed',()=>assert.throws(()=>changeVPs({...base,targetUid:'creator',operation:'remove'}),/CREATOR_PROTECTED/));
+test('delegate cannot promote',()=>assert.throws(()=>changeVPs({...base,actorUid:'delegate'}),/CREATOR_ONLY/));
+test('delegate cannot remove creator',()=>assert.throws(()=>changeVPs({...base,actorUid:'delegate',targetUid:'creator',operation:'remove'}),/CREATOR_ONLY/));
+test('repeat appointment is idempotent',()=>assert.deepEqual(changeVPs({...base,currentVPs:['creator','second']}),['creator','second']));
+test('creator removes a delegate',()=>assert.deepEqual(changeVPs({...base,currentVPs:['creator','second'],operation:'remove'}),['creator']));
+test('invalid roster fails closed',()=>assert.throws(()=>changeVPs({...base,currentVPs:['second']}),/INVALID_ROSTER/));
+test('duplicate roster rejected',()=>assert.throws(()=>changeVPs({...base,currentVPs:['creator','creator']}),/INVALID_ROSTER/));

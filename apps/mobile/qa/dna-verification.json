@@ -1,0 +1,17 @@
+{
+  "date": "2026-10-02T04:05:54.706Z",
+  "status": "passed",
+  "checks": [
+    "Search by category/tag and empty-state recovery",
+    "Six-tag cap, swaps and declared interest saving",
+    "Answered question persists and unfinished round resumes",
+    "Skip, completion, recap and Lab progress",
+    "Reload retains tags, level, answers and completion",
+    "320, 390 and 768px layouts without horizontal overflow",
+    "Motion preference shared across screens",
+    "Storage failure preserves category draft and exposes retry",
+    "No browser runtime errors; six accessibility scans pass"
+  ],
+  "nativeDeviceTesting": "not performed",
+  "backend": "not connected"
+}

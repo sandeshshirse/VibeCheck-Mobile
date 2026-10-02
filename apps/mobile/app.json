@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "VibeCheck",
+    "slug": "vibecheck-profile",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {},
+    "web": {
+      "bundler": "metro",
+      "name": "VibeCheck \u00b7 Find your vibe"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Choose an ID or profile image for your VibeCheck preview.",
+          "cameraPermission": "Take a clear photo of your college ID for review.",
+          "microphonePermission": false
+        }
+      ]
+    ]
+  }
+}

@@ -1,0 +1,272 @@
+[
+  {
+    "original": "App.tsx",
+    "packaged": "App.tsx",
+    "original_sha256": "7cb1117fde1086eb909338ccbb4058f7f53c5ccec8687ce375c353134126024c"
+  },
+  {
+    "original": "index.ts",
+    "packaged": "index.ts",
+    "original_sha256": "bd5900c3419fa39727c350ce6192b2ea699a37078d2432094cc84665d5069f06"
+  },
+  {
+    "original": "src/hooks/useProfileSnapshot.ts",
+    "packaged": "src/shared/hooks/useProfileSnapshot.ts",
+    "original_sha256": "a8439c4fcd47ba4b619889c7c560bd7494e18efd90da9ab967baebaad39620f8"
+  },
+  {
+    "original": "src/state/Admin.tsx",
+    "packaged": "src/features/admin-onboarding/state/Admin.tsx",
+    "original_sha256": "fa223d5db6942140ea4c5d09de83716b9a982d41933e06862abcb9c8b06d1aba"
+  },
+  {
+    "original": "src/state/Onboarding.tsx",
+    "packaged": "src/features/onboarding/state/Onboarding.tsx",
+    "original_sha256": "fa99de7b0b091abdfd5db90239c81611ddc5672c9a284ed61b1297f3bd0aadb2"
+  },
+  {
+    "original": "src/state/Connections.tsx",
+    "packaged": "src/features/connections/state/Connections.tsx",
+    "original_sha256": "ca2161e86fbb78c5359fdf960d021f7f47f608a0db5c52d34c1d5d948fde0357"
+  },
+  {
+    "original": "src/state/LabState.tsx",
+    "packaged": "src/features/dna/state/LabState.tsx",
+    "original_sha256": "3b979444a638cacefe0515d4f77428b78659daa4cdaa269d592eb7d0078ac975"
+  },
+  {
+    "original": "src/state/DNADetails.tsx",
+    "packaged": "src/features/dna/state/DNADetails.tsx",
+    "original_sha256": "2527285a971597f71915433049bad72ab8cad40393134483935a1ec1462fdaaf"
+  },
+  {
+    "original": "src/state/CommunityDNA.tsx",
+    "packaged": "src/features/dna/state/CommunityDNA.tsx",
+    "original_sha256": "0633ef8731ca35a2a0fb703400413dfcafeff7ff234943a7dc1f0617c3d09956"
+  },
+  {
+    "original": "src/state/VP.tsx",
+    "packaged": "src/features/vp-control/state/VP.tsx",
+    "original_sha256": "b197253aecdd0988ac92f1b9fe4612d13b28e2007ab66b90252994c2806bc3a4"
+  },
+  {
+    "original": "src/state/Settings.tsx",
+    "packaged": "src/features/settings/state/Settings.tsx",
+    "original_sha256": "43c2d15e4096e31c440673fb55fc6855dba6a03069b3c66695aa892993d0ad8c"
+  },
+  {
+    "original": "src/state/Duels.tsx",
+    "packaged": "src/features/duels/state/Duels.tsx",
+    "original_sha256": "7327d954a059ce40ca2571b575f7e0de9f88abe35002141384c0f22684c805ce"
+  },
+  {
+    "original": "src/state/Tribes.tsx",
+    "packaged": "src/features/tribes/state/Tribes.tsx",
+    "original_sha256": "83abbc18a9c3826108b4be1be45919dc9cf595031cc918b358ed0d168dc1be01"
+  },
+  {
+    "original": "src/components/Artwork.tsx",
+    "packaged": "src/shared/components/Artwork.tsx",
+    "original_sha256": "470743a75972eff4ed4336e8f7bc61e241af4e1699b5b056868ef51dd3cd8050"
+  },
+  {
+    "original": "src/components/AdminUI.tsx",
+    "packaged": "src/shared/components/AdminUI.tsx",
+    "original_sha256": "d9735b3302e5c0c156eb2561441fc4304b6351bdefaf57dcc91beb32858eb8b5"
+  },
+  {
+    "original": "src/components/TribeArtwork.tsx",
+    "packaged": "src/shared/components/TribeArtwork.tsx",
+    "original_sha256": "2e37d1edb1f8cd1c497c52d0d9dfe3b8ea46d1ee1405ca69920493ee4f1e02eb"
+  },
+  {
+    "original": "src/components/SettingsArtwork.tsx",
+    "packaged": "src/shared/components/SettingsArtwork.tsx",
+    "original_sha256": "c20aa1ef1b8377900ab7ab06789274463de04cbeede650eb949cf0aa7e56f685"
+  },
+  {
+    "original": "src/components/VPDirty.tsx",
+    "packaged": "src/shared/components/VPDirty.tsx",
+    "original_sha256": "badb21f7edde712d828a6366f1aff55756e0c39296dd2d3bdd94a0f1c6754a81"
+  },
+  {
+    "original": "src/components/DNACard.tsx",
+    "packaged": "src/shared/components/DNACard.tsx",
+    "original_sha256": "905e87c2542573b9fa65bf5c62c1a01efedfc3846aa599d9db874af7f288b514"
+  },
+  {
+    "original": "src/components/BrandUI.tsx",
+    "packaged": "src/shared/components/BrandUI.tsx",
+    "original_sha256": "388c78b149c0f467d931de2f305175fe14cc06c606ee73a4c738575b623c2422"
+  },
+  {
+    "original": "src/components/SettingsUI.tsx",
+    "packaged": "src/shared/components/SettingsUI.tsx",
+    "original_sha256": "116caa12eb46effc49da3a7f56994d09a8a00b9fcd2ab3ce397947751ce6d56b"
+  },
+  {
+    "original": "src/components/EntryArtwork.tsx",
+    "packaged": "src/shared/components/EntryArtwork.tsx",
+    "original_sha256": "98f47df2597137daf970b3705a875eb3e6be89e4b929d042d03f2d11ac2cf082"
+  },
+  {
+    "original": "src/components/Primitives.tsx",
+    "packaged": "src/shared/components/Primitives.tsx",
+    "original_sha256": "409ef0a678195960c6285198f767084c05ac4966f598b409f213e5e143de5b68"
+  },
+  {
+    "original": "src/components/RelationshipAction.tsx",
+    "packaged": "src/shared/components/RelationshipAction.tsx",
+    "original_sha256": "dceb2d30cbc5ee8afc532493b602b7ee312a68e63258018f658a0af249018fff"
+  },
+  {
+    "original": "src/components/VPNav.tsx",
+    "packaged": "src/shared/components/VPNav.tsx",
+    "original_sha256": "d1d7fa1c1d33612b1c2c45a6f6636e0510c95f565b6906f7e21c849e568894df"
+  },
+  {
+    "original": "src/components/VPArtwork.tsx",
+    "packaged": "src/shared/components/VPArtwork.tsx",
+    "original_sha256": "09aca6a550325be93c9e70fdbd4307abee59f4124d245af47aeafb458cc4d389"
+  },
+  {
+    "original": "src/components/VPUI.tsx",
+    "packaged": "src/shared/components/VPUI.tsx",
+    "original_sha256": "3ec05268d67aa5fa916b5d022d2aa00c0cafed22d35e3fb6bb83067693ccce47"
+  },
+  {
+    "original": "src/components/CampusArtwork.tsx",
+    "packaged": "src/shared/components/CampusArtwork.tsx",
+    "original_sha256": "3d39f5cbab893de03931aea46d7bb600d156f925e0459c0c99aedd00f1bacbb5"
+  },
+  {
+    "original": "src/components/EntryUI.tsx",
+    "packaged": "src/shared/components/EntryUI.tsx",
+    "original_sha256": "07682ea071d1230b9cf5088b4be42cc5225b183c5fe4d9cabcaf76d05517b4a1"
+  },
+  {
+    "original": "src/components/DuelArtwork.tsx",
+    "packaged": "src/shared/components/DuelArtwork.tsx",
+    "original_sha256": "c27ddf3ffca14fc08434e6988f4110ebb4b9ec6f3e67c2499d09d8adbb77d6cb"
+  },
+  {
+    "original": "src/theme/tokens.ts",
+    "packaged": "src/shared/theme/tokens.ts",
+    "original_sha256": "e7bd1da46c81506851e76e47786a1164b9d50e512686ef4ab10618363205785d"
+  },
+  {
+    "original": "src/screens/AdminScreens.tsx",
+    "packaged": "src/features/admin-onboarding/screens/AdminScreens.tsx",
+    "original_sha256": "9712cc0498b7c69e4670d2ffa8973f40f52898bd6bcc2a621156dcc47f00c8e0"
+  },
+  {
+    "original": "src/screens/ProfileScreen.tsx",
+    "packaged": "src/features/profile/screens/ProfileScreen.tsx",
+    "original_sha256": "7afcfaa6ba4a5a4b78c23a1b4b49eb713da59b6e6cad4671a7bcf01169c670a7"
+  },
+  {
+    "original": "src/screens/EntryScreens.tsx",
+    "packaged": "src/features/onboarding/screens/EntryScreens.tsx",
+    "original_sha256": "66096344905e13f4e807b1d4d61956bb48be76fafd4c5a7d7fa1c2b64f006f85"
+  },
+  {
+    "original": "src/screens/BrandScreens.tsx",
+    "packaged": "src/features/branding/screens/BrandScreens.tsx",
+    "original_sha256": "e78a67620a945741f36c4f314110a1d71a88cd4571eae0318d18df0e1e5f8204"
+  },
+  {
+    "original": "src/screens/ProfileFlowScreens.tsx",
+    "packaged": "src/features/profile/screens/ProfileFlowScreens.tsx",
+    "original_sha256": "f767945f2331e6e6d1f503656eb85944a3d10005a3705bfbefa2bfd95764026e"
+  },
+  {
+    "original": "src/screens/DuelScreens.tsx",
+    "packaged": "src/features/duels/screens/DuelScreens.tsx",
+    "original_sha256": "6f2d77cbbecc98fe7f1f0b75ed3a3a60e8ee5cc075bad00107897990468747fd"
+  },
+  {
+    "original": "src/screens/TribeScreens.tsx",
+    "packaged": "src/features/tribes/screens/TribeScreens.tsx",
+    "original_sha256": "93ce1eb966a7b433702ea7c2801e2abce2fd216caf62d6c6af516164da2361cc"
+  },
+  {
+    "original": "src/screens/DNAExtraScreens.tsx",
+    "packaged": "src/features/dna/screens/DNAExtraScreens.tsx",
+    "original_sha256": "02d66c7d6abc0ae1d250fc8a6345a52460cae675df9e41abcfeb947984729328"
+  },
+  {
+    "original": "src/screens/SettingsScreens.tsx",
+    "packaged": "src/features/settings/screens/SettingsScreens.tsx",
+    "original_sha256": "cae310afb7c0ab65798ce79a5faaecc207c75369835461ece3877018f0682703"
+  },
+  {
+    "original": "src/screens/LabScreens.tsx",
+    "packaged": "src/features/dna/screens/LabScreens.tsx",
+    "original_sha256": "2a244a90c977a2fe28b6a337b02c94f7181c1bd2d15f5f4ca85d08d95a4c5fcb"
+  },
+  {
+    "original": "src/screens/GroupScreens.tsx",
+    "packaged": "src/features/group-management/screens/GroupScreens.tsx",
+    "original_sha256": "54b5fd445905f2f175a8ec6b24ede3d8f31e519c417279d426111c89c4b6c41f"
+  },
+  {
+    "original": "src/screens/ConnectionsScreens.tsx",
+    "packaged": "src/features/connections/screens/ConnectionsScreens.tsx",
+    "original_sha256": "f0ce8b7619968290e71b9224b3c3c1fec9947eae281b454292c0247bbb088cce"
+  },
+  {
+    "original": "src/screens/RoundScreens.tsx",
+    "packaged": "src/features/friend-rounds/screens/RoundScreens.tsx",
+    "original_sha256": "a0486e64ace568a0bfad41807982a327e6a8b228e945ea0a5940eec6872ffb6e"
+  },
+  {
+    "original": "src/screens/DiscoverScreens.tsx",
+    "packaged": "src/features/discovery/screens/DiscoverScreens.tsx",
+    "original_sha256": "a4fd026570842030d95f05ff52b74a5f4736f3d96189cc597e5c91f94e1784b4"
+  },
+  {
+    "original": "src/screens/VPScreens.tsx",
+    "packaged": "src/features/vp-control/screens/VPScreens.tsx",
+    "original_sha256": "db6d0866787b3495431b97aeb9a397bed04fb78f16076ed0112e2a6bdc716a5e"
+  },
+  {
+    "original": "src/data/duels.ts",
+    "packaged": "src/features/duels/data/duels.ts",
+    "original_sha256": "9a2de71dd1138b0d66bdcdfd1cbb92154a31ca4c5330710af2a9ec5d71e66400"
+  },
+  {
+    "original": "src/data/onboarding.ts",
+    "packaged": "src/features/onboarding/data/onboarding.ts",
+    "original_sha256": "a70a59e292013ef83ca069a70b2c0bc0dc5ed4b14002a02d5ad33b1bc3885395"
+  },
+  {
+    "original": "src/data/tribes.ts",
+    "packaged": "src/features/tribes/data/tribes.ts",
+    "original_sha256": "7dc469e3a1ae9aa9b60270baa2f64dd4f1e41816e8ed5a02d865d002ffdd7208"
+  },
+  {
+    "original": "src/data/students.ts",
+    "packaged": "src/features/discovery/data/students.ts",
+    "original_sha256": "818331ac9b4353a6948a5dd998fd03d97439f77083e2e38a485ece8573e49b6c"
+  },
+  {
+    "original": "src/data/profile.ts",
+    "packaged": "src/features/profile/data/profile.ts",
+    "original_sha256": "5446ae23de3737613d0daee186c7a3f4a438fbbbb4c139a92546ef9d0a4a5e70"
+  },
+  {
+    "original": "src/data/lab.ts",
+    "packaged": "src/features/dna/data/lab.ts",
+    "original_sha256": "d0fb02291cdee3eb62dbd4c8d14a88d148a8e1e96f72566c8bc3decb97bf761c"
+  },
+  {
+    "original": "src/data/settings.ts",
+    "packaged": "src/features/settings/data/settings.ts",
+    "original_sha256": "1d21d0ece698dddafe103e91f9582823040e871b77263ceb952beadc2d1646f1"
+  },
+  {
+    "original": "src/data/rounds.ts",
+    "packaged": "src/features/friend-rounds/data/rounds.ts",
+    "original_sha256": "bc5438d79f4de4dd60f01cc05373042123b90424cf2dde3ca96803c62f028f76"
+  }
+]

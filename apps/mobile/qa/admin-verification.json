@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "Creator onboarding",
+    "Authentication/email preview",
+    "Private identity session-only",
+    "Actual public logo upload",
+    "Initial delegated permissions",
+    "Connected VP dashboard",
+    "Reload",
+    "WCAG scans"
+  ],
+  "runtimeErrors": []
+}

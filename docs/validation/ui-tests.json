@@ -1,0 +1,86 @@
+[
+  {
+    "test": "ui",
+    "exitCode": 0,
+    "seconds": 10.49,
+    "output": "\n> vibecheck-mobile@0.1.0 test:ui\n> node tests/profile.cjs\n\nPASS Profile automated WCAG A/AA scan\nPASS Modal initial focus and Tab containment\nPASS Empty-name validation preserves draft and focuses field\nPASS Profile edit and avatar persist after reload\nPASS Escape discards edits and restores trigger focus\nPASS Six-tag limit and save\nPASS DNA opens and returns without invented matching calculation\nPASS Motion can be paused\nPASS Edit panel automated accessibility scan\nPASS 320px, 390px and 768px widths; reachable sheet save action\nPASS Storage failure leaves draft editable and retry available\nPASS No browser runtime errors\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm.\n"
+  },
+  {
+    "test": "lab",
+    "exitCode": 0,
+    "seconds": 7.08,
+    "output": "\n> vibecheck-mobile@0.1.0 test:lab\n> node tests/lab.cjs\n\nPASS Search by category/tag and empty-state recovery\nPASS Six-tag cap, swaps and declared interest saving\nPASS Answered question persists and unfinished round resumes\nPASS Skip, completion, recap and Lab progress\nPASS Reload retains tags, level, answers and completion\nPASS 320, 390 and 768px layouts without horizontal overflow\nPASS Motion preference shared across screens\nPASS Storage failure preserves category draft and exposes retry\nPASS No browser runtime errors; six accessibility scans pass\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm.\n"
+  },
+  {
+    "test": "discover",
+    "exitCode": 0,
+    "seconds": 6.96,
+    "output": "\n> vibecheck-mobile@0.1.0 test:discover\n> node tests/discover.cjs\n\nPASS Profile tab opens Discover with four fictional people\nPASS Search, combined college/interest filters and empty-state reset\nPASS DNA is hidden by default; double-tap, long-press and keyboard alternative reveal it\nPASS Student profile, send request and synchronized pending list\nPASS Request survives reload; cancelling returns honest empty state\nPASS Revised collapsed spiderweb also works in DNA Lab\nPASS Discover and student profiles reflow at 320, 390 and 768px\nPASS Shared reduced-motion setting applies to Discover and detail\nPASS Failed request stays unsent with retry available\nPASS No browser runtime errors; Discover/detail/request accessibility scans pass\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm.\n"
+  },
+  {
+    "test": "connections",
+    "exitCode": 0,
+    "seconds": 9.77,
+    "output": "\n> vibecheck-mobile@0.1.0 test:connections\n> node tests/connections.cjs\n\nPASS Incoming requests, empty mutuals and decline Undo\nPASS Accept atomically removes incoming request and adds mutual friend\nPASS Mutual-only round setup selects category without simulating a live game\nPASS Mutual profile states and combined search/college filters\nPASS Acceptance survives reload without re-seeding accepted requests\nPASS Friend management confirmation, cancellation and synchronized removal\nPASS Incoming empty state and 320/390/768px friends/round layouts\nPASS Failed removal keeps mutual friendship and permits retry\nPASS Failed acceptance leaves incoming request intact\nPASS Legacy requests migrate with stable IDs and no incoming/outgoing overlap\nPASS No browser runtime errors; four accessibility scans pass\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm.\n"
+  },
+  {
+    "test": "rounds",
+    "exitCode": 0,
+    "seconds": 10.0,
+    "output": "\n> vibecheck-mobile@0.1.0 test:rounds\n> node tests/rounds.cjs\n\nFriend round UI checks passed\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm.\n"
+  },
+  {
+    "test": "tribes",
+    "exitCode": 0,
+    "seconds": 6.91,
+    "output": "\n> vibecheck-mobile@0.1.0 test:tribes\n> node tests/tribes.cjs\n\nTribes UI checks passed\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm.\n"
+  },
+  {
+    "test": "profile-flow",
+    "exitCode": 0,
+    "seconds": 7.29,
+    "output": "\n> vibecheck-mobile@0.1.0 test:profile-flow\n> node tests/profile-flow.cjs\n\nUpdated profile flow passed\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm.\n"
+  },
+  {
+    "test": "dna-extra",
+    "exitCode": 0,
+    "seconds": 6.64,
+    "output": "\n> vibecheck-mobile@0.1.0 test:dna-extra\n> node tests/dna-extra.cjs\n\nDNA extension checks passed\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm.\n"
+  },
+  {
+    "test": "duels",
+    "exitCode": 0,
+    "seconds": 13.46,
+    "output": "\n> vibecheck-mobile@0.1.0 test:duels\n> node tests/duels.cjs\n\nExpanded Duel checks passed\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm.\n"
+  },
+  {
+    "test": "settings",
+    "exitCode": 0,
+    "seconds": 19.22,
+    "output": "\n> vibecheck-mobile@0.1.0 test:settings\n> node tests/settings.cjs\n\nConnected Settings checks passed\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm.\n"
+  },
+  {
+    "test": "onboarding",
+    "exitCode": 0,
+    "seconds": 18.69,
+    "output": "\n> vibecheck-mobile@0.1.0 test:onboarding\n> node tests/onboarding.cjs\n\nOnboarding checks passed\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm.\n"
+  },
+  {
+    "test": "admin",
+    "exitCode": 0,
+    "seconds": 9.51,
+    "output": "\n> vibecheck-mobile@0.1.0 test:admin\n> node tests/admin.cjs\n\nAdmin onboarding checks passed\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm.\n"
+  },
+  {
+    "test": "vp",
+    "exitCode": 0,
+    "seconds": 31.89,
+    "output": "\n> vibecheck-mobile@0.1.0 test:vp\n> node tests/vp.cjs\n\nVP panel checks passed\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm.\n"
+  },
+  {
+    "test": "branding",
+    "exitCode": 0,
+    "seconds": 21.34,
+    "output": "\n> vibecheck-mobile@0.1.0 test:branding\n> node tests/branding.cjs\n\nBranding and group checks passed\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm.\n"
+  }
+]

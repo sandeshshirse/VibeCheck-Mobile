@@ -1,0 +1,19 @@
+{
+  "checks": [
+    "Student journey",
+    "Expanded creator journey: tests/admin.cjs",
+    "Google preview boundary",
+    "Email and OTP validation",
+    "Actual file selection and removal",
+    "Private ID data excluded from persistence",
+    "Durable write failure/retry",
+    "Pending/rejected/approved resume",
+    "Nine avatars",
+    "Quiz six questions and interrupted resume",
+    "Profile integration",
+    "Student flow remains connected",
+    "Keyboard and 320px",
+    "Accessibility scans"
+  ],
+  "runtimeErrors": []
+}

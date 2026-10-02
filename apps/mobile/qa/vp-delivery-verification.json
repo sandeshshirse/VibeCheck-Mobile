@@ -1,0 +1,41 @@
+{
+  "typecheck": "passed",
+  "webExport": "passed",
+  "nativeExports": {
+    "ios": "compiled",
+    "android": "compiled",
+    "physicalDeviceTests": "not performed"
+  },
+  "priorFlowSuites": [
+    "ui",
+    "lab",
+    "discover",
+    "connections",
+    "rounds",
+    "tribes",
+    "profile-flow",
+    "dna-extra",
+    "duels",
+    "settings",
+    "onboarding"
+  ],
+  "adminOnboarding": "passed",
+  "vpPanel": "passed",
+  "newVPRoutes": 28,
+  "galleryScreenshots": 32,
+  "animationSeconds": 30,
+  "premiumAudit": {
+    "errors": 0,
+    "total": 0,
+    "unresolved": 0,
+    "violations": 0,
+    "warnings": 0
+  },
+  "limitations": [
+    "Local UI preview only",
+    "No production authentication/authorization or ID service",
+    "No actual analytics/votes/push delivery",
+    "End-to-end encryption not implemented",
+    "No admin access to personal messages"
+  ]
+}

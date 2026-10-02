@@ -1,0 +1,45 @@
+const { chromium, expect } = require("@playwright/test");
+const AxeBuilder = require("@axe-core/playwright").default;
+const fs = require("fs");
+const { spawn } = require("child_process");
+const server = spawn("python", ["-m", "http.server", "8107", "--directory", "dist", "--bind", "127.0.0.1"], { stdio: "ignore" });
+(async () => {
+  let browser;
+  try {
+    await new Promise(r => setTimeout(r, 600));
+    browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, headless: true, args: ["--no-sandbox", "--single-process", "--no-zygote", "--disable-gpu", "--disable-software-rasterizer"] });
+    const context = await browser.newContext({ viewport: { width: 390, height: 850 }, reducedMotion: "reduce" });
+    const page = await context.newPage();
+    const errors = [];
+    page.on("pageerror", e => errors.push(e.message));
+    const seed = JSON.parse(fs.readFileSync("qa/vp-seed.json", "utf8"));
+    const entryKey = "vibecheck.entry-preview.v1";
+    const b = name => page.getByRole("button", { name, exact: true });
+    await page.goto("http://127.0.0.1:8107");
+    const student = { ...seed, [entryKey]: JSON.stringify({ ...JSON.parse(seed[entryKey]), role: "student", stage: "EntryHome", approval: "approved", complete: true }) };
+    await page.evaluate(seed => { localStorage.clear(); Object.entries(seed).forEach(([k,v]) => localStorage.setItem(k,v)); }, student);
+    await page.reload();
+    await b("College clubs · Coming soon").click();
+    await expect(page.getByText(/Coming soon! Discover clubs/)).toBeVisible();
+    let result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+    expect(result.violations).toEqual([]);
+    await page.screenshot({ path: "qa/clubs-student.png" });
+    await b("Go back").first().click();
+    await expect(b("Explore topic Tribes")).toBeVisible();
+    await page.evaluate(seed => { localStorage.clear(); Object.entries(seed).forEach(([k,v]) => localStorage.setItem(k,v)); }, seed);
+    await page.reload();
+    await b("Groups tab").click();
+    await b("College clubs · Coming soon").click();
+    await expect(page.getByText(/Coming soon! Discover clubs/)).toBeVisible();
+    result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+    expect(result.violations).toEqual([]);
+    await page.setViewportSize({ width: 320, height: 650 });
+    await expect(b("Go back").last()).toBeVisible();
+    await b("Go back").last().focus();
+    await page.keyboard.press("Enter");
+    await expect(b("Create new group")).toBeVisible();
+    expect(errors).toEqual([]);
+    fs.writeFileSync("qa/clubs-verification.json", JSON.stringify({ studentEntry: true, vpEntry: true, backNavigation: true, keyboard: true, narrow: true, reducedMotion: true, axeViolations: 0, runtimeErrors: errors }, null, 2));
+    console.log("Clubs checks passed");
+  } finally { if (browser) await browser.close(); server.kill(); }
+})().catch(e => { console.error(e); process.exitCode = 1; });

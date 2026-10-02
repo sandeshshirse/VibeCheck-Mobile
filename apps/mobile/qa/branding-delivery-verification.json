@@ -1,0 +1,19 @@
+{
+  "newConnectedPages": 22,
+  "galleryScreens": 26,
+  "animationSeconds": 30,
+  "checksPassed": [
+    "TypeScript",
+    "web export",
+    "Android/iOS export (compilation only)",
+    "branding interactions and accessibility",
+    "VP and admin regressions",
+    "11 student regression suites",
+    "strict premium audit",
+    "gallery open and close"
+  ],
+  "galleryRuntimeErrors": [],
+  "motionFramesDiffer": true,
+  "backendConnected": false,
+  "physicalDeviceTested": false
+}

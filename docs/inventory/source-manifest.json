@@ -1,0 +1,2432 @@
+[
+  {
+    "path": ".editorconfig",
+    "size": 137,
+    "sha256": "05f9463d683e5957ca2f7cad77a5fec2986298b1ea3c6ca314174805fa1aff44"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "size": 549,
+    "sha256": "92d9329a32cd264a3fa075e3bd24aa38b67f80cad4e8c72210c56604a7f4a9d9"
+  },
+  {
+    "path": ".gitignore",
+    "size": 196,
+    "sha256": "f6054204fd6235f089505444b974824ec28357c97e446f6a8c0fb2e303253057"
+  },
+  {
+    "path": "AGENTS.md",
+    "size": 1596,
+    "sha256": "c1d9d858eee3974bd2bcbb419187f8b9c8b83945f93a000e8c45411f93a51492"
+  },
+  {
+    "path": "CODEX_HANDOFF.md",
+    "size": 2600,
+    "sha256": "a5b9952dc1e6bc80a3a90330d63b9f13600fbbdb62067065b0595390a5154430"
+  },
+  {
+    "path": "README.md",
+    "size": 2184,
+    "sha256": "970047add653f16a46941b2867bccc7a62dab8f1d25a43399b5cbbf9152dc1c0"
+  },
+  {
+    "path": "START_HERE.md",
+    "size": 1588,
+    "sha256": "33f25e36b90ead4237d5498f008e191701f97875b271607472355c5242b32a7d"
+  },
+  {
+    "path": "STATUS.md",
+    "size": 1494,
+    "sha256": "644bcdc9d008d5ae5b9b7ea7a583ef22e3addf4fcc769c2b261e4f9c1bc3a751"
+  },
+  {
+    "path": "apps/VibeCheck_School_Doodle.svg",
+    "size": 3140,
+    "sha256": "ea0d66bf659acb95470439949ab77609c45b3977d7715ade6556b3251622e455"
+  },
+  {
+    "path": "apps/mobile/.env.example",
+    "size": 454,
+    "sha256": "6c9fa117d8b57c20cffadac17ab9408807e8b1b0367ccde8979706aa8020a510"
+  },
+  {
+    "path": "apps/mobile/.expo/dev/logs/export.log",
+    "size": 2154,
+    "sha256": "99aa47ce7eb7e06b1c3c002b4a516e05bb8a4f4912b6e557297a2d92b0432e33"
+  },
+  {
+    "path": "apps/mobile/.gitignore",
+    "size": 94,
+    "sha256": "ea2dee460b4863a597dd2fdb4b0411e90a224e341f0f31f01e59a593b8baf1c7"
+  },
+  {
+    "path": "apps/mobile/ADMIN-GUIDE.md",
+    "size": 7762,
+    "sha256": "4372061a6fb9eaa3cc5275a59e391edd6156c5afb426693728105d5e2427874c"
+  },
+  {
+    "path": "apps/mobile/App.tsx",
+    "size": 18126,
+    "sha256": "7bbbec2b259d1cc8730d6480933bc5dd71209a36ee1bc94d4075dc77487e78f6"
+  },
+  {
+    "path": "apps/mobile/BRANDING_GROUPS_GUIDE.md",
+    "size": 6731,
+    "sha256": "946cfbaffda0e63ad1652ef9a086772943eade46ea321e259d5ccbb7f3903344"
+  },
+  {
+    "path": "apps/mobile/DESIGN.md",
+    "size": 22850,
+    "sha256": "f76c390dc41c4aa1a2b28d2803570985bdd097661026095908c0c6802a848249"
+  },
+  {
+    "path": "apps/mobile/ONBOARDING-GUIDE.md",
+    "size": 9220,
+    "sha256": "e39c64b84a92066ad843e0e85a7178d05ce263a3fdf379c3988d171b709365bc"
+  },
+  {
+    "path": "apps/mobile/README.md",
+    "size": 12560,
+    "sha256": "eab4dec24e929773d72eb6168b90e32f4075808d509c02d0ecd2190bf5eda7ac"
+  },
+  {
+    "path": "apps/mobile/SETTINGS-ARCHITECTURE.md",
+    "size": 6921,
+    "sha256": "92f32307a6e9270e475552dc781d8e6381710bf4522e1a61f05907e6eb1734ad"
+  },
+  {
+    "path": "apps/mobile/UX-CONTRACT.md",
+    "size": 29209,
+    "sha256": "4586bb93cc9f0778842a521cb487a1a16767823f1f4868b575cf8e07edfaf484"
+  },
+  {
+    "path": "apps/mobile/VP_CONTROL_GUIDE.md",
+    "size": 6934,
+    "sha256": "d6a860d0bb3f84983e99470b7f68ff5a63cc46bca1ae93dee164cd5b203b8530"
+  },
+  {
+    "path": "apps/mobile/app.json",
+    "size": 632,
+    "sha256": "d50cab4d0efce7974890b04678fa745e314d1021a794f5adc655c045aa8e1970"
+  },
+  {
+    "path": "apps/mobile/assets/demo-community-logo.svg",
+    "size": 560,
+    "sha256": "88b461b99aaa38033bf8958748f067fe5c891e808b17e781640412aa187f257e"
+  },
+  {
+    "path": "apps/mobile/assets/licenses/Oswald.txt",
+    "size": 4483,
+    "sha256": "0fd731a904b729a4e02eaf5e8ebd06783edd9abe400e8882760160230675b652"
+  },
+  {
+    "path": "apps/mobile/assets/licenses/SpaceGrotesk.txt",
+    "size": 4495,
+    "sha256": "564ce565c371c5e5bbf286006565a7c9aa55a9f56e7ca58d56e05d649dd61a72"
+  },
+  {
+    "path": "apps/mobile/eas.example.json",
+    "size": 225,
+    "sha256": "f1095437ad8c23f80fcca8ee0b66aaefa61cfe94bdab9a7ee9d185f57f619bf4"
+  },
+  {
+    "path": "apps/mobile/index.ts",
+    "size": 99,
+    "sha256": "bd5900c3419fa39727c350ce6192b2ea699a37078d2432094cc84665d5069f06"
+  },
+  {
+    "path": "apps/mobile/package-lock.json",
+    "size": 270270,
+    "sha256": "0e70d43510a61d3311b0066e45e94233b360a3dd2882c256020d0cac8e116a0d"
+  },
+  {
+    "path": "apps/mobile/package.json",
+    "size": 2068,
+    "sha256": "ddfc283fd37268215ab0ee8c50c054b4be7556a2262793dd60e1d31e8cd85fc0"
+  },
+  {
+    "path": "apps/mobile/premium-audit.json",
+    "size": 263,
+    "sha256": "d41879278b866c0baa6abe317b475a0b15480ce24f4b77537202f27b6e92cbd6"
+  },
+  {
+    "path": "apps/mobile/premium-ui.json",
+    "size": 1555,
+    "sha256": "81af45250ddca9df1580884483d60ca2c3858eb0317b7ab294fa9eae225c98fe"
+  },
+  {
+    "path": "apps/mobile/qa/accessibility.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/admin-verification.json",
+    "size": 274,
+    "sha256": "74c97a51ba9bfbe71810e026c56bdcf4633b64862172b03de20d7bb0e338eee9"
+  },
+  {
+    "path": "apps/mobile/qa/axe-admin-access.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-admin-analytics.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-admin-announcements.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-admin-brand-preview.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-admin-branding.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-admin-capture.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-admin-compose-announcement.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-admin-compose-poll.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-admin-confirm.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-admin-dashboard.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-admin-email.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-admin-group.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-admin-groups.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-admin-help.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-admin-identity.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-admin-member-view.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-admin-members.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-admin-narrow.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-admin-polls.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-admin-ready.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-admin-requests.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-admin-review.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-admin-signin.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-admin-tags.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-admin-welcome.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-branding-add-students.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-branding-college.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-branding-colours.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-branding-create-event.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-branding-create-group.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-branding-empty-members.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-branding-events.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-branding-group-detail.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-branding-group-settings.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-branding-groups.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-branding-home.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-branding-identity.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-branding-logo.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-branding-members.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-branding-more-preview.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-branding-narrow.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-branding-preview-dark.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-branding-preview-vp.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-branding-promote.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-branding-publish.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-branding-published-member.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-branding-published.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-branding-remove.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-branding-seat-limit.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-branding-style.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-branding-summary.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-categories.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-category.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-discover.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-dnaextra-categories.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-dnaextra-edit.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-dnaextra-mini.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-dnaextra-narrow.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-dnaextra-overview.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-dnaextra-rings.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-duel-board-filter.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-duel-categories.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-duel-help.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-duel-leaderboard.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-duel-lobby.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-duel-narrow.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-duel-opponents.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-duel-question.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-duel-result.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-duel-reveal.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-duel-start.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-admin-review.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-admin-settings.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-admin.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-approved.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-avatar.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-college-email.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-colleges.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-confirm.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-create-group.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-created.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-email-signin.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-group.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-help.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-home.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-hype.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-icebreakers.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-id-empty.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-id.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-intro.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-missing-college.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-narrow.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-otp.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-pending.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-phone-signin.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-privacy.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-profile-preview.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-profile.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-q1.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-q2.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-q3.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-q4.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-q5.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-q6.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-rejected.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-result.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-role.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-signin.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-vibe-intro.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-entry-welcome.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-friend-manage.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-friends.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-incoming.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-lab.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-profileflow-dna.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-profileflow-narrow.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-profileflow-peek.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-profileflow-picker.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-profileflow-profile.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-profileflow-tags.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-questions.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-requests.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-result.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-round-comparison.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-round-lobby.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-round-narrow.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-round-question.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-round-result.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-round-setup.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-round-waiting.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-settings-appearance.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-settings-audience.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-settings-danger.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-settings-data.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-settings-help.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-settings-home.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-settings-lab.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-settings-logout.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-settings-narrow.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-settings-notifications.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-settings-privacy.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-settings-quiet.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-settings-retake.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-settings-safety.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-settings-security.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-settings-support.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-settings-tribe.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-student.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-tribes-create.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-tribes-detail.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-tribes-hub.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-tribes-narrow.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-tribes-room.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-vp-access.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-vp-account.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-vp-activity.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-vp-analytics.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-vp-announcement-creator.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-vp-announcements.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-vp-dashboard.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-vp-dna-creator.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-vp-dna-hidden.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-vp-dna-manager.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-vp-dna-revealed.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-vp-dna-student.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-vp-export.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-vp-group-detail.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-vp-groups.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-vp-help.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-vp-logout.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-vp-member-preview.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-vp-narrow.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-vp-notifications.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-vp-permission-denied.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-vp-poll-creator.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-vp-poll-detail.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-vp-polls.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-vp-privacy.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-vp-profile.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-vp-quick-actions.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-vp-reports.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-vp-review.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-vp-settings.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-vp-souls.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-vp-vp-team.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/axe-web.json",
+    "size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "path": "apps/mobile/qa/branding-delivery-verification.json",
+    "size": 479,
+    "sha256": "a6712c165b7b0393ab10e95eb77e9e3983acdc838b5dfaa46377ecd2718c99e0"
+  },
+  {
+    "path": "apps/mobile/qa/branding-final-state.json",
+    "size": 3016,
+    "sha256": "e3d443bbb42e5cd927cb09b57b9a88c44f7524dd85e8e72389c8c5c97dcbb72f"
+  },
+  {
+    "path": "apps/mobile/qa/branding-premium-audit.json",
+    "size": 245,
+    "sha256": "10a62d974b966665ca010dd15d875d9e5087be44eeaf810551b3303d377050f7"
+  },
+  {
+    "path": "apps/mobile/qa/branding-verification.json",
+    "size": 1114,
+    "sha256": "0e78febffc85e2653b0984947bf23d844429a2c8ce55e408c8d3c7f1ea0c421d"
+  },
+  {
+    "path": "apps/mobile/qa/clubs-student.png",
+    "size": 47480,
+    "sha256": "a1148c16b6413c316633c1c0db08476eab4ea60f1f0806efbb9bc932deb6a8e7"
+  },
+  {
+    "path": "apps/mobile/qa/clubs-verification.json",
+    "size": 179,
+    "sha256": "e3fa282a95695d3291fdee836f916d918c6deb7f251baf31e3aa52d05ac02c46"
+  },
+  {
+    "path": "apps/mobile/qa/connections-verification.json",
+    "size": 906,
+    "sha256": "37b9c4168c7e7aad541dcef8403d1fd296d52931fbb200ee770436f9b30f3398"
+  },
+  {
+    "path": "apps/mobile/qa/demo-community-logo.png",
+    "size": 15643,
+    "sha256": "778a5e11e5bddb368844bf8bb79ff4fd533f820103be3214b94a38c3d2cf7ed6"
+  },
+  {
+    "path": "apps/mobile/qa/design-audit.json",
+    "size": 245,
+    "sha256": "10a62d974b966665ca010dd15d875d9e5087be44eeaf810551b3303d377050f7"
+  },
+  {
+    "path": "apps/mobile/qa/design-lint.json",
+    "size": 1562,
+    "sha256": "4800799e4a4e41cf2a9b00101e57a20698347539b2c8c5c5c67b8013c76790e1"
+  },
+  {
+    "path": "apps/mobile/qa/discover-verification.json",
+    "size": 842,
+    "sha256": "4a6456d3d71544c396ee1e933dc0c16eaecaf3bc726cde5a873a6d98d81b9482"
+  },
+  {
+    "path": "apps/mobile/qa/dna-extra-verification.json",
+    "size": 310,
+    "sha256": "e4687526e1eb5321c2496b39e4c7dc7540dd46afe18fe7052137ecb2b94152a1"
+  },
+  {
+    "path": "apps/mobile/qa/dna-verification.json",
+    "size": 669,
+    "sha256": "2a3c4108ac525600bad85b9db6c4de622e77fdc1758022e8e55fce05f25a53a6"
+  },
+  {
+    "path": "apps/mobile/qa/duel-verification.json",
+    "size": 568,
+    "sha256": "37da638c368ba2afc377995f106c5359417c54474988c6b3e4432af054074aec"
+  },
+  {
+    "path": "apps/mobile/qa/onboarding-verification.json",
+    "size": 530,
+    "sha256": "7660b6594f7dc8a04cae70decb9f86b8d1adc0775ad57e4fb84bb3cf1deea2a1"
+  },
+  {
+    "path": "apps/mobile/qa/profileflow-verification.json",
+    "size": 296,
+    "sha256": "423b6291e1088c795d62244336feb2cffd5a95edb9fa41227a711589311729f1"
+  },
+  {
+    "path": "apps/mobile/qa/round-verification.json",
+    "size": 264,
+    "sha256": "5f674c69a19a34bc86cf8621f6bdbe5ffed1f371506684b0a7587ac5f5aa75c2"
+  },
+  {
+    "path": "apps/mobile/qa/settings-verification.json",
+    "size": 823,
+    "sha256": "76d3b1b684ac10411e6d0ef11df403ab12bbade629b4a413877cf847e51e9a85"
+  },
+  {
+    "path": "apps/mobile/qa/tribes-verification.json",
+    "size": 308,
+    "sha256": "bf4c7baac9bfaf1f60d237eeb81dc75eb91a42c99467d633fdab8718276db4ef"
+  },
+  {
+    "path": "apps/mobile/qa/verification.json",
+    "size": 746,
+    "sha256": "4d15210d15c2b236fd28bd3d549e6203bc81e76f3690df59d51a6acc744b6f94"
+  },
+  {
+    "path": "apps/mobile/qa/vp-delivery-verification.json",
+    "size": 866,
+    "sha256": "a29d06698732b621163452e67b7707e1fca06d16fa1fa8cde0f18a0ff85e6148"
+  },
+  {
+    "path": "apps/mobile/qa/vp-final-state.json",
+    "size": 47412,
+    "sha256": "67d27aaad539067889fbe485a344adb6e56cf0d4bedceff4bdc16a876d62db26"
+  },
+  {
+    "path": "apps/mobile/qa/vp-premium-audit.json",
+    "size": 245,
+    "sha256": "10a62d974b966665ca010dd15d875d9e5087be44eeaf810551b3303d377050f7"
+  },
+  {
+    "path": "apps/mobile/qa/vp-seed.json",
+    "size": 23049,
+    "sha256": "f26e38dd92282adbaaf5f4a1fc5e30d2632b699076ac1294873fa357950085c0"
+  },
+  {
+    "path": "apps/mobile/qa/vp-verification.json",
+    "size": 1169,
+    "sha256": "2e783097c867a8ac2b00a0c599a194bc3afbe299b8b9f1a6b4f600a91f247e2a"
+  },
+  {
+    "path": "apps/mobile/scripts/make-admin-previews.py",
+    "size": 2423,
+    "sha256": "0c9c4899a87dff35c596ba8bb1e1a1509b1b2234d3e952c306ba5886207378d2"
+  },
+  {
+    "path": "apps/mobile/scripts/make-onboarding-previews.py",
+    "size": 2583,
+    "sha256": "ac2943c608e178f9f48414e0e37676caeaa15cba4983db17e8828b706db8fcdb"
+  },
+  {
+    "path": "apps/mobile/src/features/admin-onboarding/README.md",
+    "size": 840,
+    "sha256": "b8c1e9e534d3a2251cfd0eaa341349bc1753a94b79263ea559f8e3a0290d7788"
+  },
+  {
+    "path": "apps/mobile/src/features/admin-onboarding/screens/AdminScreens.tsx",
+    "size": 29951,
+    "sha256": "9db40ba57f9d7bdc1333b7e25e12a300ad30b4e26b5c967a683e93b6f6714604"
+  },
+  {
+    "path": "apps/mobile/src/features/admin-onboarding/state/Admin.tsx",
+    "size": 11338,
+    "sha256": "fa223d5db6942140ea4c5d09de83716b9a982d41933e06862abcb9c8b06d1aba"
+  },
+  {
+    "path": "apps/mobile/src/features/branding/README.md",
+    "size": 528,
+    "sha256": "cdba0afe439e057c8a4513d51cb2364a614494b67bafbc6cad28c7e2c11bf9fe"
+  },
+  {
+    "path": "apps/mobile/src/features/branding/screens/BrandScreens.tsx",
+    "size": 21872,
+    "sha256": "9a5d190760ac0bddbf3815705cf063b6ec44c89191fe482e9cf343ba76269ecd"
+  },
+  {
+    "path": "apps/mobile/src/features/clubs/README.md",
+    "size": 222,
+    "sha256": "20af165a9c13b0f7dd1c146258822c03254d94f408a6445ec7325864133017b6"
+  },
+  {
+    "path": "apps/mobile/src/features/clubs/screens/ClubsScreen.tsx",
+    "size": 1121,
+    "sha256": "c33ac6505946e203cec9abfc79d61bfeaf04d8601fb627523f21c9dc3a36c79f"
+  },
+  {
+    "path": "apps/mobile/src/features/connections/README.md",
+    "size": 372,
+    "sha256": "72fd8015134b20abded9bde1c302d10fbba6b463ab58b00da7086bad77d67b28"
+  },
+  {
+    "path": "apps/mobile/src/features/connections/screens/ConnectionsScreens.tsx",
+    "size": 24502,
+    "sha256": "c6d6467fe55eef086ee223bac86935b46d596a0262850d928b730340733120cc"
+  },
+  {
+    "path": "apps/mobile/src/features/connections/state/Connections.tsx",
+    "size": 5129,
+    "sha256": "444565423ad8381836c8cf3bf664de69a0e74a17df9f4e16002156b0af3b412e"
+  },
+  {
+    "path": "apps/mobile/src/features/direct-messages/README.md",
+    "size": 392,
+    "sha256": "aefe9c44e590a0d14f893e1c679bd482b5b7fc805a518b4e2d1c89b42c479d3a"
+  },
+  {
+    "path": "apps/mobile/src/features/discovery/README.md",
+    "size": 340,
+    "sha256": "ef4ba29e1b219fea59437d13c6caf040fc8cd16be0426e4db283c9da90cf61a5"
+  },
+  {
+    "path": "apps/mobile/src/features/discovery/data/students.ts",
+    "size": 2251,
+    "sha256": "818331ac9b4353a6948a5dd998fd03d97439f77083e2e38a485ece8573e49b6c"
+  },
+  {
+    "path": "apps/mobile/src/features/discovery/screens/DiscoverScreens.tsx",
+    "size": 15886,
+    "sha256": "8b692add7bafa053962bf1cf86ecfcff8098e7bb6d0150193049afb9b63c0cf6"
+  },
+  {
+    "path": "apps/mobile/src/features/dna/README.md",
+    "size": 602,
+    "sha256": "15eb77333872ca75d7f06ae2401dd6145aee2a5950cdf77969a8abbc817dfd00"
+  },
+  {
+    "path": "apps/mobile/src/features/dna/data/lab.ts",
+    "size": 5747,
+    "sha256": "54df47aa5979d6b00e192b38018c18d609806abe4bffc852eeafcd7247c2d4ae"
+  },
+  {
+    "path": "apps/mobile/src/features/dna/screens/DNAExtraScreens.tsx",
+    "size": 19414,
+    "sha256": "53e0bb4a3cd93dd0f10c1f73f205b89237395ba825a1ebe419d9007203f16e12"
+  },
+  {
+    "path": "apps/mobile/src/features/dna/screens/LabScreens.tsx",
+    "size": 30866,
+    "sha256": "092d058e899b2a3b83e89577f485c54e1b8d87428f876b6fccbfd933327e47e1"
+  },
+  {
+    "path": "apps/mobile/src/features/dna/state/CommunityDNA.tsx",
+    "size": 3031,
+    "sha256": "e4c5699dce61f23ea1f969266733203be69b538317be3063e4ff6072c169c5f8"
+  },
+  {
+    "path": "apps/mobile/src/features/dna/state/DNADetails.tsx",
+    "size": 2537,
+    "sha256": "2527285a971597f71915433049bad72ab8cad40393134483935a1ec1462fdaaf"
+  },
+  {
+    "path": "apps/mobile/src/features/dna/state/LabState.tsx",
+    "size": 6090,
+    "sha256": "3b979444a638cacefe0515d4f77428b78659daa4cdaa269d592eb7d0078ac975"
+  },
+  {
+    "path": "apps/mobile/src/features/duels/README.md",
+    "size": 486,
+    "sha256": "855cdd974d751bb83e2f4295f6c34bd01872b22bcda9b8d29a4e87fef8d9446b"
+  },
+  {
+    "path": "apps/mobile/src/features/duels/data/duels.ts",
+    "size": 10583,
+    "sha256": "37647dda3f609576d0fc1d0fd48f21b022c69d6314a377001f2f89072490313c"
+  },
+  {
+    "path": "apps/mobile/src/features/duels/screens/DuelScreens.tsx",
+    "size": 39896,
+    "sha256": "383a87539978f5885658b50c1db595a693e98bee1d947c16df47985294eb04ec"
+  },
+  {
+    "path": "apps/mobile/src/features/duels/state/Duels.tsx",
+    "size": 4806,
+    "sha256": "5df6a2c16ed7119424f124b5cb683a236e4274f809cfe14a65425ba98f097db8"
+  },
+  {
+    "path": "apps/mobile/src/features/friend-rounds/README.md",
+    "size": 322,
+    "sha256": "ba0df0286ffbe81115f55e99b7825ac7a952234fe9ceef71d046ece3f36f5b49"
+  },
+  {
+    "path": "apps/mobile/src/features/friend-rounds/data/rounds.ts",
+    "size": 5568,
+    "sha256": "f7dd9cc439ea5a237ea555a34820c038c891256d70680f3069b72560285b198f"
+  },
+  {
+    "path": "apps/mobile/src/features/friend-rounds/screens/RoundScreens.tsx",
+    "size": 17629,
+    "sha256": "c6ecb7fed146dff10c7f2b78e84dcb3d0ca324bd0251b188d79d5af2868ffb53"
+  },
+  {
+    "path": "apps/mobile/src/features/group-management/README.md",
+    "size": 499,
+    "sha256": "5a98941fbf596932a2e9e15f2b389edeafeab06e198dcf97c79d60c35b4425c5"
+  },
+  {
+    "path": "apps/mobile/src/features/group-management/screens/GroupScreens.tsx",
+    "size": 31370,
+    "sha256": "7784ba413913ecabac4d8cdb6b42d36cd1390eaf234610090daf453a906b266e"
+  },
+  {
+    "path": "apps/mobile/src/features/onboarding/README.md",
+    "size": 1063,
+    "sha256": "73986d9c0849475930fd3d1f4a472e1ab1be40917df976efd6dd3e20451d06e7"
+  },
+  {
+    "path": "apps/mobile/src/features/onboarding/data/onboarding.ts",
+    "size": 3077,
+    "sha256": "a70a59e292013ef83ca069a70b2c0bc0dc5ed4b14002a02d5ad33b1bc3885395"
+  },
+  {
+    "path": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx",
+    "size": 52845,
+    "sha256": "a61703b03a734cc2f5fbd5d4cedbcd85b08f4e3caaa4b638d6d4175cfb50e1ff"
+  },
+  {
+    "path": "apps/mobile/src/features/onboarding/state/Onboarding.tsx",
+    "size": 6744,
+    "sha256": "fa99de7b0b091abdfd5db90239c81611ddc5672c9a284ed61b1297f3bd0aadb2"
+  },
+  {
+    "path": "apps/mobile/src/features/profile/README.md",
+    "size": 413,
+    "sha256": "a6da29d0d9fc6dc2baf8eed424974d003bb3cc7c9f65f80b2852158e56d213ca"
+  },
+  {
+    "path": "apps/mobile/src/features/profile/data/profile.ts",
+    "size": 940,
+    "sha256": "5446ae23de3737613d0daee186c7a3f4a438fbbbb4c139a92546ef9d0a4a5e70"
+  },
+  {
+    "path": "apps/mobile/src/features/profile/screens/ProfileFlowScreens.tsx",
+    "size": 17240,
+    "sha256": "1eb805b6643e48c96ea8adde0a165def8baffdc717d7dc79a876aea2bb1a0581"
+  },
+  {
+    "path": "apps/mobile/src/features/profile/screens/ProfileScreen.tsx",
+    "size": 34619,
+    "sha256": "9b152a4da99c394e92b4cb30a95fdf2eeb850c60fc6465953899c0f87c1094a4"
+  },
+  {
+    "path": "apps/mobile/src/features/settings/README.md",
+    "size": 865,
+    "sha256": "abde2f76237f812a63362b89660ce0b077f0dcbffb49bc745605e03605cab03c"
+  },
+  {
+    "path": "apps/mobile/src/features/settings/data/settings.ts",
+    "size": 8590,
+    "sha256": "ffcf651e45c2479d6e71d2ed86dc9656ac33c7fc8756a09e7a0785eb09d6631a"
+  },
+  {
+    "path": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx",
+    "size": 58480,
+    "sha256": "b8dc0d305df163214b1825e6b9b53bab8cb4fa03a0083d42f2da213986bb2749"
+  },
+  {
+    "path": "apps/mobile/src/features/settings/state/Settings.tsx",
+    "size": 6063,
+    "sha256": "4800db958c6e415daa1771b0b46fb6580d491714678474d686f0cdcae035fddb"
+  },
+  {
+    "path": "apps/mobile/src/features/tribes/README.md",
+    "size": 399,
+    "sha256": "ec44a503d3c65c338e89ad391da119599aeb00c53c01f0b2066be846336e8d01"
+  },
+  {
+    "path": "apps/mobile/src/features/tribes/data/tribes.ts",
+    "size": 3823,
+    "sha256": "6e333c0751bca6b73b2934c5c13cd16b2755db9f60f62a91fadc7154658a1816"
+  },
+  {
+    "path": "apps/mobile/src/features/tribes/screens/TribeScreens.tsx",
+    "size": 24669,
+    "sha256": "60d7b39f789b21ad759adc7e4053c951a2e0467b76ece46e6b069bbb23fce326"
+  },
+  {
+    "path": "apps/mobile/src/features/tribes/state/Tribes.tsx",
+    "size": 5316,
+    "sha256": "83abbc18a9c3826108b4be1be45919dc9cf595031cc918b358ed0d168dc1be01"
+  },
+  {
+    "path": "apps/mobile/src/features/vp-control/README.md",
+    "size": 879,
+    "sha256": "c5a8caa0f1e3b7a194b2927a805391323f7698b78b08bd122b22e28031f9b88c"
+  },
+  {
+    "path": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx",
+    "size": 66849,
+    "sha256": "d0442467e19896e09b4fa3bbfaa4945e1531b820c241da9d1c581edf56377831"
+  },
+  {
+    "path": "apps/mobile/src/features/vp-control/state/VP.tsx",
+    "size": 12141,
+    "sha256": "29a5677b99b821af5bbfd7b383ec008f3b84fac0dbc6ff6436d6d648d10c03ca"
+  },
+  {
+    "path": "apps/mobile/src/services/auth/README.md",
+    "size": 411,
+    "sha256": "35959d0b7756ae281079fd8bc2813cd4ec0375a5d88c2ecefcbde44561eea054"
+  },
+  {
+    "path": "apps/mobile/src/services/database/README.md",
+    "size": 415,
+    "sha256": "e6e4e26b99421fdd189d5610ef28ce63741e086a3744fb1d99d85f79f3395688"
+  },
+  {
+    "path": "apps/mobile/src/services/encrypted-dm/README.md",
+    "size": 419,
+    "sha256": "80ef3e478465e1eb7e8e0d6b8f1b7739150c8a2442273088890b6b48344c6f9f"
+  },
+  {
+    "path": "apps/mobile/src/services/notifications/README.md",
+    "size": 420,
+    "sha256": "95798e5b9d4424d3e9f5f74513845f10681dc37a3c6a43a8eb378c485ccf58c7"
+  },
+  {
+    "path": "apps/mobile/src/services/uploads/README.md",
+    "size": 414,
+    "sha256": "672ec5c5455a4d6efbce74fc16ce60c5dab615da1d1ef5c41c0ddc25e052d827"
+  },
+  {
+    "path": "apps/mobile/src/shared/components/AdminUI.tsx",
+    "size": 5125,
+    "sha256": "ec7673e9b9bfadb07dcaa4e81bb25ea9f1002981f0474a369c94c912063441ee"
+  },
+  {
+    "path": "apps/mobile/src/shared/components/Artwork.tsx",
+    "size": 7478,
+    "sha256": "470743a75972eff4ed4336e8f7bc61e241af4e1699b5b056868ef51dd3cd8050"
+  },
+  {
+    "path": "apps/mobile/src/shared/components/BrandUI.tsx",
+    "size": 5737,
+    "sha256": "4cbb068d2492e558bbdd14a9286d685bd305caaeb1bb99ec744064594d7bdf42"
+  },
+  {
+    "path": "apps/mobile/src/shared/components/CampusArtwork.tsx",
+    "size": 9060,
+    "sha256": "3d39f5cbab893de03931aea46d7bb600d156f925e0459c0c99aedd00f1bacbb5"
+  },
+  {
+    "path": "apps/mobile/src/shared/components/DNACard.tsx",
+    "size": 8388,
+    "sha256": "72f8ae2e41cc499a306d6d611fd97b18fd3627e84188c8d1f20dd06f275e10cd"
+  },
+  {
+    "path": "apps/mobile/src/shared/components/DuelArtwork.tsx",
+    "size": 9293,
+    "sha256": "c27ddf3ffca14fc08434e6988f4110ebb4b9ec6f3e67c2499d09d8adbb77d6cb"
+  },
+  {
+    "path": "apps/mobile/src/shared/components/EntryArtwork.tsx",
+    "size": 8435,
+    "sha256": "98f47df2597137daf970b3705a875eb3e6be89e4b929d042d03f2d11ac2cf082"
+  },
+  {
+    "path": "apps/mobile/src/shared/components/EntryUI.tsx",
+    "size": 5731,
+    "sha256": "7d1ef6e45b04b62fe1247c34be412e1306e2536805e9dc362e5651259d7f8a4e"
+  },
+  {
+    "path": "apps/mobile/src/shared/components/Primitives.tsx",
+    "size": 7902,
+    "sha256": "409ef0a678195960c6285198f767084c05ac4966f598b409f213e5e143de5b68"
+  },
+  {
+    "path": "apps/mobile/src/shared/components/RelationshipAction.tsx",
+    "size": 5520,
+    "sha256": "93c89c8e50fbdb09279961f488cfe2222831ef90b47acb562dfb38d3b974fb8b"
+  },
+  {
+    "path": "apps/mobile/src/shared/components/SettingsArtwork.tsx",
+    "size": 10026,
+    "sha256": "c20aa1ef1b8377900ab7ab06789274463de04cbeede650eb949cf0aa7e56f685"
+  },
+  {
+    "path": "apps/mobile/src/shared/components/SettingsUI.tsx",
+    "size": 6994,
+    "sha256": "7a8765d0915387ad5f869399c473bda5a39c74c017c9367322c3f6ef564c4fde"
+  },
+  {
+    "path": "apps/mobile/src/shared/components/TribeArtwork.tsx",
+    "size": 3655,
+    "sha256": "0eb10e6570ff93bb6bc902530a0d5f99f955c9d231a754cf58b7ac56391c8905"
+  },
+  {
+    "path": "apps/mobile/src/shared/components/VPArtwork.tsx",
+    "size": 7490,
+    "sha256": "09aca6a550325be93c9e70fdbd4307abee59f4124d245af47aeafb458cc4d389"
+  },
+  {
+    "path": "apps/mobile/src/shared/components/VPDirty.tsx",
+    "size": 871,
+    "sha256": "badb21f7edde712d828a6366f1aff55756e0c39296dd2d3bdd94a0f1c6754a81"
+  },
+  {
+    "path": "apps/mobile/src/shared/components/VPNav.tsx",
+    "size": 2010,
+    "sha256": "d1d7fa1c1d33612b1c2c45a6f6636e0510c95f565b6906f7e21c849e568894df"
+  },
+  {
+    "path": "apps/mobile/src/shared/components/VPUI.tsx",
+    "size": 5123,
+    "sha256": "b2ee3e8c81d91e674baf6740015e982236f425f9aa0b77d412de8cb38f6d47b9"
+  },
+  {
+    "path": "apps/mobile/src/shared/hooks/useProfileSnapshot.ts",
+    "size": 1574,
+    "sha256": "87c0275209d3e4a1fd1161d783d577a1f35bbf1c47ba73d12ec47b21cef71d85"
+  },
+  {
+    "path": "apps/mobile/src/shared/theme/tokens.ts",
+    "size": 485,
+    "sha256": "e7bd1da46c81506851e76e47786a1164b9d50e512686ef4ab10618363205785d"
+  },
+  {
+    "path": "apps/mobile/tests/admin-preview.cjs",
+    "size": 3762,
+    "sha256": "9a430748cf1391137e03ac51a4127e4865cf5e04b91c3900c512bf9ce01d4f0a"
+  },
+  {
+    "path": "apps/mobile/tests/admin.cjs",
+    "size": 6006,
+    "sha256": "2df768b889bff93de7ab6cc454c50481e28ee70860e56d320e553248f1f6ad9c"
+  },
+  {
+    "path": "apps/mobile/tests/branding-preview.cjs",
+    "size": 2810,
+    "sha256": "0adeddc338eae7f5eb294056920c87e0db43eaa3e4b7b7db50c9ccc7f0a1c1b5"
+  },
+  {
+    "path": "apps/mobile/tests/branding.cjs",
+    "size": 12665,
+    "sha256": "b67a702a389567e53a4bc83054f8f6f21338a5678a8e3e152745795c250bf653"
+  },
+  {
+    "path": "apps/mobile/tests/clubs.cjs",
+    "size": 3006,
+    "sha256": "80a43ca2b4de0d920a8fd0589957ac5e869b7967c40d5950e5945776ca467eeb"
+  },
+  {
+    "path": "apps/mobile/tests/connections.cjs",
+    "size": 13139,
+    "sha256": "f55caf4575cfec29504c2010f550ce4a06069dcc9dbcf9d569b396dd411ce9b9"
+  },
+  {
+    "path": "apps/mobile/tests/discover.cjs",
+    "size": 8696,
+    "sha256": "667800ba123cb316d7313f20d1abc1b5f3a87043d4ab5e74ad0aa39d8569cf64"
+  },
+  {
+    "path": "apps/mobile/tests/dna-extra-preview.cjs",
+    "size": 2135,
+    "sha256": "0e0f70c7d589923a124d7a3dc7b90e9d700678b9624b10e4013c01a014f6989c"
+  },
+  {
+    "path": "apps/mobile/tests/dna-extra.cjs",
+    "size": 7094,
+    "sha256": "24e845ef5fbfe3fe456ba1b24f03e391576b973c738505a31500279b87ade041"
+  },
+  {
+    "path": "apps/mobile/tests/duel-preview.cjs",
+    "size": 2534,
+    "sha256": "6ba55f16430208b2cc9a9143b288056fcf104c385af70551e918dd16ec485223"
+  },
+  {
+    "path": "apps/mobile/tests/duels.cjs",
+    "size": 10138,
+    "sha256": "f7bf48691de0076ae45dfbb859e8327f5b9b8635321b21d173369ff720997e6b"
+  },
+  {
+    "path": "apps/mobile/tests/lab.cjs",
+    "size": 8303,
+    "sha256": "65f9f2e18b807b19595ded460974015e6fe949ed0b59c2ef66632eb6b4c4cc83"
+  },
+  {
+    "path": "apps/mobile/tests/onboarding-preview.cjs",
+    "size": 4435,
+    "sha256": "4f24b369c5bb0688c566a10a5a75ec0b7cc5dda38bf24a5df78c6b248dbc3e80"
+  },
+  {
+    "path": "apps/mobile/tests/onboarding.cjs",
+    "size": 10561,
+    "sha256": "bf48add8f078bc7c92c909386e8a1cd0fb0202b821c5aa16198e5037657bcfcb"
+  },
+  {
+    "path": "apps/mobile/tests/profile-flow-preview.cjs",
+    "size": 2025,
+    "sha256": "1fe4ab006c079d08527060011ab63577c2c4c061e50d4bb57f46bf9a1dbbeaf5"
+  },
+  {
+    "path": "apps/mobile/tests/profile-flow.cjs",
+    "size": 7087,
+    "sha256": "cc81374bdf4fc5adaaa7c5f42dc0860980cf011323bd5a7411ff8dd9c3f088a7"
+  },
+  {
+    "path": "apps/mobile/tests/profile.cjs",
+    "size": 10134,
+    "sha256": "5b1d3a322ad2c0a4a007233b4d939b6dce386da802a0763e91efd4383c2409f2"
+  },
+  {
+    "path": "apps/mobile/tests/rounds.cjs",
+    "size": 7143,
+    "sha256": "002eada75aa467e49d723dd3e784f523ec12bc212a2c0dbe012e3a445a85db8c"
+  },
+  {
+    "path": "apps/mobile/tests/settings-preview.cjs",
+    "size": 2728,
+    "sha256": "ca00477fea442d05dfa2ca696312de9b72f17c0122bf2ff8a13c8fed2284e1e8"
+  },
+  {
+    "path": "apps/mobile/tests/settings.cjs",
+    "size": 11221,
+    "sha256": "8a6f13fa7864f1bf400257663f618a768f07090c1ea24e36829487753e9d2a74"
+  },
+  {
+    "path": "apps/mobile/tests/tribes-preview.cjs",
+    "size": 2384,
+    "sha256": "ad91abe68847eb040abef4ce32190867acbd26e27938e88290b7196adb4ea83e"
+  },
+  {
+    "path": "apps/mobile/tests/tribes.cjs",
+    "size": 8204,
+    "sha256": "f756e84c773300e1891f26c97bd0ba1b8ffeab968363cdc76aed5b376f24cc37"
+  },
+  {
+    "path": "apps/mobile/tests/vp-preview.cjs",
+    "size": 2515,
+    "sha256": "44f3e84b63b241e9c62c28943c3519e320cb34bf0563cc04c076bf494b8d2e9e"
+  },
+  {
+    "path": "apps/mobile/tests/vp.cjs",
+    "size": 15762,
+    "sha256": "34771dd3a2f68b962014156c78423caad2f1e372dd79b2c149f89fe0cd80831f"
+  },
+  {
+    "path": "apps/mobile/tsconfig.json",
+    "size": 100,
+    "sha256": "80256f6774a6971613f486cfa0a2c19cb7d1be6b6691d141f63520d1ec003eef"
+  },
+  {
+    "path": "assets/doodles/README.md",
+    "size": 480,
+    "sha256": "a45ca95f5308f019696dff914480f1c59dde217f14f09dc62427bf0df5327b88"
+  },
+  {
+    "path": "assets/doodles/school.svg",
+    "size": 3140,
+    "sha256": "ea0d66bf659acb95470439949ab77609c45b3977d7715ade6556b3251622e455"
+  },
+  {
+    "path": "backend/firebase/README.md",
+    "size": 482,
+    "sha256": "dc2144366d733345b9b8f529bee37cec684b96eedcb34e5067af2873753690ae"
+  },
+  {
+    "path": "backend/firebase/firestore.indexes.json",
+    "size": 44,
+    "sha256": "6742255415c36daf631b52f233039190af819205cc41fa58d07dd7d9e180c2b9"
+  },
+  {
+    "path": "backend/firebase/firestore.rules",
+    "size": 153,
+    "sha256": "ed1e7c11f025d9464e80e4c4584711c474a0c9b0e07802618de8d02dddadec87"
+  },
+  {
+    "path": "backend/firebase/storage.rules",
+    "size": 136,
+    "sha256": "87d2fde0bf4530e4ac5d8c25ed86e970e6aaddd47316d379611dfd89a8d0a805"
+  },
+  {
+    "path": "backend/functions/.env.example",
+    "size": 190,
+    "sha256": "b90d13961b4c8c9fc5eb3634b8272d967ed4b20d362a28267f0ec8bca38845b7"
+  },
+  {
+    "path": "backend/functions/README.md",
+    "size": 627,
+    "sha256": "7c7e3ab6e20dcd88de2b28607704967ef0802bc06542962bdc029b300c212de3"
+  },
+  {
+    "path": "backend/functions/src/domain/admin-policy.mjs",
+    "size": 1116,
+    "sha256": "fd178d7e7f38e4b6cd7ed41566b02b643959054acf14a2c50aea319d32f90124"
+  },
+  {
+    "path": "backend/functions/src/modules/account-deletion/README.md",
+    "size": 318,
+    "sha256": "9c3f567b736427dd6fd925597ff4791570b07d235e2b54188ae2e5f33cd17ded"
+  },
+  {
+    "path": "backend/functions/src/modules/analytics/README.md",
+    "size": 311,
+    "sha256": "f3257d969640b506ded1c489f57b91304d4cce49c8e38a1a6c57ec0c4c95f9b9"
+  },
+  {
+    "path": "backend/functions/src/modules/announcements/README.md",
+    "size": 315,
+    "sha256": "1eefea059f4c6b3779348340327e3aa8ebd8cdb23ea60edc5ef5d594570cfc93"
+  },
+  {
+    "path": "backend/functions/src/modules/auth/README.md",
+    "size": 306,
+    "sha256": "0b7f650f1c87824fcf850056d83c0f625429bab21250971c011d77f697635c31"
+  },
+  {
+    "path": "backend/functions/src/modules/branding/README.md",
+    "size": 310,
+    "sha256": "b77f3c93864e4c9ab8a9c5bd8d94d1c02074da902172e328c7bcb4d60fc9e867"
+  },
+  {
+    "path": "backend/functions/src/modules/clubs/README.md",
+    "size": 307,
+    "sha256": "290d31d3eaf5ff939e7817ac32563cb7524d88af34fa2bbca35a57f91b4b1708"
+  },
+  {
+    "path": "backend/functions/src/modules/college-verification/README.md",
+    "size": 322,
+    "sha256": "e465e524fffff8afff67f26436135852a53f02d5fddb907509833e1963c3772f"
+  },
+  {
+    "path": "backend/functions/src/modules/connections/README.md",
+    "size": 313,
+    "sha256": "b4c5d5b1e93dce1d12256889aa73baeaecb791d6b6e666e2cc891a98ede4275b"
+  },
+  {
+    "path": "backend/functions/src/modules/dna/README.md",
+    "size": 305,
+    "sha256": "4ef65c07000a63ab3bd094f7cadc98929aa2fe9481032a319605607ff105e5c9"
+  },
+  {
+    "path": "backend/functions/src/modules/duels/README.md",
+    "size": 307,
+    "sha256": "8b90d0202d86d6a08cf5e1b8ef1ecc6531bee3d6f402a45b20aa93f341e2264e"
+  },
+  {
+    "path": "backend/functions/src/modules/enrollment/README.md",
+    "size": 312,
+    "sha256": "d765dba79cfa695d13108f2baea4714d085e1260e6524b55b0edd773b8534d92"
+  },
+  {
+    "path": "backend/functions/src/modules/groups/README.md",
+    "size": 308,
+    "sha256": "1aff92a4addb6b9419f10651209dde6b468bb760fe261cf8f65b5668ad9c2a46"
+  },
+  {
+    "path": "backend/functions/src/modules/moderation/README.md",
+    "size": 312,
+    "sha256": "47ba69f83b615ec87c21be3da59c7c5c350f87e45ad4796f13b017bde9863d1f"
+  },
+  {
+    "path": "backend/functions/src/modules/notifications/README.md",
+    "size": 315,
+    "sha256": "7887d55795e5dccafb3f39fd9962718ea0382a84ff66cc767646d64d41def7df"
+  },
+  {
+    "path": "backend/functions/src/modules/polls/README.md",
+    "size": 307,
+    "sha256": "282bfb6d7977b5890a8e011ebfd8f3cb5cdbac14f6a3ef6f30f8b1fbca967a1f"
+  },
+  {
+    "path": "backend/functions/src/modules/profiles/README.md",
+    "size": 310,
+    "sha256": "bf411087086651a1ed46ca79a25cf080fdf538a25cc2ad1cd5454af6458d18bd"
+  },
+  {
+    "path": "backend/functions/src/modules/tribes/README.md",
+    "size": 308,
+    "sha256": "84904d1326d299d008a7996afb7bc68d1af4e1b70ef7a81f3f490f113907a15c"
+  },
+  {
+    "path": "backend/functions/test/admin-policy.test.mjs",
+    "size": 1509,
+    "sha256": "2653727742c56229ce44c7427011e6d6f54414f3703fc699ef109dc8235898c2"
+  },
+  {
+    "path": "docs/REFERENCES.md",
+    "size": 804,
+    "sha256": "0a2d01816872787168718ffd652d3ce85dcb174e4edacb1a6fc0cee29d03de17"
+  },
+  {
+    "path": "docs/architecture/API_CONTRACTS.md",
+    "size": 2277,
+    "sha256": "3022a3d34570c3ba3b8815a328fdc720a7625ed78b9067740c9cc69512d9dec7"
+  },
+  {
+    "path": "docs/architecture/ARCHITECTURE.md",
+    "size": 1396,
+    "sha256": "0aca753ffbace78d8db4764f6ddc65cb8b40ed294a132130e907280c58e427fc"
+  },
+  {
+    "path": "docs/architecture/DATA_MODEL.md",
+    "size": 2909,
+    "sha256": "e6f976b3aa53006d5948e2b389dcdbf8c56cc020da8d66f26d1b775f7f8e3a8a"
+  },
+  {
+    "path": "docs/architecture/DECISIONS.md",
+    "size": 1138,
+    "sha256": "03d63a1836eae787a1359046f722ef6894de1d27bc7828e39f8f13dce3c27105"
+  },
+  {
+    "path": "docs/architecture/PAGE_FLOWS.md",
+    "size": 2578,
+    "sha256": "4de572a102cc3d5543902f6e496bd45b4b89b7e86694792b25744cc021e43f40"
+  },
+  {
+    "path": "docs/implementation/CHECKLIST.md",
+    "size": 2827,
+    "sha256": "13e532e0596b9de2e74f241650757c799d2a904ed1a0e5cdad267961d5ff7897"
+  },
+  {
+    "path": "docs/implementation/OPERATIONS.md",
+    "size": 861,
+    "sha256": "a7edba81ae39a76c9f885137ce1f2f862faf51101ec04a78536fa57860f38c3a"
+  },
+  {
+    "path": "docs/inventory/README.md",
+    "size": 761,
+    "sha256": "106f9e9808b6414bc577069070052320e4012b9216d8658f998dda2d4a526631"
+  },
+  {
+    "path": "docs/inventory/SCREENS.md",
+    "size": 15976,
+    "sha256": "83654357aad112f91b1e02724ec9c0af720e1842e817fed40615dec3315764d1"
+  },
+  {
+    "path": "docs/inventory/navigation-actions.json",
+    "size": 32838,
+    "sha256": "0f8df1f244002b981117915e8ea44fe0bb8be9326f4a3056427d3f2425b43545"
+  },
+  {
+    "path": "docs/inventory/original-source-preservation.json",
+    "size": 10942,
+    "sha256": "0063aefe5574b6c3837b6e158c72b855ba9d4d4f6f909d4754f39fa221acedef"
+  },
+  {
+    "path": "docs/inventory/screens.json",
+    "size": 23753,
+    "sha256": "416adb252585c73f4cc9b69c4a5768ae855c41f66cea736085b99315bfa963e7"
+  },
+  {
+    "path": "docs/inventory/source-relocations.json",
+    "size": 3926,
+    "sha256": "3604e0245c1a6cec12d83cd036c33f96a21cd15cf9fd8964581bdaf967c8db1a"
+  },
+  {
+    "path": "docs/inventory/ui-actions.json",
+    "size": 221097,
+    "sha256": "b4806e4a5acd9b9b025ae482b21f28f9ba6cf917f8c5c05838cf650918e999ac"
+  },
+  {
+    "path": "docs/reference/README.md",
+    "size": 367,
+    "sha256": "76cfef58b869d34a3afa25cc683853ef85998d15a26cf53d6a5e61d66a33a88f"
+  },
+  {
+    "path": "docs/reference/VibeCheck_Admin_Guide.md",
+    "size": 7643,
+    "sha256": "80ebd0763624c379a091ccc70b2480fab8b43bfbcc04e8b878e3309204302ccf"
+  },
+  {
+    "path": "docs/reference/VibeCheck_Branding_Groups_Guide.md",
+    "size": 6620,
+    "sha256": "4b66c40435f600cab0714acf019f2dd9f6cfa45ce24f85db84f34a8ecb497075"
+  },
+  {
+    "path": "docs/reference/VibeCheck_Production_Blueprint.md",
+    "size": 65139,
+    "sha256": "34197b528415ad2598ec58ab68cddeb9c8a7bc459a949032566eeb1742eab246"
+  },
+  {
+    "path": "docs/reference/VibeCheck_VP_Control_Guide.md",
+    "size": 6934,
+    "sha256": "d6a860d0bb3f84983e99470b7f68ff5a63cc46bca1ae93dee164cd5b203b8530"
+  },
+  {
+    "path": "docs/reference/legacy-web-scaffold/.codex-upload-07ed1447002b411e86f772b0148318e1",
+    "size": 1391678,
+    "sha256": "52fe683080adedbadce51785f394a3176ead5ec51cc5ef922434c906d6a48b58"
+  },
+  {
+    "path": "docs/reference/legacy-web-scaffold/.codex-upload-17d8fb1a7aeb472d9ce1dba7352b160a",
+    "size": 340,
+    "sha256": "51c35b364d5b8a9a0451341d06d5a8b2b415ac114bd12a839d3d2d72d42723e1"
+  },
+  {
+    "path": "docs/reference/legacy-web-scaffold/.codex-upload-2e0711dcae664b799cd54450cc624198",
+    "size": 253,
+    "sha256": "fe718e7babb14f3cbad2d97f08889b9ce5215ed3fe0e43b2b8cfbfb3b9b844e8"
+  },
+  {
+    "path": "docs/reference/legacy-web-scaffold/.codex-upload-4786bc1b80de4c72b8b2baea8f7f295f",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "docs/reference/legacy-web-scaffold/.codex-upload-4a2816993d014a9589e75c1995abef16",
+    "size": 617,
+    "sha256": "b1eac9ba6cd1c01d59ebca159805e052c798d9d4ab904680b79ce3e306ea0bbd"
+  },
+  {
+    "path": "docs/reference/legacy-web-scaffold/.codex-upload-66a8984971e34105b3fed0a2f391ea05",
+    "size": 567,
+    "sha256": "7c3223eb580493edc167822040bf1832039d17297e2bbf65e552ac4c08458376"
+  },
+  {
+    "path": "docs/reference/legacy-web-scaffold/.codex-upload-671e8c98731f49de9095865d9e604ae0",
+    "size": 617,
+    "sha256": "b1eac9ba6cd1c01d59ebca159805e052c798d9d4ab904680b79ce3e306ea0bbd"
+  },
+  {
+    "path": "docs/reference/legacy-web-scaffold/.codex-upload-678b6630622d485d8e2e92000bcb953d",
+    "size": 253,
+    "sha256": "fe718e7babb14f3cbad2d97f08889b9ce5215ed3fe0e43b2b8cfbfb3b9b844e8"
+  },
+  {
+    "path": "docs/reference/legacy-web-scaffold/.codex-upload-6903ea51308b4345bf039aed22a0446c",
+    "size": 419,
+    "sha256": "60e6a30b4b47510f7221ab43203f781ec1270ad284dc0591f8337546b812517f"
+  },
+  {
+    "path": "docs/reference/legacy-web-scaffold/.codex-upload-91f7002d002a4525a46b69b67f6dd77c",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "docs/reference/legacy-web-scaffold/.codex-upload-99d5951123a049f39be169facb6b5b61",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "docs/reference/legacy-web-scaffold/.codex-upload-a86cc11e979744fab2c70714ccb61379",
+    "size": 253,
+    "sha256": "fe718e7babb14f3cbad2d97f08889b9ce5215ed3fe0e43b2b8cfbfb3b9b844e8"
+  },
+  {
+    "path": "docs/reference/legacy-web-scaffold/.codex-upload-d2326ccdf2e54a6cb4d4d833e44130cc",
+    "size": 2425,
+    "sha256": "8dc9e0ee2281acb3324624fbe6eb7e1377cc626f616ea4dc90e3a90ae094374d"
+  },
+  {
+    "path": "docs/reference/legacy-web-scaffold/.codex-upload-fb6dd64c16b9489b83d0eb9ba89246b0",
+    "size": 3919,
+    "sha256": "0ebf8de52f1c0955ed1481711c780f2921c09cb5da5d98050511ae112217c7c6"
+  },
+  {
+    "path": "docs/reference/legacy-web-scaffold/07-env.example",
+    "size": 157,
+    "sha256": "f5bc37a2a478d5fcbe6bedcca14e8f22c4e8f847e38e2bc7c40ca116e5aab503"
+  },
+  {
+    "path": "docs/reference/legacy-web-scaffold/08-firestore.rules",
+    "size": 2230,
+    "sha256": "5a305b1dbd2f0196b9a6c64037ff20d6204116c4b1fa1a83b7eb5e98dcdec6e0"
+  },
+  {
+    "path": "docs/reference/legacy-web-scaffold/09-gitignore",
+    "size": 253,
+    "sha256": "fe718e7babb14f3cbad2d97f08889b9ce5215ed3fe0e43b2b8cfbfb3b9b844e8"
+  },
+  {
+    "path": "docs/reference/legacy-web-scaffold/10-tsconfig.app.json",
+    "size": 617,
+    "sha256": "b1eac9ba6cd1c01d59ebca159805e052c798d9d4ab904680b79ce3e306ea0bbd"
+  },
+  {
+    "path": "docs/reference/legacy-web-scaffold/11-TODO.md",
+    "size": 567,
+    "sha256": "7c3223eb580493edc167822040bf1832039d17297e2bbf65e552ac4c08458376"
+  },
+  {
+    "path": "docs/reference/legacy-web-scaffold/12-firebase-applet-config.json",
+    "size": 419,
+    "sha256": "60e6a30b4b47510f7221ab43203f781ec1270ad284dc0591f8337546b812517f"
+  },
+  {
+    "path": "docs/reference/legacy-web-scaffold/13-storage.rules",
+    "size": 340,
+    "sha256": "51c35b364d5b8a9a0451341d06d5a8b2b415ac114bd12a839d3d2d72d42723e1"
+  },
+  {
+    "path": "docs/reference/legacy-web-scaffold/14-firebase-blueprint.json",
+    "size": 3919,
+    "sha256": "0ebf8de52f1c0955ed1481711c780f2921c09cb5da5d98050511ae112217c7c6"
+  },
+  {
+    "path": "docs/reference/legacy-web-scaffold/15-README.md",
+    "size": 2425,
+    "sha256": "8dc9e0ee2281acb3324624fbe6eb7e1377cc626f616ea4dc90e3a90ae094374d"
+  },
+  {
+    "path": "docs/reference/legacy-web-scaffold/17-tsconfig.json",
+    "size": 508,
+    "sha256": "e93e15c3794e43a117964ea191ae985cbedea70c41d3d82b2e20aa8d07374fe4"
+  },
+  {
+    "path": "docs/reference/legacy-web-scaffold/18-index.html",
+    "size": 323,
+    "sha256": "e26e89435819f6251331861636c587377d4a13b7feb737b5949a42cbd31f60c6"
+  },
+  {
+    "path": "docs/reference/legacy-web-scaffold/19-screens_inventory.md",
+    "size": 9498,
+    "sha256": "1de6be4a92aa7ca6060843367a3cb5a1950b83a110be14f1e137e232545c2251"
+  },
+  {
+    "path": "docs/reference/legacy-web-scaffold/20-vite.config.ts",
+    "size": 643,
+    "sha256": "2ec4b7cafdeef7cf8e1d3605c4d12d647fd59e4546d1da5b94280bf64576a5c8"
+  },
+  {
+    "path": "docs/reference/legacy-web-scaffold/21-eslint.config.js",
+    "size": 591,
+    "sha256": "cf80a7510234dcd5ae594b30b44682b8b45ba13c0fcb5bf8928bea143802aa1c"
+  },
+  {
+    "path": "docs/reference/legacy-web-scaffold/22-tsconfig.node.json",
+    "size": 591,
+    "sha256": "90a22c920cbc14624fb4658b58f15c875abf3234224f3933f211849c3ada3242"
+  },
+  {
+    "path": "docs/reference/legacy-web-scaffold/23-package-lock.json",
+    "size": 227820,
+    "sha256": "451f56783eec50e0618f1384fcabed010a190e09e3637b3d46cd07782aabba65"
+  },
+  {
+    "path": "docs/reference/legacy-web-scaffold/24-package.json",
+    "size": 1136,
+    "sha256": "4a081fd5a4d314d2f9474d1ed9ae12a3fde490a0750cad0fa2cf6ce346a0cd66"
+  },
+  {
+    "path": "docs/reference/requirements/01-VibeCheck_6_ImplementationPlan.docx",
+    "size": 28440,
+    "sha256": "4cb3514e7a7cdfc6930a485f864b0b59c875e5e904baadd5fca15abafc3751b8"
+  },
+  {
+    "path": "docs/reference/requirements/02-VibeCheck_2_TRD.docx",
+    "size": 20579,
+    "sha256": "3d7e6fbc1e82ebb792be875c986bd9968329b6e85e9523da9a55ec445ffb53e8"
+  },
+  {
+    "path": "docs/reference/requirements/03-VibeCheck_Master_Project_Context.docx",
+    "size": 21955,
+    "sha256": "4005cb01594e0e9567c59684273a66d4ca3a7ba5de6fbbcfcf19b83e67b735b8"
+  },
+  {
+    "path": "docs/reference/requirements/04-VibeCheck_4_AppFlow.docx",
+    "size": 20865,
+    "sha256": "0f4faa01042a074d137285f6a210faca85f939c8ba663799f6d8fb674babdcb6"
+  },
+  {
+    "path": "docs/reference/requirements/05-VibeCheck_1_PRD.docx",
+    "size": 21645,
+    "sha256": "e094d16b60b7d785b1b667fb4bf93cdc8947ea66ae0ffc0414c3dd7a618152f9"
+  },
+  {
+    "path": "docs/reference/requirements/06-VibeCheck_5_BackendSchema.docx",
+    "size": 20739,
+    "sha256": "f377326f03522fd43a41d410312f82846f660e8e3373aebc689b74743280a80a"
+  },
+  {
+    "path": "docs/reference/requirements/16-VibeCheck_3_UIUX.docx",
+    "size": 1391678,
+    "sha256": "52fe683080adedbadce51785f394a3176ead5ec51cc5ef922434c906d6a48b58"
+  },
+  {
+    "path": "docs/reference/requirements/25-vibecheck_improvements.pdf",
+    "size": 4551235,
+    "sha256": "bb458657874c0ab6c059d3ff7fe93871b3861f61a53a2063786de49f8bb8c7c9"
+  },
+  {
+    "path": "docs/security/E2EE.md",
+    "size": 1204,
+    "sha256": "934ebf4e5676ef34124f5f8f3b1f24aa6e947f71385764a68a26c3021d318f06"
+  },
+  {
+    "path": "docs/security/SECURITY.md",
+    "size": 1637,
+    "sha256": "9220535fe6e795767b994a9969815cdd2a412b8f14f7e0fd8df44de6ad4c10ad"
+  },
+  {
+    "path": "docs/validation/PACKAGING_REPORT.json",
+    "size": 781,
+    "sha256": "b5d1b8776093b491327b82bdc702b8d84f3f034828620c01fcfe0de5ae0b3631"
+  },
+  {
+    "path": "docs/validation/README.md",
+    "size": 575,
+    "sha256": "ac3e00e2bb5cd3cef0c4fb0cf3bac7659d117963b4f541681c0e93893ba9b21c"
+  },
+  {
+    "path": "docs/validation/format.log",
+    "size": 3680,
+    "sha256": "77c8c37b3577bc7d88b7818d858335dcf13189b7317943d0df2d0831db5cb708"
+  },
+  {
+    "path": "docs/validation/ui-tests.json",
+    "size": 6450,
+    "sha256": "26d0a68f79216b97062c82b17ac58b8128fe3a1a2e8e31871ec88309f10390b0"
+  },
+  {
+    "path": "firebase.json",
+    "size": 418,
+    "sha256": "3eeba9709337d639507854c178b9a5ff67584ee49522781016a1a0b8ebbbcc0c"
+  },
+  {
+    "path": "package.json",
+    "size": 474,
+    "sha256": "12bbaaba5830e08d7130df329f2c26ffcadaa5c1febc9ceb9ae6afd5e2588cbc"
+  },
+  {
+    "path": "packages/contracts/README.md",
+    "size": 320,
+    "sha256": "d42730f0183673f01cd3e2a897e241bb2bc5d71c88c339dad54f55ced85aeff8"
+  },
+  {
+    "path": "packages/contracts/enrollment-request.schema.json",
+    "size": 766,
+    "sha256": "fbff21facd3d316482aa427031f425616c555b685ec18880345de1eba53539ed"
+  },
+  {
+    "path": "previews/README.md",
+    "size": 415,
+    "sha256": "918cf4851acec138b4d6ff1df0417bd010dbb61fe3043daf093c7c8dee034b49"
+  },
+  {
+    "path": "previews/contact-sheets/VibeCheck_Admin_Onboarding_Previews.png",
+    "size": 990557,
+    "sha256": "cc0a99ad519cf309624c2ab7303c85f11772c0bc7b91fb6c0708408e2053f646"
+  },
+  {
+    "path": "previews/contact-sheets/VibeCheck_Admin_Portal_Previews.png",
+    "size": 912769,
+    "sha256": "7a3c102c892dfbdfbc1ee5501849153ca4afe70dff7eba1a009fde43d4d11d41"
+  },
+  {
+    "path": "previews/contact-sheets/VibeCheck_Branding_Groups_Previews.png",
+    "size": 694296,
+    "sha256": "65576c57cd2edc2dc9c94de0516b6d24efa4fa7acaed79ed8165a771ee2f29f5"
+  },
+  {
+    "path": "previews/contact-sheets/VibeCheck_DNA_Extended_Previews.png",
+    "size": 253650,
+    "sha256": "c47ffa6bf5bb743438336b990bebef8b717dfa81cde0cad5838bdfb35975d027"
+  },
+  {
+    "path": "previews/contact-sheets/VibeCheck_DNA_Lab_Previews.png",
+    "size": 529508,
+    "sha256": "d8f7dc0e5ec8f90adfa9f4c12178f66f18fe74237a408cddef5c7739e302f012"
+  },
+  {
+    "path": "previews/contact-sheets/VibeCheck_Discover_Previews.png",
+    "size": 414284,
+    "sha256": "b6b0815679e9c9a1964ad8dda8e36ba8128ef998abb6a1f0f0b92705cb30381a"
+  },
+  {
+    "path": "previews/contact-sheets/VibeCheck_Duel_Previews.png",
+    "size": 501330,
+    "sha256": "f9cb6aadaae78a2740fa26b160de24e6d2d773e0b1308d3b3353bf93298a9bf7"
+  },
+  {
+    "path": "previews/contact-sheets/VibeCheck_Friend_Round_Previews.png",
+    "size": 227250,
+    "sha256": "67d943d33c9895f26303e363fad17b9a9f46c0435ba632aebd0115490c75d39a"
+  },
+  {
+    "path": "previews/contact-sheets/VibeCheck_Mutuals_Previews.png",
+    "size": 335871,
+    "sha256": "581417c52eeeb61189029f3c63e18d1ec3d83da3b19d4da2d021d346aca3e076"
+  },
+  {
+    "path": "previews/contact-sheets/VibeCheck_Onboarding_Previews.png",
+    "size": 742413,
+    "sha256": "a85a017b6da0b7730703552aa5b2dad1a7ff843ccd8914e888032d9a896b353c"
+  },
+  {
+    "path": "previews/contact-sheets/VibeCheck_Profile_Flow_Previews.png",
+    "size": 533629,
+    "sha256": "789d05c73eb9fa1a77b38590f03b5a8d857243f7cf61b11dc106dbcfb6926d1f"
+  },
+  {
+    "path": "previews/contact-sheets/VibeCheck_Profile_Vibe_Admin_Previews.png",
+    "size": 786605,
+    "sha256": "2239527c91fd83f4dba76a70e6ba8f26885d76d63f7c6df5d3dc6408216171ae"
+  },
+  {
+    "path": "previews/contact-sheets/VibeCheck_Settings_Previews.png",
+    "size": 638033,
+    "sha256": "ed095346e46f540a529a5eec04b05a595b38c99c52af152ceaae18d52ed4437d"
+  },
+  {
+    "path": "previews/contact-sheets/VibeCheck_Tribes_Previews.png",
+    "size": 453792,
+    "sha256": "d5d2a104a62009a8bb3827a0c7f5ab5d7cd42cfe00196efff532ff4b64b03cfc"
+  },
+  {
+    "path": "previews/contact-sheets/VibeCheck_VP_Control_Previews.png",
+    "size": 701746,
+    "sha256": "fbccf0cb98529fedd72998187e3dd89774dcf0425db1f641d73fbaaacd61e1d6"
+  },
+  {
+    "path": "previews/galleries/VibeCheck_Branding_Groups_Gallery.html",
+    "size": 2031570,
+    "sha256": "8e5b1d2489c7a052c1db1b264ececf3f2d476c7eb0a46b9155eb5d4d2ea76b1e"
+  },
+  {
+    "path": "previews/galleries/VibeCheck_VP_Screen_Gallery.html",
+    "size": 2556180,
+    "sha256": "521f5fc44c64c26fef24ed708fa42759290c22c34ce1434ca6b3008ecf54d320"
+  },
+  {
+    "path": "previews/web/_expo/static/js/web/index-f3c13c012c7023723fdf95a843f77444.js",
+    "size": 1333470,
+    "sha256": "7f0c71ccd50cf342ba26154fe1e0ada6af56e23a7f413aa93ed5d710047549d4"
+  },
+  {
+    "path": "previews/web/assets/____vibecheck-mobile/node_modules/@expo-google-fonts/oswald/200ExtraLight/Oswald_200ExtraLight.b93bfe0fa46583f08b6545ecd4d8eb76.ttf",
+    "size": 87204,
+    "sha256": "f86a55a87173edf4887e852c70d5324cb77c8e5d03980bc67e7053f497f499e2"
+  },
+  {
+    "path": "previews/web/assets/____vibecheck-mobile/node_modules/@expo-google-fonts/oswald/300Light/Oswald_300Light.c22230953a772cc906c0df1a6d9131f7.ttf",
+    "size": 87480,
+    "sha256": "23b4578a6a0c36539ea0a78481ec662fd443e933b9fc768ebd8ce9e12b658b32"
+  },
+  {
+    "path": "previews/web/assets/____vibecheck-mobile/node_modules/@expo-google-fonts/oswald/400Regular/Oswald_400Regular.d45595bb6fcd5d3e94061e4f2aa84b86.ttf",
+    "size": 87248,
+    "sha256": "147373bfe10a9b1e0eb649bcf6408566d0cb7334271845f24d4c224cca1c4412"
+  },
+  {
+    "path": "previews/web/assets/____vibecheck-mobile/node_modules/@expo-google-fonts/oswald/500Medium/Oswald_500Medium.7a9092c0781d0138d4ed395c9e8b0b45.ttf",
+    "size": 87592,
+    "sha256": "d59f15623d7920a75bfc1fbe2e0099d17fd98931fae8c268e3d1777b78c7a30f"
+  },
+  {
+    "path": "previews/web/assets/____vibecheck-mobile/node_modules/@expo-google-fonts/oswald/600SemiBold/Oswald_600SemiBold.a96a1c662a5d61fee4a0b929b3a504e3.ttf",
+    "size": 87604,
+    "sha256": "901c0d593fcb06080fd49d01262391254e472efd4e1d21734557e9ef869922d6"
+  },
+  {
+    "path": "previews/web/assets/____vibecheck-mobile/node_modules/@expo-google-fonts/oswald/700Bold/Oswald_700Bold.10c64324bb2a7a3fef799c573e0ce19f.ttf",
+    "size": 87600,
+    "sha256": "21843a0ccca2e97030da1330961646510ed6e9b8bb39620974c1195b9803034a"
+  },
+  {
+    "path": "previews/web/assets/____vibecheck-mobile/node_modules/@expo-google-fonts/space-grotesk/300Light/SpaceGrotesk_300Light.9ef30f36fbe394633b7235332346f5b1.ttf",
+    "size": 86612,
+    "sha256": "4ea1b1687f9c1994228e842ef35941c72f125e97da80dacdcbecd9184d0ae185"
+  },
+  {
+    "path": "previews/web/assets/____vibecheck-mobile/node_modules/@expo-google-fonts/space-grotesk/400Regular/SpaceGrotesk_400Regular.778bb9a271006ab9d103287699611325.ttf",
+    "size": 86588,
+    "sha256": "637578d47b0e70e02b3eb5056847dd9add17bd683234d28f5d11a6cf66ff2725"
+  },
+  {
+    "path": "previews/web/assets/____vibecheck-mobile/node_modules/@expo-google-fonts/space-grotesk/500Medium/SpaceGrotesk_500Medium.518133df6fcaf4237f97187e2ea1019e.ttf",
+    "size": 86612,
+    "sha256": "d8135bce6603398f3d0cdb478a018d7fa869b0168d037a9408cad23e030bfa7a"
+  },
+  {
+    "path": "previews/web/assets/____vibecheck-mobile/node_modules/@expo-google-fonts/space-grotesk/600SemiBold/SpaceGrotesk_600SemiBold.b7bae4f584fc5d817de4178708946eb0.ttf",
+    "size": 86572,
+    "sha256": "279a5d22b8ab377f41706af566610667db3941b069b50187b98af09ca3b08f91"
+  },
+  {
+    "path": "previews/web/assets/____vibecheck-mobile/node_modules/@expo-google-fonts/space-grotesk/700Bold/SpaceGrotesk_700Bold.52e5e29a7805a81bac01a170e45d103d.ttf",
+    "size": 86516,
+    "sha256": "8fb63865c6afd083723dc1775548306b7751f20397bebcb79646032c598c81b9"
+  },
+  {
+    "path": "previews/web/assets/____vibecheck-mobile/node_modules/@react-navigation/elements/lib/module/assets/back-icon-mask.0a328cd9c1afd0afe8e3b1ec5165b1b4.png",
+    "size": 653,
+    "sha256": "9adb8c5efca932e2b732b293da813bd2e31952263056bce9e2517fec0f0b6a76"
+  },
+  {
+    "path": "previews/web/assets/____vibecheck-mobile/node_modules/@react-navigation/elements/lib/module/assets/back-icon.35ba0eaec5a4f5ed12ca16fabeae451d.png",
+    "size": 207,
+    "sha256": "84cf5eb3b20250f69e0e4733beb4da5f417f0682892a5ad1b5e62570753c21b1"
+  },
+  {
+    "path": "previews/web/assets/____vibecheck-mobile/node_modules/@react-navigation/elements/lib/module/assets/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55.png",
+    "size": 220,
+    "sha256": "d03a5cd7a66ef10c5147916f9d5878b2d0a0a5ad46f405a31cd9967efaa55afd"
+  },
+  {
+    "path": "previews/web/assets/____vibecheck-mobile/node_modules/@react-navigation/elements/lib/module/assets/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@2x.png",
+    "size": 334,
+    "sha256": "ab5613d2ce70fa67c5926e831353664945199fc195fa6fe76c5fe3cec452e31a"
+  },
+  {
+    "path": "previews/web/assets/____vibecheck-mobile/node_modules/@react-navigation/elements/lib/module/assets/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@3x.png",
+    "size": 502,
+    "sha256": "c4e54e6a0a7de636aa153378fbc62ea4a41695bfedf807f90df7b18ffd733f67"
+  },
+  {
+    "path": "previews/web/assets/____vibecheck-mobile/node_modules/@react-navigation/elements/lib/module/assets/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@4x.png",
+    "size": 645,
+    "sha256": "c86bb485eee687e06c500fc4234f51a6784b4530c2ae11d0c76481110bce3105"
+  },
+  {
+    "path": "previews/web/assets/____vibecheck-mobile/node_modules/@react-navigation/elements/lib/module/assets/close-icon.808e1b1b9b53114ec2838071a7e6daa7.png",
+    "size": 141,
+    "sha256": "b1bc1810ca23e2c38cd76971c43591d726161061240d8b792b05757196ddb528"
+  },
+  {
+    "path": "previews/web/assets/____vibecheck-mobile/node_modules/@react-navigation/elements/lib/module/assets/close-icon.808e1b1b9b53114ec2838071a7e6daa7@2x.png",
+    "size": 201,
+    "sha256": "cbdf9213e55f65c48d076acd8423b7c9aee4f1b81101ff6c95a38c4cd8a86461"
+  },
+  {
+    "path": "previews/web/assets/____vibecheck-mobile/node_modules/@react-navigation/elements/lib/module/assets/close-icon.808e1b1b9b53114ec2838071a7e6daa7@3x.png",
+    "size": 266,
+    "sha256": "d05c9d30d79f45a78e5585a2e7ec67c6a06a883dd9137e1d5059e8c87b33ce76"
+  },
+  {
+    "path": "previews/web/assets/____vibecheck-mobile/node_modules/@react-navigation/elements/lib/module/assets/close-icon.808e1b1b9b53114ec2838071a7e6daa7@4x.png",
+    "size": 332,
+    "sha256": "2325c53a73e54c438cbbc60dffdd8b513d471ba42e2f56713ef404b95e0ca1fc"
+  },
+  {
+    "path": "previews/web/assets/____vibecheck-mobile/node_modules/@react-navigation/elements/lib/module/assets/search-icon.286d67d3f74808a60a78d3ebf1a5fb57.png",
+    "size": 928,
+    "sha256": "5d075e0c287c4f4441b5b5c8fc7ea5cd27c11bb617ecea09755955bcb1889083"
+  },
+  {
+    "path": "previews/web/index.html",
+    "size": 1194,
+    "sha256": "a3b1de76234503640db5c33258a28d797fe4b8331d19f4d19fff865ac615ee77"
+  },
+  {
+    "path": "previews/web/metadata.json",
+    "size": 49,
+    "sha256": "aa5f19cc84d41c0f8c70ececb2bc82e863227ea1e121632aca879eb616056991"
+  },
+  {
+    "path": "tools/README.md",
+    "size": 329,
+    "sha256": "24fb0ea7a0d23fe0a14e3c1377ccae8ad20afe8dd1580c8bb5218176b594a09d"
+  },
+  {
+    "path": "tools/generate-actions.cjs",
+    "size": 1750,
+    "sha256": "6412749d6ba0c27c3d6e68cb9a840ff26fe677b67202697f00bcf8626a8e7204"
+  },
+  {
+    "path": "tools/verify_package.py",
+    "size": 583,
+    "sha256": "e6bd6c771db7589c069b17b098935e9781deb9ede7296323c6ecfa70a6637077"
+  }
+]

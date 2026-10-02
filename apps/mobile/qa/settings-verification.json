@@ -1,0 +1,21 @@
+{
+  "checks": [
+    "Settings search and recent searches",
+    "Privacy audience and storage retry",
+    "Security detail does not fake enablement",
+    "Notification preferences and validated quiet hours",
+    "Unsaved settings guard",
+    "DNA retake archives previous choices",
+    "Per-Tribe preferences and admin boundary",
+    "Local block hides discovery and prevents requests",
+    "Custom words conceal peer messages",
+    "Motion remains shared, text-size demonstration",
+    "Feedback validation/draft confirmation",
+    "Local data export download",
+    "Sensitive confirmations and unavailable account deletion",
+    "Logout preview closes and resumes without losing data",
+    "Reload persistence, keyboard, 320px, reduced motion",
+    "Accessibility scans on all principal pages"
+  ],
+  "runtimeErrors": []
+}

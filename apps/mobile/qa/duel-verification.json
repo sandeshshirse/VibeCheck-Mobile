@@ -1,0 +1,19 @@
+{
+  "checks": [
+    "Eight connected screens and doodles",
+    "Custom mix guard",
+    "Empty friends and random selection",
+    "Timer pause",
+    "Storage failure preserves choices",
+    "Open reveal and private reveal modes",
+    "Resume saved question",
+    "Ten-question scoring, skip exclusion",
+    "Post-result answer comparison",
+    "Replace unfinished confirmation",
+    "Prediction validation",
+    "History survives reload, no duplicate results",
+    "Narrow layout, keyboard, reduced motion",
+    "Eleven accessibility scans"
+  ],
+  "runtimeErrors": []
+}

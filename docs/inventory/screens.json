@@ -1,0 +1,792 @@
+[
+  {
+    "export": "AdminWelcomeScreen",
+    "feature": "admin-onboarding",
+    "source": "apps/mobile/src/features/admin-onboarding/screens/AdminScreens.tsx"
+  },
+  {
+    "export": "AdminIdentityScreen",
+    "feature": "admin-onboarding",
+    "source": "apps/mobile/src/features/admin-onboarding/screens/AdminScreens.tsx"
+  },
+  {
+    "export": "AdminIDScreen",
+    "feature": "admin-onboarding",
+    "source": "apps/mobile/src/features/admin-onboarding/screens/AdminScreens.tsx"
+  },
+  {
+    "export": "AdminConfirmIDScreen",
+    "feature": "admin-onboarding",
+    "source": "apps/mobile/src/features/admin-onboarding/screens/AdminScreens.tsx"
+  },
+  {
+    "export": "AdminCreateGroupScreen",
+    "feature": "admin-onboarding",
+    "source": "apps/mobile/src/features/admin-onboarding/screens/AdminScreens.tsx"
+  },
+  {
+    "export": "AdminBrandingScreen",
+    "feature": "admin-onboarding",
+    "source": "apps/mobile/src/features/admin-onboarding/screens/AdminScreens.tsx"
+  },
+  {
+    "export": "AdminBrandPreviewScreen",
+    "feature": "admin-onboarding",
+    "source": "apps/mobile/src/features/admin-onboarding/screens/AdminScreens.tsx"
+  },
+  {
+    "export": "AdminAccessScreen",
+    "feature": "admin-onboarding",
+    "source": "apps/mobile/src/features/admin-onboarding/screens/AdminScreens.tsx"
+  },
+  {
+    "export": "AdminReadyScreen",
+    "feature": "admin-onboarding",
+    "source": "apps/mobile/src/features/admin-onboarding/screens/AdminScreens.tsx"
+  },
+  {
+    "export": "AdminDashboardScreen",
+    "feature": "admin-onboarding",
+    "source": "apps/mobile/src/features/admin-onboarding/screens/AdminScreens.tsx"
+  },
+  {
+    "export": "AdminRequestsScreen",
+    "feature": "admin-onboarding",
+    "source": "apps/mobile/src/features/admin-onboarding/screens/AdminScreens.tsx"
+  },
+  {
+    "export": "AdminReviewScreen",
+    "feature": "admin-onboarding",
+    "source": "apps/mobile/src/features/admin-onboarding/screens/AdminScreens.tsx"
+  },
+  {
+    "export": "AdminMembersScreen",
+    "feature": "admin-onboarding",
+    "source": "apps/mobile/src/features/admin-onboarding/screens/AdminScreens.tsx"
+  },
+  {
+    "export": "AdminAnnouncementsScreen",
+    "feature": "admin-onboarding",
+    "source": "apps/mobile/src/features/admin-onboarding/screens/AdminScreens.tsx"
+  },
+  {
+    "export": "AdminPollsScreen",
+    "feature": "admin-onboarding",
+    "source": "apps/mobile/src/features/admin-onboarding/screens/AdminScreens.tsx"
+  },
+  {
+    "export": "AdminComposeAnnouncementScreen",
+    "feature": "admin-onboarding",
+    "source": "apps/mobile/src/features/admin-onboarding/screens/AdminScreens.tsx"
+  },
+  {
+    "export": "AdminComposePollScreen",
+    "feature": "admin-onboarding",
+    "source": "apps/mobile/src/features/admin-onboarding/screens/AdminScreens.tsx"
+  },
+  {
+    "export": "AdminGroupsScreen",
+    "feature": "admin-onboarding",
+    "source": "apps/mobile/src/features/admin-onboarding/screens/AdminScreens.tsx"
+  },
+  {
+    "export": "AdminTagsScreen",
+    "feature": "admin-onboarding",
+    "source": "apps/mobile/src/features/admin-onboarding/screens/AdminScreens.tsx"
+  },
+  {
+    "export": "AdminAnalyticsScreen",
+    "feature": "admin-onboarding",
+    "source": "apps/mobile/src/features/admin-onboarding/screens/AdminScreens.tsx"
+  },
+  {
+    "export": "AdminMemberPreviewScreen",
+    "feature": "admin-onboarding",
+    "source": "apps/mobile/src/features/admin-onboarding/screens/AdminScreens.tsx"
+  },
+  {
+    "export": "AdminHelpScreen",
+    "feature": "admin-onboarding",
+    "source": "apps/mobile/src/features/admin-onboarding/screens/AdminScreens.tsx"
+  },
+  {
+    "export": "BrandHomeScreen",
+    "feature": "branding",
+    "source": "apps/mobile/src/features/branding/screens/BrandScreens.tsx"
+  },
+  {
+    "export": "BrandLogoScreen",
+    "feature": "branding",
+    "source": "apps/mobile/src/features/branding/screens/BrandScreens.tsx"
+  },
+  {
+    "export": "BrandColorsScreen",
+    "feature": "branding",
+    "source": "apps/mobile/src/features/branding/screens/BrandScreens.tsx"
+  },
+  {
+    "export": "BrandIdentityScreen",
+    "feature": "branding",
+    "source": "apps/mobile/src/features/branding/screens/BrandScreens.tsx"
+  },
+  {
+    "export": "BrandStyleScreen",
+    "feature": "branding",
+    "source": "apps/mobile/src/features/branding/screens/BrandScreens.tsx"
+  },
+  {
+    "export": "BrandPreviewScreen",
+    "feature": "branding",
+    "source": "apps/mobile/src/features/branding/screens/BrandScreens.tsx"
+  },
+  {
+    "export": "BrandMorePreviewScreen",
+    "feature": "branding",
+    "source": "apps/mobile/src/features/branding/screens/BrandScreens.tsx"
+  },
+  {
+    "export": "BrandSummaryScreen",
+    "feature": "branding",
+    "source": "apps/mobile/src/features/branding/screens/BrandScreens.tsx"
+  },
+  {
+    "export": "BrandPublishScreen",
+    "feature": "branding",
+    "source": "apps/mobile/src/features/branding/screens/BrandScreens.tsx"
+  },
+  {
+    "export": "BrandPublishedScreen",
+    "feature": "branding",
+    "source": "apps/mobile/src/features/branding/screens/BrandScreens.tsx"
+  },
+  {
+    "export": "CollegeInfoScreen",
+    "feature": "branding",
+    "source": "apps/mobile/src/features/branding/screens/BrandScreens.tsx"
+  },
+  {
+    "export": "ClubsScreen",
+    "feature": "clubs",
+    "source": "apps/mobile/src/features/clubs/screens/ClubsScreen.tsx"
+  },
+  {
+    "export": "RequestsScreen",
+    "feature": "connections",
+    "source": "apps/mobile/src/features/connections/screens/ConnectionsScreens.tsx"
+  },
+  {
+    "export": "FriendsScreen",
+    "feature": "connections",
+    "source": "apps/mobile/src/features/connections/screens/ConnectionsScreens.tsx"
+  },
+  {
+    "export": "FriendRoundScreen",
+    "feature": "connections",
+    "source": "apps/mobile/src/features/connections/screens/ConnectionsScreens.tsx"
+  },
+  {
+    "export": "DiscoverScreen",
+    "feature": "discovery",
+    "source": "apps/mobile/src/features/discovery/screens/DiscoverScreens.tsx"
+  },
+  {
+    "export": "StudentScreen",
+    "feature": "discovery",
+    "source": "apps/mobile/src/features/discovery/screens/DiscoverScreens.tsx"
+  },
+  {
+    "export": "DNAOverviewScreen",
+    "feature": "dna",
+    "source": "apps/mobile/src/features/dna/screens/DNAExtraScreens.tsx"
+  },
+  {
+    "export": "EditDNAScreen",
+    "feature": "dna",
+    "source": "apps/mobile/src/features/dna/screens/DNAExtraScreens.tsx"
+  },
+  {
+    "export": "DNACategoryViewScreen",
+    "feature": "dna",
+    "source": "apps/mobile/src/features/dna/screens/DNAExtraScreens.tsx"
+  },
+  {
+    "export": "DNARingsScreen",
+    "feature": "dna",
+    "source": "apps/mobile/src/features/dna/screens/DNAExtraScreens.tsx"
+  },
+  {
+    "export": "DNAMiniScreen",
+    "feature": "dna",
+    "source": "apps/mobile/src/features/dna/screens/DNAExtraScreens.tsx"
+  },
+  {
+    "export": "LabScreen",
+    "feature": "dna",
+    "source": "apps/mobile/src/features/dna/screens/LabScreens.tsx"
+  },
+  {
+    "export": "CategoriesScreen",
+    "feature": "dna",
+    "source": "apps/mobile/src/features/dna/screens/LabScreens.tsx"
+  },
+  {
+    "export": "WebScreen",
+    "feature": "dna",
+    "source": "apps/mobile/src/features/dna/screens/LabScreens.tsx"
+  },
+  {
+    "export": "CategoryScreen",
+    "feature": "dna",
+    "source": "apps/mobile/src/features/dna/screens/LabScreens.tsx"
+  },
+  {
+    "export": "QuestionsScreen",
+    "feature": "dna",
+    "source": "apps/mobile/src/features/dna/screens/LabScreens.tsx"
+  },
+  {
+    "export": "ResultScreen",
+    "feature": "dna",
+    "source": "apps/mobile/src/features/dna/screens/LabScreens.tsx"
+  },
+  {
+    "export": "DuelStartScreen",
+    "feature": "duels",
+    "source": "apps/mobile/src/features/duels/screens/DuelScreens.tsx"
+  },
+  {
+    "export": "DuelCategoriesScreen",
+    "feature": "duels",
+    "source": "apps/mobile/src/features/duels/screens/DuelScreens.tsx"
+  },
+  {
+    "export": "DuelOpponentsScreen",
+    "feature": "duels",
+    "source": "apps/mobile/src/features/duels/screens/DuelScreens.tsx"
+  },
+  {
+    "export": "DuelLobbyScreen",
+    "feature": "duels",
+    "source": "apps/mobile/src/features/duels/screens/DuelScreens.tsx"
+  },
+  {
+    "export": "DuelQuestionScreen",
+    "feature": "duels",
+    "source": "apps/mobile/src/features/duels/screens/DuelScreens.tsx"
+  },
+  {
+    "export": "DuelRevealScreen",
+    "feature": "duels",
+    "source": "apps/mobile/src/features/duels/screens/DuelScreens.tsx"
+  },
+  {
+    "export": "DuelResultScreen",
+    "feature": "duels",
+    "source": "apps/mobile/src/features/duels/screens/DuelScreens.tsx"
+  },
+  {
+    "export": "DuelBoardScreen",
+    "feature": "duels",
+    "source": "apps/mobile/src/features/duels/screens/DuelScreens.tsx"
+  },
+  {
+    "export": "RoundPlayScreen",
+    "feature": "friend-rounds",
+    "source": "apps/mobile/src/features/friend-rounds/screens/RoundScreens.tsx"
+  },
+  {
+    "export": "GMGroupsScreen",
+    "feature": "group-management",
+    "source": "apps/mobile/src/features/group-management/screens/GroupScreens.tsx"
+  },
+  {
+    "export": "GMCreateScreen",
+    "feature": "group-management",
+    "source": "apps/mobile/src/features/group-management/screens/GroupScreens.tsx"
+  },
+  {
+    "export": "GMDetailScreen",
+    "feature": "group-management",
+    "source": "apps/mobile/src/features/group-management/screens/GroupScreens.tsx"
+  },
+  {
+    "export": "GMMembersScreen",
+    "feature": "group-management",
+    "source": "apps/mobile/src/features/group-management/screens/GroupScreens.tsx"
+  },
+  {
+    "export": "GMAddScreen",
+    "feature": "group-management",
+    "source": "apps/mobile/src/features/group-management/screens/GroupScreens.tsx"
+  },
+  {
+    "export": "GMPromoteScreen",
+    "feature": "group-management",
+    "source": "apps/mobile/src/features/group-management/screens/GroupScreens.tsx"
+  },
+  {
+    "export": "GMRemoveScreen",
+    "feature": "group-management",
+    "source": "apps/mobile/src/features/group-management/screens/GroupScreens.tsx"
+  },
+  {
+    "export": "GMSettingsScreen",
+    "feature": "group-management",
+    "source": "apps/mobile/src/features/group-management/screens/GroupScreens.tsx"
+  },
+  {
+    "export": "GMEditScreen",
+    "feature": "group-management",
+    "source": "apps/mobile/src/features/group-management/screens/GroupScreens.tsx"
+  },
+  {
+    "export": "GMEventsScreen",
+    "feature": "group-management",
+    "source": "apps/mobile/src/features/group-management/screens/GroupScreens.tsx"
+  },
+  {
+    "export": "GMCreateEventScreen",
+    "feature": "group-management",
+    "source": "apps/mobile/src/features/group-management/screens/GroupScreens.tsx"
+  },
+  {
+    "export": "EntrySplashScreen",
+    "feature": "onboarding",
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
+  },
+  {
+    "export": "EntryWelcomeScreen",
+    "feature": "onboarding",
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
+  },
+  {
+    "export": "EntryIntroScreen",
+    "feature": "onboarding",
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
+  },
+  {
+    "export": "EntryIcebreakersScreen",
+    "feature": "onboarding",
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
+  },
+  {
+    "export": "EntryRoleScreen",
+    "feature": "onboarding",
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
+  },
+  {
+    "export": "EntrySignInScreen",
+    "feature": "onboarding",
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
+  },
+  {
+    "export": "EntryAlternativeScreen",
+    "feature": "onboarding",
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
+  },
+  {
+    "export": "EntryEmailScreen",
+    "feature": "onboarding",
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
+  },
+  {
+    "export": "EntryCollegesScreen",
+    "feature": "onboarding",
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
+  },
+  {
+    "export": "EntryGroupScreen",
+    "feature": "onboarding",
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
+  },
+  {
+    "export": "EntryIDScreen",
+    "feature": "onboarding",
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
+  },
+  {
+    "export": "EntryConfirmScreen",
+    "feature": "onboarding",
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
+  },
+  {
+    "export": "EntryPendingScreen",
+    "feature": "onboarding",
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
+  },
+  {
+    "export": "EntryRejectedScreen",
+    "feature": "onboarding",
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
+  },
+  {
+    "export": "EntryApprovedScreen",
+    "feature": "onboarding",
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
+  },
+  {
+    "export": "EntryHypeScreen",
+    "feature": "onboarding",
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
+  },
+  {
+    "export": "EntryProfileScreen",
+    "feature": "onboarding",
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
+  },
+  {
+    "export": "EntryAvatarScreen",
+    "feature": "onboarding",
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
+  },
+  {
+    "export": "EntryProfilePreviewScreen",
+    "feature": "onboarding",
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
+  },
+  {
+    "export": "EntryCreatedScreen",
+    "feature": "onboarding",
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
+  },
+  {
+    "export": "EntryVibeIntroScreen",
+    "feature": "onboarding",
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
+  },
+  {
+    "export": "EntryVibeQuestionScreen",
+    "feature": "onboarding",
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
+  },
+  {
+    "export": "EntryVibeResultScreen",
+    "feature": "onboarding",
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
+  },
+  {
+    "export": "EntryHomeScreen",
+    "feature": "onboarding",
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
+  },
+  {
+    "export": "EntryCreateGroupScreen",
+    "feature": "onboarding",
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
+  },
+  {
+    "export": "EntryAdminScreen",
+    "feature": "onboarding",
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
+  },
+  {
+    "export": "EntryAdminReviewScreen",
+    "feature": "onboarding",
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
+  },
+  {
+    "export": "EntryAdminSettingsScreen",
+    "feature": "onboarding",
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
+  },
+  {
+    "export": "EntryHelpScreen",
+    "feature": "onboarding",
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
+  },
+  {
+    "export": "EntryPoliciesScreen",
+    "feature": "onboarding",
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
+  },
+  {
+    "export": "EntryMissingCollegeScreen",
+    "feature": "onboarding",
+    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
+  },
+  {
+    "export": "ProfileDNAScreen",
+    "feature": "profile",
+    "source": "apps/mobile/src/features/profile/screens/ProfileFlowScreens.tsx"
+  },
+  {
+    "export": "VibePeekScreen",
+    "feature": "profile",
+    "source": "apps/mobile/src/features/profile/screens/ProfileFlowScreens.tsx"
+  },
+  {
+    "export": "ExploreTagsScreen",
+    "feature": "profile",
+    "source": "apps/mobile/src/features/profile/screens/ProfileFlowScreens.tsx"
+  },
+  {
+    "export": "ProfileScreen",
+    "feature": "profile",
+    "source": "apps/mobile/src/features/profile/screens/ProfileScreen.tsx"
+  },
+  {
+    "export": "SettingsHomeScreen",
+    "feature": "settings",
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx"
+  },
+  {
+    "export": "SettingsPrivacyScreen",
+    "feature": "settings",
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx"
+  },
+  {
+    "export": "SettingsNotificationsScreen",
+    "feature": "settings",
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx"
+  },
+  {
+    "export": "SettingsQuietScreen",
+    "feature": "settings",
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx"
+  },
+  {
+    "export": "SettingsLabScreen",
+    "feature": "settings",
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx"
+  },
+  {
+    "export": "SettingsInsightsScreen",
+    "feature": "settings",
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx"
+  },
+  {
+    "export": "SettingsRetakeScreen",
+    "feature": "settings",
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx"
+  },
+  {
+    "export": "SettingsTribesScreen",
+    "feature": "settings",
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx"
+  },
+  {
+    "export": "SettingsSafetyScreen",
+    "feature": "settings",
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx"
+  },
+  {
+    "export": "SettingsAccountScreen",
+    "feature": "settings",
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx"
+  },
+  {
+    "export": "SettingsAppearanceScreen",
+    "feature": "settings",
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx"
+  },
+  {
+    "export": "SettingsWellbeingScreen",
+    "feature": "settings",
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx"
+  },
+  {
+    "export": "SettingsDataScreen",
+    "feature": "settings",
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx"
+  },
+  {
+    "export": "SettingsPermissionsScreen",
+    "feature": "settings",
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx"
+  },
+  {
+    "export": "SettingsSupportScreen",
+    "feature": "settings",
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx"
+  },
+  {
+    "export": "SettingsFeedbackScreen",
+    "feature": "settings",
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx"
+  },
+  {
+    "export": "SettingsInfoScreen",
+    "feature": "settings",
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx"
+  },
+  {
+    "export": "SettingsAboutScreen",
+    "feature": "settings",
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx"
+  },
+  {
+    "export": "SettingsDangerScreen",
+    "feature": "settings",
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx"
+  },
+  {
+    "export": "SettingsLogoutScreen",
+    "feature": "settings",
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx"
+  },
+  {
+    "export": "PreviewWelcomeScreen",
+    "feature": "settings",
+    "source": "apps/mobile/src/features/settings/screens/SettingsScreens.tsx"
+  },
+  {
+    "export": "TribesScreen",
+    "feature": "tribes",
+    "source": "apps/mobile/src/features/tribes/screens/TribeScreens.tsx"
+  },
+  {
+    "export": "TribeRoomScreen",
+    "feature": "tribes",
+    "source": "apps/mobile/src/features/tribes/screens/TribeScreens.tsx"
+  },
+  {
+    "export": "CreateTribePlanScreen",
+    "feature": "tribes",
+    "source": "apps/mobile/src/features/tribes/screens/TribeScreens.tsx"
+  },
+  {
+    "export": "TribePlanScreen",
+    "feature": "tribes",
+    "source": "apps/mobile/src/features/tribes/screens/TribeScreens.tsx"
+  },
+  {
+    "export": "VPDashboardScreen",
+    "feature": "vp-control",
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx"
+  },
+  {
+    "export": "VPSoulsScreen",
+    "feature": "vp-control",
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx"
+  },
+  {
+    "export": "VPSoulScreen",
+    "feature": "vp-control",
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx"
+  },
+  {
+    "export": "VPManageScreen",
+    "feature": "vp-control",
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx"
+  },
+  {
+    "export": "VPAccessScreen",
+    "feature": "vp-control",
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx"
+  },
+  {
+    "export": "VPAnnouncementsScreen",
+    "feature": "vp-control",
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx"
+  },
+  {
+    "export": "VPComposeAnnouncementScreen",
+    "feature": "vp-control",
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx"
+  },
+  {
+    "export": "VPPollsScreen",
+    "feature": "vp-control",
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx"
+  },
+  {
+    "export": "VPComposePollScreen",
+    "feature": "vp-control",
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx"
+  },
+  {
+    "export": "VPPollScreen",
+    "feature": "vp-control",
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx"
+  },
+  {
+    "export": "VPAnalyticsScreen",
+    "feature": "vp-control",
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx"
+  },
+  {
+    "export": "VPGroupsScreen",
+    "feature": "vp-control",
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx"
+  },
+  {
+    "export": "VPGroupScreen",
+    "feature": "vp-control",
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx"
+  },
+  {
+    "export": "VPQuickScreen",
+    "feature": "vp-control",
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx"
+  },
+  {
+    "export": "VPSettingsScreen",
+    "feature": "vp-control",
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx"
+  },
+  {
+    "export": "VPProfileScreen",
+    "feature": "vp-control",
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx"
+  },
+  {
+    "export": "VPNotificationsScreen",
+    "feature": "vp-control",
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx"
+  },
+  {
+    "export": "VPActivityScreen",
+    "feature": "vp-control",
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx"
+  },
+  {
+    "export": "VPReportsScreen",
+    "feature": "vp-control",
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx"
+  },
+  {
+    "export": "VPExportScreen",
+    "feature": "vp-control",
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx"
+  },
+  {
+    "export": "VPPrivacyScreen",
+    "feature": "vp-control",
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx"
+  },
+  {
+    "export": "VPAccountScreen",
+    "feature": "vp-control",
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx"
+  },
+  {
+    "export": "VPHelpScreen",
+    "feature": "vp-control",
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx"
+  },
+  {
+    "export": "VPLogoutScreen",
+    "feature": "vp-control",
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx"
+  },
+  {
+    "export": "VPDNAScreen",
+    "feature": "vp-control",
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx"
+  },
+  {
+    "export": "VPCreateDNAScreen",
+    "feature": "vp-control",
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx"
+  },
+  {
+    "export": "VPCommunityDNAScreen",
+    "feature": "vp-control",
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx"
+  },
+  {
+    "export": "VPCommunityCategoryScreen",
+    "feature": "vp-control",
+    "source": "apps/mobile/src/features/vp-control/screens/VPScreens.tsx"
+  }
+]

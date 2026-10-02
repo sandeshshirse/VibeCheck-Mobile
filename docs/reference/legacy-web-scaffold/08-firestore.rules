@@ -1,0 +1,89 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Utility functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.admin == true || 
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+    
+    function isVerified() {
+      return isSignedIn() && (
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) ||
+        isAdmin()
+      );
+    }
+
+    // User profiles
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow write: if isOwner(userId) || isAdmin();
+    }
+
+    // Pending users for identification
+    match /pending_users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // Follower relationships
+    match /followers/{followId} {
+      allow read: if isSignedIn();
+      allow create, delete: if isSignedIn() && followId.startsWith(request.auth.uid);
+    }
+
+    // Admins list
+    match /admins/{userId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    // Tags
+    match /tags/{tagId} {
+      allow read: if isSignedIn();
+      allow write: if isVerified();
+    }
+
+    // Groups
+    match /groups/{groupId} {
+      allow read: if isSignedIn();
+      allow create: if isVerified();
+      allow update, delete: if isVerified() && resource.data.createdBy == request.auth.uid;
+      
+      // Messages within groups
+      match /messages/{messageId} {
+        allow read: if isSignedIn();
+        allow create: if isVerified();
+      }
+    }
+
+    // Global Yap Zone
+    match /global_chat/{messageId} {
+      allow read: if isSignedIn();
+      allow create: if isVerified();
+    }
+
+    // Admin settings
+    match /admin_settings/{settingId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+  }
+}

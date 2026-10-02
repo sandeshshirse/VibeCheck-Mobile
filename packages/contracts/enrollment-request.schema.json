@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Enrollment submission input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "collegeId",
+    "realName",
+    "phone",
+    "idObjectPath",
+    "idempotencyKey"
+  ],
+  "properties": {
+    "collegeId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "realName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "phone": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32
+    },
+    "idObjectPath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "idempotencyKey": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    }
+  }
+}
