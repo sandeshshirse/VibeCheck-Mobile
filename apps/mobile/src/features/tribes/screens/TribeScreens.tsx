@@ -82,12 +82,6 @@ export function TribesScreen({ navigation }: any) {
       brand="VIBECHECK / TRIBES"
       title={"FIND YOUR PEOPLE.\nMAKE SOME PLANS."}
       subtitle="Six rooms. A whole campus of possibilities."
-      footer={
-        <PrimaryAction
-          label="Back to my profile"
-          onPress={() => navigation.popTo("Profile")}
-        />
-      }
     >
       <Note />
       <Status notice={notice} />

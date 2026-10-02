@@ -2,7 +2,7 @@
 
 | Area | Actual state |
 |---|---|
-| Frontend | Existing connected Expo UI, 158 exported screen symbols, regrouped into feature directories |
+| Frontend | Existing Expo UI with a shared student tab shell, 158 exported screen symbols, regrouped into feature directories |
 | Artwork | Editable TSX SVG illustrations preserved; standalone school SVG included |
 | Browser preview | Rebuilt and verified during packaging; see validation report |
 | QA evidence | Historical reports/fixtures retained separately from new packaging validation |
@@ -26,4 +26,16 @@ The recovered runtime App.tsx and source exactly matched the latest local Brandi
 - `npx expo-doctor`: 16/18 checks passed. The Expo config schema check could not reach Expo API (connect timeout). Dependency check reports TypeScript 7.0.2 (expected ~6.0.3) and @types/react 19.3.0 (expected ~19.2.4). Lockfile unchanged.
 - Route inventory: 158 exported screen symbols, including aliases; navigation action inventory is in `docs/inventory/navigation-actions.json`.
 - `npm start -- --lan` in `apps/mobile`: Metro served `exp://172.17.175.73:8081` and displayed an Expo Go QR code. A real device has not scanned it; native SDK/device compatibility and account/project configuration remain unverified.
-- This packaged workspace has no `.git` directory, so milestone commits cannot be created here.
+- This package initially had no `.git` directory. Git was initialized during Navigation Phase 1 and the full baseline was committed before navigation edits.
+
+## Navigation Phase 1 — 2 October 2026
+
+- Added React Navigation bottom tabs 7.20.0; Expo SDK and existing runtime versions are unchanged.
+- Student shell order: Home, Discover, Tribes, Chats, Profile. Each tab owns a native stack; contextual shortcuts target that owner. Onboarding and VP screens remain in the root stack.
+- Removed Profile's five-item mock navigation, Discover's three-item navigation, Duel's four-item feature menu, Settings' three-item footer links, and Home's repeated feature shortcuts.
+- Profile's top-right animated menu routes to Settings and privacy, Help and support, or About. The shared accessible Modal handles Android Back by closing the sheet. Development onboarding preview is under About only in development builds.
+- Clubs remains reachable from Home and opens Coming soon. Chats clearly says personal threads, delivery, and encryption are not implemented.
+- `npm --prefix apps/mobile run test:navigation`: 9/9 checks passed. Checks cover tab order/icons, owner registrations, nested/context routing, Profile menu destinations, Back behavior, hidden-tab routes, duplicate-entry cleanup, and root separation.
+- `npm run typecheck`: passed. `npm run build:web`: passed; 640 modules exported to `apps/mobile/dist`.
+- Native phone verification remains pending. Local browser rendering was not performed: the in-app browser runtime and a Playwright Chromium executable are unavailable in this environment. The exported directory returned HTTP 200 from a temporary local server.
+- Baseline commit: `6fc23d3` (`chore: establish VibeCheck project baseline`).

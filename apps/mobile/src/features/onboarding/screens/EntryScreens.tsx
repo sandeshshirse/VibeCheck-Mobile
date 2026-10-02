@@ -146,7 +146,12 @@ export function EntrySplashScreen({ navigation }: any) {
     );
     return () => sub.remove();
   }, []);
-  const finish = () => navigation.replace(data.stage);
+  const finish = () =>
+    navigation.replace(
+      data.stage === "EntryHome" || data.stage === "Profile"
+        ? "StudentTabs"
+        : data.stage,
+    );
   useEffect(() => {
     if (!ready || !focused || !appActive) return;
     [shapes, v, cc, copy].forEach((x) => x.setValue(reduced ? 1 : 0));
@@ -324,7 +329,7 @@ export function EntryWelcomeScreen({ navigation }: any) {
         label="Explore existing UI"
         onPress={async () => {
           if (await save({ stage: "Profile" }))
-            navigation.reset({ index: 0, routes: [{ name: "Profile" }] });
+            navigation.reset({ index: 0, routes: [{ name: "StudentTabs" }] });
         }}
       />
       <Text style={s.small}>
@@ -1527,7 +1532,7 @@ export function EntryVibeResultScreen({ navigation }: any) {
       );
       if (await save({ stage: "EntryHome", complete: true })) {
         clearPrivate();
-        navigation.reset({ index: 0, routes: [{ name: "EntryHome" }] });
+        navigation.reset({ index: 0, routes: [{ name: "StudentTabs" }] });
       }
     } catch {
       setError("Could not save your public profile. Try again.");
@@ -1601,27 +1606,6 @@ export function EntryHomeScreen({ navigation }: any) {
       <EntryLink
         label="College clubs · Coming soon"
         onPress={() => navigation.navigate("Clubs")}
-      />
-      <EntryLink
-        label="Explore topic Tribes"
-        tint={c.yellow}
-        onPress={() => navigation.navigate("Tribes")}
-      />
-      <EntryLink
-        label="Find my people"
-        onPress={() => navigation.navigate("Discover")}
-      />
-      <EntryLink
-        label="Open my profile"
-        onPress={() => navigation.navigate("Profile")}
-      />
-      <EntryLink
-        label="Explore Duel"
-        onPress={() => navigation.navigate("DuelStart")}
-      />
-      <EntryLink
-        label="Open settings"
-        onPress={() => navigation.navigate("Settings")}
       />
     </EntryFrame>
   );

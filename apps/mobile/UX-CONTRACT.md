@@ -14,7 +14,7 @@ Edit: open copies current profile to draft; Cancel/Close discards; Save validate
 
 Modal focus starts on close; Tab stays within; Escape restores original trigger on web. Native Modal handles back. Native keyboard avoids overlays on iOS. Persist only sample profile edits; reduced-motion preference in this preview resets on launch. System reduced motion takes precedence. Doodles remain present.
 
-Sample counters/traits and DNA are not computed from tags. Future tabs use labels and Soon indicators, without navigation affordances. No delete, share or privacy-setting action is implemented. Connection requests now have explicitly local preview behavior, without external delivery.
+Sample counters/traits and DNA are not computed from tags. The shared student tab shell now owns Home, Discover, Tribes, Chats, and Profile. No delete, share or server-backed privacy-setting action is implemented. Connection requests remain local preview behavior, without external delivery.
 
 ## DNA Lab routes and behavior
 

@@ -60,34 +60,7 @@ function DuelFrame({
       brand="VIBECHECK / DUEL"
       title={title}
       subtitle={subtitle}
-      footer={
-        <View style={{ gap: 12 }}>
-          {footer}
-          <View style={s.nav}>
-            {[
-              ["Discover", "search", "Discover people"],
-              ["Tribes", "tribes", "Browse Tribes"],
-              ["DuelStart", "bolt", "Duel home"],
-              ["Profile", "profile", "My profile"],
-            ].map(([route, icon, label]) => (
-              <Action
-                key={route}
-                label={label}
-                onPress={() => navigation.navigate(route)}
-                style={[
-                  s.navItem,
-                  route === "DuelStart" && { backgroundColor: c.yellow },
-                ]}
-              >
-                <Icon name={icon as any} size={20} />
-                <Text style={s.navText}>
-                  {route === "DuelStart" ? "Duel" : route}
-                </Text>
-              </Action>
-            ))}
-          </View>
-        </View>
-      }
+      footer={footer}
     >
       {children}
     </Frame>
@@ -1264,14 +1237,4 @@ const s = StyleSheet.create({
   },
   progress: { flexDirection: "row", gap: 4, marginBottom: 22 },
   segment: { flex: 1, height: 8, borderRadius: 4 },
-  nav: { flexDirection: "row", justifyContent: "space-around", gap: 6 },
-  navItem: {
-    minHeight: 44,
-    alignItems: "center",
-    justifyContent: "center",
-    padding: 5,
-    borderRadius: 10,
-    gap: 2,
-  },
-  navText: { fontFamily: f.medium, fontSize: 10, lineHeight: 14, color: c.ink },
 });

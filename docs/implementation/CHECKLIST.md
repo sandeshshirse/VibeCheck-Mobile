@@ -14,6 +14,16 @@ Complete one milestone before broad migration. Every item needs success, invalid
 - [ ] Phone development build and real-device animation/keyboard test
 - [ ] GitHub private repo, branch protection and CI run
 
+## Navigation Phase 1 — Consistent student navigation
+- [x] Add the shared five-tab shell in fixed Home / Discover / Tribes / Chats / Profile order
+- [x] Give each tab its own route stack and map contextual shortcuts to their owning tab
+- [x] Remove duplicate tab/menu variants from Profile, Discover, Duel, Settings, and Home
+- [x] Add Profile menu destinations for Settings and privacy, Help and support, and About; gate onboarding preview under About to development builds
+- [x] Keep Clubs Coming soon under Home and make the Chats placeholder explicit about missing live delivery/encryption
+- [x] Add route ownership, menu, Back, hidden-tab, and root separation checks (`npm --prefix apps/mobile run test:navigation`, 9/9)
+- [x] Typecheck and export web after navigation changes
+- [ ] Verify menu/Back behavior and safe-area spacing on an Android or iPhone device
+
 ## 1 — Authentication and data foundation
 - [ ] Dev/staging/prod projects and region decision
 - [ ] Google sign-in/native OAuth configuration; persistent session/logout

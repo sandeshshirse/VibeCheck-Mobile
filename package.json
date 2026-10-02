@@ -7,6 +7,7 @@
     "web": "npm --prefix apps/mobile run web",
     "start": "npm --prefix apps/mobile start",
     "typecheck": "npm --prefix apps/mobile run typecheck",
+    "test:navigation": "npm --prefix apps/mobile run test:navigation",
     "build:web": "npm --prefix apps/mobile run export:web",
     "test:domain": "node --test backend/functions/test/*.test.mjs",
     "verify:package": "python tools/verify_package.py"

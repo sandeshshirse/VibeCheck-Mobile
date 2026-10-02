@@ -13,6 +13,7 @@ import { Avatar, Icon } from "../../../shared/components/Artwork";
 import { TribeEntrance } from "../../../shared/components/TribeArtwork";
 import { DNACard } from "../../../shared/components/DNACard";
 import { useProfileSnapshot } from "../../../shared/hooks/useProfileSnapshot";
+import { navigateStudentRoute } from "../../../navigation/studentRoutes.cjs";
 import {
   useDNADetails,
   qualities,
@@ -393,7 +394,7 @@ export function DNARingsScreen({ navigation }: any) {
       footer={
         <PrimaryAction
           label="View sample matches"
-          onPress={() => navigation.navigate("Discover")}
+          onPress={() => navigateStudentRoute(navigation, "Discover")}
         />
       }
     >
@@ -449,7 +450,9 @@ export function DNARingsScreen({ navigation }: any) {
         <Action
           key={m.id}
           label={`Explore ${m.name} from compatibility rings`}
-          onPress={() => navigation.navigate("Student", { id: m.id })}
+          onPress={() =>
+            navigateStudentRoute(navigation, "Student", { id: m.id })
+          }
           style={s.card}
         >
           <Text style={s.title}>{m.name}</Text>

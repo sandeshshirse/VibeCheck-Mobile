@@ -22,20 +22,27 @@ flowchart TD
 
 ```mermaid
 flowchart TD
- Home["Student campus home"] --> Tribes["Tribes rooms and plans"]
- Home --> Discover["Discover people"]
- Discover --> Requests["Connection requests"]
- Requests --> Friends["Friends and mutual rounds"]
- Friends --> DM["Personal encrypted DMs: later"]
- Home --> Profile["Profile"]
- Profile --> DNA["DNA graph, categories and edit"]
- Profile --> Tags["Interest tags and vibe preview"]
- Home --> Duel["Category, opponent and lobby"]
- Duel --> Questions["Questions and answer reveal"]
- Questions --> Results["Compatibility and leaderboard"]
- Home --> Settings["Privacy, alerts, support and account"]
- Home --> Clubs["Clubs Coming soon: placeholder"]
+ App["Expo app"] --> Entry["Onboarding and pending states: root stack"]
+ App --> VP["VP control panel: root stack"]
+ App --> Tabs["Student tabs: Home · Discover · Tribes · Chats · Profile"]
+ Tabs --> Home["Home: campus preview and bulletin"]
+ Home --> Clubs["Clubs Coming soon"]
+ Tabs --> Discover["Discover people, requests and connections"]
+ Discover --> Duel["Canonical Vibe Duel setup"]
+ Duel --> Questions["Active Duel: tab bar hidden"]
+ Tabs --> Tribes["Topic rooms, details and plans"]
+ Tribes --> Rooms["College conversation previews"]
+ Tabs --> Chats["Personal chats unavailable in this preview"]
+ Chats --> Thread["Reserved individual route: tab bar hidden"]
+ Tabs --> Profile["Profile, DNA, interests and Personality Lab"]
+ Profile --> Settings["Settings and privacy"]
+ Profile --> Support["Help and support"]
+ Profile --> About["About VibeCheck"]
+ Profile --> Quiz["Active Personality Lab quiz: tab bar hidden"]
 ```
+
+Student tab order, route ownership, contextual shortcuts, and Back behavior
+are documented in [STUDENT_NAVIGATION.md](../navigation/STUDENT_NAVIGATION.md).
 
 ```mermaid
 flowchart TD

@@ -1,4 +1,5 @@
 import { BrandHomeScreen } from "../../branding/screens/BrandScreens";
+import { navigateStudentRoute } from "../../../navigation/studentRoutes.cjs";
 import * as VP from "../../vp-control/screens/VPScreens";
 import { useVP } from "../../vp-control/state/VP";
 import { Choices } from "../../../shared/components/VPUI";
@@ -668,7 +669,7 @@ export function AdminBrandPreviewScreen({ navigation }: any) {
       action={a.data.ready ? "Open member view" : "Continue to access settings"}
       onAction={() =>
         a.data.ready
-          ? navigation.navigate("AdminMemberPreview")
+          ? navigateStudentRoute(navigation, "AdminMemberPreview")
           : go("AdminAccess")
       }
     >
@@ -978,7 +979,7 @@ export function AdminMemberPreviewScreen({ navigation }: any) {
       ))}
       <EntryLink
         label="Browse connected Tribes"
-        onPress={() => navigation.navigate("Tribes")}
+        onPress={() => navigateStudentRoute(navigation, "Tribes")}
       />
     </AdminFrame>
   );

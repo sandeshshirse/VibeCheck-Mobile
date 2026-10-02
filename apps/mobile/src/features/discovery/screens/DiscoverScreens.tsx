@@ -20,6 +20,7 @@ import {
 import { Icon, StudentAvatar } from "../../../shared/components/Artwork";
 import { DNACard } from "../../../shared/components/DNACard";
 import { colors as c, fonts as f } from "../../../shared/theme/tokens";
+import { navigateStudentRoute } from "../../../navigation/studentRoutes.cjs";
 import { categories } from "../../dna/data/lab";
 import { initialProfile } from "../../profile/data/profile";
 import { myCollege, students, Student } from "../data/students";
@@ -72,39 +73,6 @@ function SharedTags({ student, tags }: { student: Student; tags: string[] }) {
     </View>
   );
 }
-function BottomNav({
-  navigation,
-  current,
-}: {
-  navigation: any;
-  current: "Discover" | "Profile";
-}) {
-  return (
-    <View style={s.bottom}>
-      <Action
-        label="My profile"
-        selected={current === "Profile"}
-        onPress={() => navigation.popTo("Profile")}
-        style={s.navItem}
-      >
-        <Icon name="profile" size={21} />
-        <Text style={s.small}>Profile</Text>
-      </Action>
-      <View style={[s.navItem, s.active]}>
-        <Icon name="search" size={21} />
-        <Text style={s.medium}>Discover</Text>
-      </View>
-      <Action
-        label="View connection requests"
-        onPress={() => navigation.navigate("Requests", { view: "incoming" })}
-        style={s.navItem}
-      >
-        <Icon name="heart" size={21} />
-        <Text style={s.small}>Requests</Text>
-      </Action>
-    </View>
-  );
-}
 export function DiscoverScreen({ navigation }: any) {
   const [query, setQuery] = useState(""),
     [college, setCollege] = useState(false),
@@ -132,7 +100,6 @@ export function DiscoverScreen({ navigation }: any) {
       brand="VIBECHECK / DISCOVER"
       title={"YOUR PEOPLE.\nYOUR KIND OF WEIRD."}
       subtitle="A familiar vibe. A new favourite person."
-      footer={<BottomNav navigation={navigation} current="Discover" />}
     >
       <View style={s.preview}>
         <Icon name="spark" size={18} />
@@ -363,6 +330,13 @@ export function StudentScreen({ navigation, route }: any) {
         This is a fictional sample profile for reviewing the design. Request
         actions are local previews.
       </Text>
+      <PrimaryAction
+        label="Explore the Vibe Duel setup"
+        onPress={() => navigateStudentRoute(navigation, "DuelStart")}
+      />
+      <Text style={s.footnote}>
+        This opens the shared Duel flow; it does not send an invitation.
+      </Text>
     </Frame>
   );
 }
@@ -492,14 +466,6 @@ const s = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     marginTop: 8,
-  },
-  bottom: { flexDirection: "row", justifyContent: "space-around", gap: 15 },
-  navItem: {
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 5,
-    minHeight: 55,
-    paddingHorizontal: 16,
   },
   error: { fontFamily: f.medium, fontSize: 12, lineHeight: 19, color: c.error },
   empty: {

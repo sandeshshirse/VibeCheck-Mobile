@@ -1,0 +1,65 @@
+# Student navigation
+
+The Expo app (`apps/mobile`) now has one shared student tab shell. The ordered
+tabs are Home, Discover, Tribes, Chats, and Profile. Their SVG icons and
+accessibility labels are declared in `apps/mobile/src/navigation/studentRoutes.cjs`.
+
+## Route ownership
+
+| Tab | Owned routes |
+|---|---|
+| Home | `Home`, `Clubs` (Coming soon), `AdminMemberPreview` (local bulletin preview) |
+| Discover | People search and detail, requests, friends, friend-round setup, and the canonical Vibe Duel setup/question/reveal/result flow |
+| Tribes | Topic list, room, plan creation, and plan detail |
+| Chats | Personal chat availability notice and the reserved individual-conversation route |
+| Profile | Profile editing, DNA, interests, Personality Lab, Settings, support, and About |
+
+Home is the ownership boundary for the college feed, announcements, polls,
+college information, and Clubs entry. This navigation phase only keeps the
+existing campus preview, member bulletin route, and Clubs placeholder under
+Home; it does not add or redesign feed content.
+
+Chats is a truthful placeholder. There is no personal conversation list,
+individual message history, live delivery, or end-to-end encryption in this
+build. Tribes remains a local preview as documented by its feature owner.
+
+## Navigation behavior
+
+- Onboarding and the VP control panel remain in the root stack. Completing the
+  local onboarding preview opens the student tab shell; this is not
+  authentication or college membership.
+- Each tab owns a native stack. Switching tabs retains that tab's route stack
+  and screen state. Android Back pops the current stack, then follows tab visit
+  history.
+- Ordinary details keep the tab bar visible and mark their owning tab active.
+  The bar hides on `Questions`, `RoundPlay`, `DuelQuestion`, `DuelReveal`, and
+  `ChatConversation`. Onboarding and VP screens are outside the student shell.
+- `navigateStudentRoute` routes contextual shortcuts to the owning tab and
+  carries their parameters. A shortcut from the VP side enters the student
+  shell explicitly, keeping the VP stack separate.
+- The top-right Profile menu offers Settings and privacy, Help and support,
+  and About VibeCheck. Selecting an item closes the animated, accessible sheet
+  before opening its canonical destination. The native modal handles Android
+  Back by closing the sheet first. Motion follows the shared reduced-motion
+  setting.
+- Clubs stays reachable from Home as Coming soon. Home retains its existing
+  campus artwork and sample content; the former generic shortcuts to Profile,
+  Settings, Discover, Tribes, and Duel are removed.
+- Onboarding preview entry is available only in development, from Settings
+  About. Normal student screens do not expose onboarding controls.
+- The app has no configured `NavigationContainer` deep-link mapping. Existing
+  screen names are retained where possible; the completed onboarding route now
+  enters the `StudentTabs` shell.
+
+## Owners and checks
+
+- `apps/mobile/src/navigation/StudentNavigation.tsx` defines the nested tab and
+  stack navigators, tab appearance, reduced-motion transitions, and hidden-bar
+  policy.
+- `apps/mobile/src/navigation/studentRoutes.cjs` defines route ownership,
+  contextual navigation, the Profile menu destinations, and routes that hide
+  the tab bar. `studentRoutes.d.cts` provides TypeScript declarations.
+- `apps/mobile/tests/navigation.cjs` checks tab order and icons, route
+  registration/ownership, contextual parameters, menu destinations, Back
+  behavior, hidden-bar routes, duplicate-entry cleanup, and separation of
+  onboarding/VP routes.

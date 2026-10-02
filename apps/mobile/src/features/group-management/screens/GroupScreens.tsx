@@ -20,6 +20,7 @@ import {
 import { VPHero } from "../../../shared/components/VPArtwork";
 import { BrandSurface, currentBrand } from "../../../shared/components/BrandUI";
 import { Avatar } from "../../../shared/components/Artwork";
+import { navigateStudentRoute } from "../../../navigation/studentRoutes.cjs";
 import {
   Action,
   Heading,
@@ -369,7 +370,7 @@ export function GMDetailScreen({ navigation, route }: any) {
             <EntryLink
               label={`Open ${g.name} conversation`}
               onPress={() =>
-                navigation.navigate("TribeRoom", {
+                navigateStudentRoute(navigation, "TribeRoom", {
                   id: [
                     "travel",
                     "movies",

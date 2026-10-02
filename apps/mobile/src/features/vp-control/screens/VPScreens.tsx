@@ -50,6 +50,7 @@ import {
 } from "../state/VP";
 import { useOnboarding } from "../../onboarding/state/Onboarding";
 import { colors as c, fonts as f } from "../../../shared/theme/tokens";
+import { navigateStudentRoute } from "../../../navigation/studentRoutes.cjs";
 const quick: [string, string, VPArt][] = [
   ["VPSouls", "Review join requests", "shield"],
   ["VPComposeAnnouncement", "Create announcement", "announce"],
@@ -66,7 +67,11 @@ function Links({ navigation, items }: { navigation: any; items: string[][] }) {
           key={route}
           label={label}
           tint={c.white}
-          onPress={() => navigation.navigate(route)}
+          onPress={() =>
+            route === "AdminMemberPreview"
+              ? navigateStudentRoute(navigation, route)
+              : navigation.navigate(route)
+          }
         />
       ))}
     </>

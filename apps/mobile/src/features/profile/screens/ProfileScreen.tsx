@@ -7,10 +7,7 @@ import {
   Animated,
   Easing,
   TextInput,
-  Switch,
   ActivityIndicator,
-  Platform,
-  AppState,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -36,14 +33,16 @@ import {
   validateProfile,
 } from "../data/profile";
 import { useLab } from "../../dna/state/LabState";
+import {
+  navigateStudentRoute,
+  PROFILE_MENU_ITEMS,
+} from "../../../navigation/studentRoutes.cjs";
 import { useFocusEffect, useIsFocused } from "@react-navigation/native";
 import { useConnections } from "../../connections/state/Connections";
 import { useTribes } from "../../tribes/state/Tribes";
-import { useOnboarding } from "../../onboarding/state/Onboarding";
 const STORAGE = "vibecheck.profile-preview.v1";
-type Panel = "edit" | "tags" | "dna" | "settings" | "menu" | null;
+type Panel = "edit" | "tags" | "dna" | "menu" | null;
 export function ProfileScreen({ navigation, route }: any) {
-  const entry = useOnboarding();
   const inset = useSafeAreaInsets();
   const focused = useIsFocused();
   const { mutual, incoming } = useConnections();
@@ -57,7 +56,7 @@ export function ProfileScreen({ navigation, route }: any) {
     [saving, setSaving] = useState(false),
     [error, setError] = useState(""),
     [notice, setNotice] = useState("");
-  const { systemReduced, pauseMotion, setPauseMotion, reduced } = useLab();
+  const { reduced } = useLab();
   const float = useRef(new Animated.Value(0)).current;
   const entrance = useRef(new Animated.Value(0)).current;
   const close = useCallback(() => {
@@ -231,11 +230,7 @@ export function ProfileScreen({ navigation, route }: any) {
       <View style={s.root}>
         <View style={[s.frame, { paddingTop: inset.top }]}>
           <View style={s.header}>
-            <CircleButton
-              icon="menu"
-              label="Open profile menu"
-              onPress={() => open("menu")}
-            />
+            <View style={{ width: 44 }} />
             <View style={s.headerTitle}>
               <Text style={s.brand}>VIBECHECK</Text>
               <Text accessibilityRole="header" style={s.pageTitle}>
@@ -243,9 +238,9 @@ export function ProfileScreen({ navigation, route }: any) {
               </Text>
             </View>
             <CircleButton
-              icon="settings"
-              label="Profile settings"
-              onPress={() => open("settings")}
+              icon="menu"
+              label="Open profile menu"
+              onPress={() => open("menu")}
             />
           </View>
           <ScrollView
@@ -323,15 +318,15 @@ export function ProfileScreen({ navigation, route }: any) {
                     stretch
                     key={label}
                     label={`View my ${label.toLowerCase()}`}
-                    onPress={() =>
-                      navigation.navigate(
+                    onPress={() => {
+                      const destination =
                         label === "Connections"
                           ? "Friends"
                           : label === "Tribes"
                             ? "Tribes"
-                            : "Requests",
-                      )
-                    }
+                            : "Requests";
+                      navigateStudentRoute(navigation, destination);
+                    }}
                     style={[s.stat, i > 0 && s.statBorder]}
                   >
                     <Text style={s.statValue}>{n}</Text>
@@ -421,24 +416,14 @@ export function ProfileScreen({ navigation, route }: any) {
               </View>
               <PrimaryAction
                 label="Check compatibility with a mutual friend"
-                onPress={() => navigation.navigate("Friends")}
+                onPress={() => navigateStudentRoute(navigation, "Friends")}
               />
               <View style={{ marginTop: 12 }}>
                 <PrimaryAction
                   label="Explore expanded Duel"
-                  onPress={() => navigation.navigate("DuelStart")}
-                />
-              </View>
-              <View style={{ marginTop: 12 }}>
-                <PrimaryAction
-                  label="Open onboarding preview"
-                  onPress={async () => {
-                    if (await entry.save({ stage: "EntryWelcome" }))
-                      navigation.reset({
-                        index: 0,
-                        routes: [{ name: "EntryWelcome" }],
-                      });
-                  }}
+                  onPress={() =>
+                    navigateStudentRoute(navigation, "DuelStart")
+                  }
                 />
               </View>
               <View style={s.section}>
@@ -498,59 +483,6 @@ export function ProfileScreen({ navigation, route }: any) {
               )}
             </Animated.View>
           </ScrollView>
-          <View style={[s.nav, { paddingBottom: Math.max(inset.bottom, 12) }]}>
-            {[
-              ["home", "Home"],
-              ["search", "Discover"],
-              ["tribes", "Tribes"],
-              ["chat", "Chats"],
-              ["profile", "Profile"],
-            ].map(([icon, label]) =>
-              label === "Discover" || label === "Tribes" ? (
-                <Action
-                  key={label}
-                  label={
-                    label === "Tribes" ? "Browse Tribes" : "Discover people"
-                  }
-                  onPress={() =>
-                    navigation.navigate(
-                      label === "Tribes" ? "Tribes" : "Discover",
-                    )
-                  }
-                  style={s.navItem}
-                >
-                  <Icon
-                    name={label === "Tribes" ? "tribes" : "search"}
-                    size={22}
-                  />
-                  <Text style={s.navText}>{label}</Text>
-                </Action>
-              ) : (
-                <View
-                  key={label}
-                  style={[s.navItem, label === "Profile" && s.navActive]}
-                >
-                  <Icon
-                    name={icon as IconName}
-                    size={22}
-                    color={label === "Profile" ? c.ink : c.muted}
-                  />
-                  <Text
-                    style={[
-                      s.navText,
-                      label === "Profile" && {
-                        color: c.ink,
-                        fontFamily: f.bold,
-                      },
-                    ]}
-                  >
-                    {label}
-                  </Text>
-                  {label !== "Profile" && <Text style={s.soon}>Soon</Text>}
-                </View>
-              ),
-            )}
-          </View>
         </View>
         <Sheet
           title={
@@ -560,8 +492,8 @@ export function ProfileScreen({ navigation, route }: any) {
                 ? "YOUR CURRENT OBSESSIONS"
                 : panel === "dna"
                   ? "YOUR VIBE DNA"
-                  : panel === "settings"
-                    ? "THE LITTLE DETAILS"
+                  : panel === "menu"
+                    ? "YOUR LITTLE MENU"
                     : "YOUR CORNER"
           }
           visible={panel !== null}
@@ -715,63 +647,18 @@ export function ProfileScreen({ navigation, route }: any) {
               <PrimaryAction label="Back to my profile" onPress={close} />
             </>
           )}
-          {panel === "settings" && (
-            <>
-              <PrimaryAction
-                label="Open all settings"
-                onPress={() => {
-                  close();
-                  navigation.navigate("Settings");
-                }}
-              />
-              <View style={s.settingRow}>
-                <View style={{ flex: 1 }}>
-                  <Text style={s.fieldLabel}>Pause decorative motion</Text>
-                  <Text style={s.copy}>
-                    Keep the doodles, skip the floating.
-                  </Text>
-                </View>
-                <Switch
-                  accessibilityLabel="Pause decorative motion"
-                  value={pauseMotion}
-                  onValueChange={setPauseMotion}
-                  trackColor={{ false: c.line, true: c.purple }}
-                />
-              </View>
-              {systemReduced && (
-                <Text style={s.small}>
-                  Your device’s reduced-motion setting is active.
-                </Text>
-              )}
-              <View style={s.info}>
-                <Text style={s.copy}>
-                  Explore privacy, alerts, safety and account options in the
-                  full Settings flow. Preferences stay on this device.
-                </Text>
-              </View>
-            </>
-          )}
           {panel === "menu" && (
             <>
-              <PrimaryAction
-                label="Edit my profile"
-                onPress={() => open("edit")}
-              />
-              <PrimaryAction
-                label="Explore my DNA"
-                onPress={() => {
-                  close();
-                  navigation.navigate("Lab");
-                }}
-              />
-              <PrimaryAction
-                label="Remix my interests"
-                onPress={() => open("tags")}
-              />
-              <Text style={s.copy}>
-                Home, discovery, tribes and chats are the next pages. This build
-                focuses on your Profile.
-              </Text>
+              {PROFILE_MENU_ITEMS.map(({ label, route }) => (
+                <PrimaryAction
+                  key={route}
+                  label={label}
+                  onPress={() => {
+                    close();
+                    navigateStudentRoute(navigation, route);
+                  }}
+                />
+              ))}
             </>
           )}
         </Sheet>
@@ -977,27 +864,6 @@ const s = StyleSheet.create({
     textAlign: "center",
     marginTop: 24,
   },
-  nav: {
-    borderTopWidth: 1.5,
-    borderTopColor: c.ink,
-    paddingHorizontal: 12,
-    paddingTop: 10,
-    flexDirection: "row",
-    justifyContent: "space-around",
-    gap: 3,
-    backgroundColor: c.paper,
-  },
-  navItem: {
-    flex: 1,
-    alignItems: "center",
-    paddingTop: 8,
-    paddingBottom: 6,
-    gap: 4,
-    borderRadius: 16,
-  },
-  navActive: { backgroundColor: c.yellow, borderWidth: 1, borderColor: c.ink },
-  navText: { fontFamily: f.medium, fontSize: 9, color: c.muted },
-  soon: { fontFamily: f.body, fontSize: 8, color: c.muted },
   loading: {
     flex: 1,
     backgroundColor: c.paper,

@@ -1,4 +1,5 @@
 import React, { useState, useRef } from "react";
+import { navigateStudentRoute } from "../../../navigation/studentRoutes.cjs";
 import { View, Text, TextInput } from "react-native";
 import * as ImagePicker from "expo-image-picker";
 import { VPFrame, Choices } from "../../../shared/components/VPUI";
@@ -675,7 +676,7 @@ export function BrandPublishedScreen({ navigation }: any) {
       </EntryNote>
       <EntryLink
         label="View published campus branding"
-        onPress={() => navigation.navigate("AdminMemberPreview")}
+        onPress={() => navigateStudentRoute(navigation, "AdminMemberPreview")}
       />
       <EntryLink
         label="Open group management"

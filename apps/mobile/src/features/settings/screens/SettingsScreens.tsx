@@ -30,6 +30,7 @@ import {
   TribeDoodle,
 } from "../../../shared/components/TribeArtwork";
 import { useSettings, defaults } from "../state/Settings";
+import { navigateStudentRoute } from "../../../navigation/studentRoutes.cjs";
 import { useLab } from "../../dna/state/LabState";
 import { useTribes } from "../../tribes/state/Tribes";
 import {
@@ -800,7 +801,9 @@ export function SettingsTribesScreen({ navigation, route }: any) {
           )}
           <PrimaryAction
             label="Open this Tribe room"
-            onPress={() => navigation.navigate("TribeRoom", { id })}
+            onPress={() =>
+              navigateStudentRoute(navigation, "TribeRoom", { id })
+            }
           />
         </>
       ) : (
@@ -1650,6 +1653,19 @@ export function SettingsAboutScreen({ navigation }: any) {
         label="Help & feedback"
         onPress={() => navigation.navigate("SettingsSupport")}
       />
+      {__DEV__ && (
+        <SettingsRow
+          art="gear"
+          label="Development: onboarding preview"
+          detail="Only available in development builds"
+          onPress={() =>
+            navigation
+              .getParent()
+              ?.getParent()
+              ?.reset({ index: 0, routes: [{ name: "EntryWelcome" }] })
+          }
+        />
+      )}
     </SettingsFrame>
   );
 }

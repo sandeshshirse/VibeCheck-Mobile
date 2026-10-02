@@ -103,28 +103,7 @@ export function SettingsFrame({
       subtitle={subtitle}
       brand="VIBECHECK / SETTINGS"
       keyboard={keyboard}
-      footer={
-        <View style={{ gap: 10 }}>
-          {footer}
-          <View style={s.nav}>
-            {[
-              ["Settings", "settings", "Settings home"],
-              ["Tribes", "tribes", "Browse Tribes"],
-              ["Profile", "profile", "My profile"],
-            ].map(([route, icon, label]) => (
-              <Action
-                key={route}
-                label={label}
-                onPress={() => navigation.navigate(route)}
-                style={s.navItem}
-              >
-                <Icon name={icon as any} size={21} />
-                <Text style={s.small}>{route}</Text>
-              </Action>
-            ))}
-          </View>
-        </View>
-      }
+      footer={footer}
     >
       {!ready ? (
         <ActivityIndicator
