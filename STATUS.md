@@ -39,3 +39,11 @@ The recovered runtime App.tsx and source exactly matched the latest local Brandi
 - `npm run typecheck`: passed. `npm run build:web`: passed; 640 modules exported to `apps/mobile/dist`.
 - Native phone verification remains pending. Local browser rendering was not performed: the in-app browser runtime and a Playwright Chromium executable are unavailable in this environment. The exported directory returned HTTP 200 from a temporary local server.
 - Baseline commit: `6fc23d3` (`chore: establish VibeCheck project baseline`).
+
+## Profile layout and Duel entry cleanup — 2 October 2026
+
+- Added shared spacing tokens and 16px clearance below the equal-height Profile DNA/Explore Tags card row; text now wraps naturally in narrow cards, with row spacing reserved for card press/shadow clearance.
+- Consolidated the former mutual-friend compatibility and expanded Duel shortcuts into one prominent Profile Vibe Duel card. It routes to the canonical Duel flow, which retains Same Wavelength / Know Your Friend modes and offers mutual friends as opponents when available.
+- Profile and Discover both enter `DuelStart`. Bottom-tab labels, Home, doodles, colors and motion are unchanged.
+- `npm run test:navigation`: passed, 10/10. `npm run typecheck`: passed. `npm run build:web`: passed; 640 modules exported to `apps/mobile/dist`.
+- Export emitted the existing unsupported Node v20.18.0 warning (minimum v20.19.4). Native phone verification remains pending.

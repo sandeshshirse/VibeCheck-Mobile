@@ -22,6 +22,7 @@ Complete one milestone before broad migration. Every item needs success, invalid
 - [x] Keep Clubs Coming soon under Home and make the Chats placeholder explicit about missing live delivery/encryption
 - [x] Add route ownership, menu, Back, hidden-tab, and root separation checks (`npm --prefix apps/mobile run test:navigation`, 9/9)
 - [x] Typecheck and export web after navigation changes
+- [x] Profile card spacing/wrapping and single canonical Duel entry; typecheck and web export passed; navigation checks 10/10
 - [ ] Verify menu/Back behavior and safe-area spacing on an Android or iPhone device
 
 ## 1 — Authentication and data foundation

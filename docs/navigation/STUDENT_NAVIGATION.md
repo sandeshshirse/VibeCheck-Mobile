@@ -42,6 +42,11 @@ build. Tribes remains a local preview as documented by its feature owner.
   before opening its canonical destination. The native modal handles Android
   Back by closing the sheet first. Motion follows the shared reduced-motion
   setting.
+- Profile presents one Vibe Duel entry to the canonical `DuelStart` flow. That
+  flow retains Same Wavelength and Know Your Friend modes, then offers mutual
+  friends as opponents when available. The DNA/Explore Tags row uses shared
+  16px spacing below it; paired cards stretch to equal height and allow labels
+  and descriptions to wrap.
 - Clubs stays reachable from Home as Coming soon. Home retains its existing
   campus artwork and sample content; the former generic shortcuts to Profile,
   Settings, Discover, Tribes, and Duel are removed.

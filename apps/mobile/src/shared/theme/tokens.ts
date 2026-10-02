@@ -18,3 +18,4 @@ export const fonts = {
   display: "Oswald_600SemiBold",
 };
 export const radius = { card: 22, control: 14, pill: 999 };
+export const spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 };

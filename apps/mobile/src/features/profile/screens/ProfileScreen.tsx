@@ -11,7 +11,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { colors as c, fonts as f, radius } from "../../../shared/theme/tokens";
+import { colors as c, fonts as f, radius, spacing } from "../../../shared/theme/tokens";
 import {
   Avatar,
   Icon,
@@ -388,7 +388,7 @@ export function ProfileScreen({ navigation, route }: any) {
                     </View>
                     <Text style={s.cardTitle}>MY VIBE DNA</Text>
                     <Text style={s.cardCopy}>
-                      The bits that make{"\n"}you, you.
+                      The bits that make you, you.
                     </Text>
                     <Scribble />
                   </Action>
@@ -406,7 +406,7 @@ export function ProfileScreen({ navigation, route }: any) {
                     </View>
                     <Text style={s.cardTitle}>EXPLORE TAGS</Text>
                     <Text style={s.cardCopy}>
-                      Find your people.{"\n"}Start with your things.
+                      Find your people. Start with your things.
                     </Text>
                     <Text style={s.cardFooter}>
                       {profile.tags.length} tags · make it yours
@@ -414,13 +414,16 @@ export function ProfileScreen({ navigation, route }: any) {
                   </Action>
                 </View>
               </View>
-              <PrimaryAction
-                label="Check compatibility with a mutual friend"
-                onPress={() => navigateStudentRoute(navigation, "Friends")}
-              />
-              <View style={{ marginTop: 12 }}>
+              <View style={s.duelCard}>
+                <View style={s.duelCopy}>
+                  <Text style={s.duelTitle}>VIBE DUEL</Text>
+                  <Text style={s.duelDescription}>
+                    Check your compatibility with a mutual friend, or explore
+                    Same Wavelength and Know Your Friend modes in one playful duel.
+                  </Text>
+                </View>
                 <PrimaryAction
-                  label="Explore expanded Duel"
+                  label="Explore Vibe Duel"
                   onPress={() =>
                     navigateStudentRoute(navigation, "DuelStart")
                   }
@@ -799,8 +802,15 @@ const s = StyleSheet.create({
     justifyContent: "center",
   },
   traitText: { fontFamily: f.medium, fontSize: 12, color: c.ink },
-  cardRow: { flexDirection: "row", gap: 13, marginTop: 27 },
-  cardColumn: { flex: 1 },
+  cardRow: {
+    flexDirection: "row",
+    alignItems: "stretch",
+    gap: 13,
+    marginTop: 27,
+    // Reserve a full spacing step below the cards for their press scale/shadow footprint.
+    marginBottom: spacing.md,
+  },
+  cardColumn: { flex: 1, minWidth: 0 },
   featureCard: {
     borderWidth: 1.5,
     borderColor: c.ink,
@@ -815,13 +825,31 @@ const s = StyleSheet.create({
     alignItems: "center",
     marginBottom: 4,
   },
-  cardTitle: { fontFamily: f.display, fontSize: 20, color: c.ink },
+  cardTitle: { fontFamily: f.display, fontSize: 20, color: c.ink, flexShrink: 1 },
   cardCopy: { fontFamily: f.body, fontSize: 12, lineHeight: 18, color: c.ink },
   cardFooter: {
     fontFamily: f.medium,
     fontSize: 10,
     color: c.ink,
     marginTop: 1,
+  },
+  duelCard: {
+    marginBottom: spacing.lg,
+    padding: spacing.md,
+    borderWidth: 1.5,
+    borderColor: c.ink,
+    borderRadius: radius.card,
+    backgroundColor: c.yellow,
+    gap: spacing.sm,
+  },
+  duelCopy: { gap: spacing.xs },
+  duelTitle: { fontFamily: f.display, fontSize: 22, color: c.ink },
+  duelDescription: {
+    fontFamily: f.body,
+    fontSize: 13,
+    lineHeight: 20,
+    color: c.ink,
+    flexShrink: 1,
   },
   tags: { flexDirection: "row", flexWrap: "wrap", gap: 9 },
   tag: {

@@ -130,6 +130,18 @@ test("only active quiz, Duel and individual conversation routes hide the tab bar
   assert.match(tabs, /HIDDEN_TAB_BAR_ROUTES\.has\(focusedRoute\)/);
 });
 
+test("Profile and Discover use one canonical Duel flow; Profile has one Duel entry", () => {
+  const profile = source("../src/features/profile/screens/ProfileScreen.tsx");
+  const discover = source("../src/features/discovery/screens/DiscoverScreens.tsx");
+  assert.equal((profile.match(/navigateStudentRoute\(navigation, "DuelStart"\)/g) || []).length, 1);
+  assert.match(discover, /navigateStudentRoute\(navigation, "DuelStart"\)/);
+  assert.match(profile, /Same Wavelength and Know Your Friend modes/);
+  assert.match(profile, /marginBottom: spacing\.md/);
+  assert.match(profile, /alignItems: "stretch"/);
+  assert.match(profile, /cardColumn: \{ flex: 1, minWidth: 0 \}/);
+  assert.doesNotMatch(profile, /Check compatibility with a mutual friend|Explore expanded Duel/);
+});
+
 test("Home shortcuts and screen-specific student tab bars are removed", () => {
   const entry = source("../src/features/onboarding/screens/EntryScreens.tsx");
   const home = entry.split("export function EntryHomeScreen")[1].split("export function EntryCreateGroupScreen")[0];
