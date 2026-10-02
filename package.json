@@ -8,6 +8,8 @@
     "start": "npm --prefix apps/mobile start",
     "typecheck": "npm --prefix apps/mobile run typecheck",
     "test:navigation": "npm --prefix apps/mobile run test:navigation",
+    "test:firebase-config": "npm --prefix apps/mobile run test:firebase-config",
+    "test:firebase-rules": "npm --prefix apps/mobile run test:firebase-rules",
     "build:web": "npm --prefix apps/mobile run export:web",
     "test:domain": "node --test backend/functions/test/*.test.mjs",
     "verify:package": "python tools/verify_package.py"

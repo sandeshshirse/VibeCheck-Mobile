@@ -1,0 +1,89 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getApp, getApps, initializeApp, type FirebaseApp } from 'firebase/app';
+import * as FirebaseAuth from 'firebase/auth';
+import { type Auth } from 'firebase/auth';
+import { connectFirestoreEmulator, getFirestore, type Firestore } from 'firebase/firestore';
+import { Platform } from 'react-native';
+import {
+  resolveFirebaseRuntimeConfig,
+  type FirebaseEnvironment,
+  type FirebaseRuntimeConfig,
+} from './runtimeConfig';
+
+export type FirebaseServices =
+  | { mode: 'preview' }
+  | { mode: 'emulator' | 'development'; app: FirebaseApp; auth: Auth; firestore: Firestore };
+
+let cachedServices: FirebaseServices | undefined;
+
+function readExpoEnvironment(): FirebaseEnvironment {
+  return {
+    mode: process.env.EXPO_PUBLIC_FIREBASE_MODE,
+    emulatorHost: process.env.EXPO_PUBLIC_FIREBASE_EMULATOR_HOST,
+    projectId: process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID,
+    apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
+    appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID,
+    authDomain: process.env.EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN,
+    messagingSenderId: process.env.EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+    storageBucket: process.env.EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  };
+}
+
+function createAuth(app: FirebaseApp): Auth {
+  if (Platform.OS === 'web') return FirebaseAuth.getAuth(app);
+  try {
+    // Metro resolves Firebase Auth's React Native entry point here. The public
+    // web declaration omits this platform-specific export, so the namespace is
+    // narrowed to the API documented for React Native by Firebase.
+    type NativeAuthModule = typeof FirebaseAuth & {
+      getReactNativePersistence: (
+        storage: Pick<typeof AsyncStorage, 'getItem' | 'setItem' | 'removeItem'>,
+      ) => NonNullable<Parameters<typeof FirebaseAuth.initializeAuth>[1]>['persistence'];
+    };
+    const nativeAuth = FirebaseAuth as NativeAuthModule;
+    return nativeAuth.initializeAuth(app, {
+      persistence: nativeAuth.getReactNativePersistence(AsyncStorage),
+    });
+  } catch (error) {
+    if (
+      typeof error === 'object' &&
+      error !== null &&
+      'code' in error &&
+      error.code === 'auth/already-initialized'
+    ) {
+      return FirebaseAuth.getAuth(app);
+    }
+    throw error;
+  }
+}
+
+function buildServices(config: FirebaseRuntimeConfig): FirebaseServices {
+  if (config.mode === 'preview') return { mode: 'preview' };
+
+  const app = getApps().length ? getApp() : initializeApp(config.client);
+  const auth = createAuth(app);
+  const firestore = getFirestore(app);
+
+  if (config.mode === 'emulator') {
+    FirebaseAuth.connectAuthEmulator(auth, `http://${config.emulatorHost}:${config.authPort}`, {
+      disableWarnings: true,
+    });
+    connectFirestoreEmulator(firestore, config.emulatorHost, config.firestorePort);
+  }
+
+  return { mode: config.mode, app, auth, firestore };
+}
+
+/** Initialize lazily. Missing/invalid configuration throws; production is never inferred. */
+export function getFirebaseServices(environment = readExpoEnvironment()): FirebaseServices {
+  if (!cachedServices) cachedServices = buildServices(resolveFirebaseRuntimeConfig(environment));
+  return cachedServices;
+}
+
+export function requireFirebaseServices(environment?: FirebaseEnvironment): Exclude<FirebaseServices, { mode: 'preview' }> {
+  const services = getFirebaseServices(environment);
+  if (services.mode === 'preview') {
+    throw new Error('Firebase services are disabled in preview mode. Select emulator or development explicitly.');
+  }
+  return services;
+}

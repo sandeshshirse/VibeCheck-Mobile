@@ -1,6 +1,81 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} { allow read, write: if false; }
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function memberPath(collegeId, uid) {
+      return /databases/$(database)/documents/colleges/$(collegeId)/members/$(uid);
+    }
+
+    function isApprovedMember(collegeId) {
+      return signedIn()
+        && exists(memberPath(collegeId, request.auth.uid))
+        && get(memberPath(collegeId, request.auth.uid)).data.status == 'approved';
+    }
+
+    function validPublicProfile() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['username', 'avatar', 'bio', 'sharedTraits', 'updatedAt'])
+        && data.keys().hasAll(['username', 'avatar', 'bio', 'sharedTraits', 'updatedAt'])
+        && data.username is string
+        && data.username.size() >= 2
+        && data.username.size() <= 32
+        && (data.avatar == null || (data.avatar is string && data.avatar.size() <= 2048))
+        && data.bio is string
+        && data.bio.size() <= 280
+        && data.sharedTraits is list
+        && data.sharedTraits.size() <= 8
+        && data.updatedAt == request.time;
+    }
+
+    function validPrivateUserFields() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['originalName', 'phone', 'createdAt', 'updatedAt'])
+        && data.keys().hasAll(['originalName', 'phone', 'createdAt', 'updatedAt'])
+        && data.originalName is string
+        && data.originalName.size() <= 120
+        && data.phone is string
+        && data.phone.size() <= 32;
+    }
+
+    match /colleges/{collegeId}/publicProfiles/{uid} {
+      allow get, list: if isApprovedMember(collegeId);
+      allow create, update: if signedIn()
+        && request.auth.uid == uid
+        && isApprovedMember(collegeId)
+        && validPublicProfile();
+      allow delete: if false;
+    }
+
+    match /privateUsers/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list: if false;
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && validPrivateUserFields()
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if signedIn()
+        && request.auth.uid == uid
+        && validPrivateUserFields()
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /colleges/{collegeId}/members/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list: if false;
+      // Membership and approval state are issued by trusted backend code only.
+      allow create, update, delete: if false;
+    }
+
+    // Every other collection (including ID documents, enrollment decisions,
+    // roles, VP rosters, chat and future collections) remains denied by default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
   }
 }

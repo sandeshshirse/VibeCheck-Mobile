@@ -3,6 +3,8 @@ This archive does not certify security compliance. Deny-all active rules are a s
 
 - Auth UID is the only trusted identity. Client previews/role selectors do not authenticate anyone.
 - Separate college-scoped roles and membership from public profiles. Presence of a users record never implies verified student status.
+- Keep public profiles at `colleges/{collegeId}/publicProfiles/{uid}` so rules can restrict reads to approved members of the same college. Keep original name/phone and future verification references in owner-only `privateUsers/{uid}` documents; never include them in public profile schemas.
+- Client rules never write college membership status or roles. Google account email verification is not college email verification or membership approval.
 - Prevent self-assigned roles, college changes, review results and creatorUid modification through both rules and handlers.
 - Admin SDK calls bypass rules: explicitly validate every actor, object scope and transition in Functions.
 - Test cross-college access, guessed IDs, unauthenticated access, role escalation, concurrent fourth-VP attempts and creator removal.
