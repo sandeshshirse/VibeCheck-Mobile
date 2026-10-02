@@ -28,11 +28,14 @@ import * as GroupScreens from "./src/features/group-management/screens/GroupScre
 import * as VPScreens from "./src/features/vp-control/screens/VPScreens";
 import * as ClubsScreens from "./src/features/clubs/screens/ClubsScreen";
 import { StudentNavigation } from "./src/navigation/StudentNavigation";
+import { FirebaseSessionProvider, useFirebaseSession } from "./src/services/firebase/FirebaseSession";
+import { resolveAuthDestination } from "./src/services/firebase/authRouting";
 
 const RootStack = createNativeStackNavigator();
 
 function RootNavigation() {
   const { reduced } = useLab();
+  const auth = useFirebaseSession();
   const rootScreens = {
     ...EntryScreens,
     ...AdminScreens,
@@ -41,6 +44,44 @@ function RootNavigation() {
     ...GroupScreens,
     ...ClubsScreens,
   };
+  if (auth.mode !== "preview") {
+    const destination = resolveAuthDestination(auth);
+    if (destination === "AuthLoading") {
+      return (
+        <View style={{ flex: 1, backgroundColor: colors.paper, justifyContent: "center", alignItems: "center", gap: 14 }}>
+          <Text style={{ fontSize: 24, fontWeight: "800", color: colors.ink }}>VIBECHECK</Text>
+          <ActivityIndicator color={colors.purple} />
+          <Text style={{ color: colors.ink }}>Restoring your account…</Text>
+        </View>
+      );
+    }
+    const allowed = destination === "EntrySignIn"
+      ? ["EntrySignInScreen", "EntryHelpScreen", "EntryPoliciesScreen"]
+      : destination === "EntryColleges"
+        ? ["EntryCollegesScreen", "EntryHelpScreen", "EntryPoliciesScreen"]
+        : destination === "EntryPending"
+          ? ["EntryPendingScreen"]
+          : destination === "EntryRejected"
+            ? ["EntryRejectedScreen", "EntryCollegesScreen", "EntryHelpScreen"]
+            : destination === "StudentTabs"
+              ? []
+              : Object.keys(rootScreens).filter((name) => name.startsWith("VP"));
+    return (
+      <RootStack.Navigator
+        key={destination}
+        initialRouteName={destination}
+        screenOptions={{ headerShown: false, animation: reduced ? "none" : "slide_from_right" }}
+      >
+        {allowed.map((name) => (
+          <RootStack.Screen key={name} name={name.replace(/Screen$/, "")} component={(rootScreens as any)[name]} />
+        ))}
+        {destination === "StudentTabs" && <RootStack.Screen name="StudentTabs" component={StudentNavigation} />}
+        {destination === "VPDashboard" && Object.entries(rootScreens).filter(([name]) => name.startsWith("VP")).map(([name, component]) => (
+          <RootStack.Screen key={name} name={name.replace(/Screen$/, "")} component={component} />
+        ))}
+      </RootStack.Navigator>
+    );
+  }
   return (
     <RootStack.Navigator
       initialRouteName="EntrySplash"
@@ -104,6 +145,7 @@ export default function App() {
                     <AdminProvider>
                       <VPProvider>
                         <CommunityDNAProvider>
+                          <FirebaseSessionProvider>
                           <NavigationContainer
                             documentTitle={{
                               formatter: (_options, route) =>
@@ -112,6 +154,7 @@ export default function App() {
                           >
                             <RootNavigation />
                           </NavigationContainer>
+                          </FirebaseSessionProvider>
                         </CommunityDNAProvider>
                       </VPProvider>
                     </AdminProvider>

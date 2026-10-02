@@ -52,6 +52,7 @@ test('unauthenticated clients cannot read private profiles, college profiles, or
   await assertFails(getDoc(doc(db, 'privateUsers', 'alice')));
   await assertFails(getDoc(doc(db, 'colleges', 'north', 'publicProfiles', 'alice')));
   await assertFails(getDoc(doc(db, 'colleges', 'north', 'members', 'alice')));
+  await assertFails(setDoc(doc(db, 'colleges', 'north', 'publicProfiles', 'alice'), profile));
   await assertFails(setDoc(doc(db, 'privateUsers', 'alice'), {
     originalName: 'Alice Example', phone: '555-0000', createdAt: serverTimestamp(), updatedAt: serverTimestamp(),
   }));
@@ -65,6 +66,10 @@ test('approved member reads and writes own public profile but cannot write anoth
   const aliceDb = user('alice');
   await assertSucceeds(setDoc(doc(aliceDb, 'colleges', 'north', 'publicProfiles', 'alice'), profile));
   await assertSucceeds(getDoc(doc(aliceDb, 'colleges', 'north', 'publicProfiles', 'alice')));
+  await assertSucceeds(updateDoc(doc(aliceDb, 'colleges', 'north', 'publicProfiles', 'alice'), {
+    bio: 'Updated public bio',
+    updatedAt: serverTimestamp(),
+  }));
   await assertFails(setDoc(doc(aliceDb, 'colleges', 'north', 'publicProfiles', 'alice'), {
     ...profile,
     phone: '555-0000',
@@ -75,6 +80,7 @@ test('approved member reads and writes own public profile but cannot write anoth
   }));
   await assertFails(setDoc(doc(aliceDb, 'colleges', 'north', 'publicProfiles', 'bob'), profile));
   await assertFails(updateDoc(doc(aliceDb, 'colleges', 'north', 'members', 'alice'), { role: 'vp' }));
+  await assertFails(updateDoc(doc(aliceDb, 'colleges', 'north', 'members', 'alice'), { role: 'admin' }));
 });
 
 test('private records are owner-only and cannot contain membership or ID fields', async () => {

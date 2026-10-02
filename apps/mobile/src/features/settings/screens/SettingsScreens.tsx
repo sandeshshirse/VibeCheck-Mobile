@@ -44,6 +44,7 @@ import { students } from "../../discovery/data/students";
 import { tribes } from "../../tribes/data/tribes";
 import { categories } from "../../dna/data/lab";
 import { colors as c } from "../../../shared/theme/tokens";
+import { useFirebaseSession } from "../../../services/firebase/FirebaseSession";
 function Info({ children }: { children: React.ReactNode }) {
   return (
     <View style={[s.card, { backgroundColor: c.mint }]}>
@@ -1010,6 +1011,7 @@ export function SettingsSafetyScreen({ navigation, route }: any) {
   );
 }
 export function SettingsAccountScreen({ navigation }: any) {
+  const auth = useFirebaseSession();
   const { profile } = useProfileSnapshot();
   return (
     <SettingsFrame
@@ -1024,9 +1026,9 @@ export function SettingsAccountScreen({ navigation }: any) {
       />
       <View style={s.card}>
         <Avatar variant={profile.avatar} size={76} />
-        <Text style={s.title}>{profile.name}</Text>
-        <Text style={s.body}>{profile.headline}</Text>
-        <Text style={s.small}>Local profile · no signed-in account</Text>
+        <Text style={s.title}>{auth.session?.displayName || profile.name}</Text>
+        <Text style={s.body}>{auth.session?.email || profile.headline}</Text>
+        <Text style={s.small}>{auth.session ? `Firebase account · email ${auth.session.firebaseEmailVerified ? "verified" : "not verified"}` : "Local profile · no signed-in account"}</Text>
       </View>
       <SettingsRow
         art="clipboard"
@@ -1037,7 +1039,7 @@ export function SettingsAccountScreen({ navigation }: any) {
       <SettingsRow
         art="people"
         label="College & verification"
-        detail="Indira College · sample membership, not verified"
+        detail={auth.membership ? `${auth.membership.collegeId} · ${auth.membership.status}` : "No server-issued college membership"}
         onPress={() =>
           navigation.navigate("SettingsInfo", { topic: "profile" })
         }
@@ -1811,6 +1813,19 @@ export function SettingsDangerScreen({ navigation }: any) {
   );
 }
 export function SettingsLogoutScreen({ navigation }: any) {
+  const auth = useFirebaseSession();
+  const [error, setError] = useState("");
+  if (auth.mode !== "preview") {
+    return (
+      <SettingsFrame navigation={navigation} title={"SIGN OUT\nOF VIBECHECK."}>
+        <SettingsBanner art="exit" character title="See you soon!" copy="Your account session will end on this device." />
+        <Info>{auth.session?.email || "Signed-in account"}{"\n"}Signing out does not delete your account or change college membership.</Info>
+        <PrimaryAction label={auth.busy ? "Signing out…" : "Sign out"} disabled={auth.busy} onPress={() => { setError(""); auth.signOut().catch((e) => setError(e instanceof Error ? e.message : "Sign-out failed. Try again.")); }} />
+        {error || auth.error ? <Text accessibilityRole="alert" style={s.small}>{error || auth.error}</Text> : null}
+        <PrimaryAction label="Cancel logout" onPress={() => navigation.goBack()} />
+      </SettingsFrame>
+    );
+  }
   return (
     <SettingsFrame
       navigation={navigation}

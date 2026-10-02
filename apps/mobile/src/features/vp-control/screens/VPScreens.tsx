@@ -50,6 +50,7 @@ import {
 } from "../state/VP";
 import { useOnboarding } from "../../onboarding/state/Onboarding";
 import { colors as c, fonts as f } from "../../../shared/theme/tokens";
+import { useFirebaseSession } from "../../../services/firebase/FirebaseSession";
 import { navigateStudentRoute } from "../../../navigation/studentRoutes.cjs";
 const quick: [string, string, VPArt][] = [
   ["VPSouls", "Review join requests", "shield"],
@@ -1672,12 +1673,13 @@ export function VPPrivacyScreen({ navigation }: any) {
   );
 }
 export function VPAccountScreen({ navigation }: any) {
+  const auth = useFirebaseSession();
   return (
     <VPFrame navigation={navigation} title="VP ACCOUNT SECURITY">
       <VPHero
         kind="shield"
         title="Your sign-in, kept separate."
-        body="Google authentication and college email verification use the existing labelled preview flow."
+        body={auth.session ? `Signed in as ${auth.session.email || "your Google account"}. College membership approval is checked separately.` : "Google authentication and college email verification are separate."}
       />
       <EntryNote>
         Changing a Google password belongs to the Google account. This panel
@@ -1688,6 +1690,7 @@ export function VPAccountScreen({ navigation }: any) {
         label="Read authentication integration guide"
         onPress={() => navigation.navigate("VPHelp")}
       />
+      {auth.session && <EntryLink label="Sign out" onPress={() => navigation.navigate("VPLogout")} />}
     </VPFrame>
   );
 }
@@ -1702,8 +1705,9 @@ export function VPHelpScreen({ navigation }: any) {
       <EntryNote>
         Creator ownership is permanent. Maximum three VPs includes the creator.
         Only the creator controls delegated seats. Private DMs remain excluded.
-        Backend authentication, authorization, identity uploads, analytics and
-        end-to-end encryption are not connected in this milestone.
+        Firebase sign-in and membership checks are prepared, but trusted VP
+        actions, identity uploads, analytics and end-to-end encryption are not
+        connected in this milestone.
       </EntryNote>
       <EntryLink
         label="Privacy & personal messages"
@@ -1717,7 +1721,19 @@ export function VPHelpScreen({ navigation }: any) {
   );
 }
 export function VPLogoutScreen({ navigation }: any) {
+  const auth = useFirebaseSession();
+  const [error, setError] = useState("");
   const [done, setDone] = useState(false);
+  if (auth.mode !== "preview") {
+    return (
+      <VPFrame navigation={navigation} title="SIGN OUT, VP">
+        <VPHero kind="shield" title="Your community stays here." body="Signing out ends this account session; it does not change your college membership or review status." />
+        <PrimaryAction tone="admin" label={auth.busy ? "Signing out…" : "Sign out"} disabled={auth.busy} onPress={() => { setError(""); auth.signOut().catch((e) => setError(e instanceof Error ? e.message : "Sign-out failed. Try again.")); }} />
+        {error || auth.error ? <Text accessibilityRole="alert" style={s.error}>{error || auth.error}</Text> : null}
+        <EntryLink label="Cancel logout" onPress={() => navigation.goBack()} />
+      </VPFrame>
+    );
+  }
   return (
     <VPFrame
       navigation={navigation}

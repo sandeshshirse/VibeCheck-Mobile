@@ -13,8 +13,10 @@ Complete one milestone before broad migration. Every item needs success, invalid
 - [x] Validate using installed Node 24.13.0 LTS and declare Expo-compatible Node engines; the default shell still resolves to Node 20.18.0 until nvm is switched
 - [x] Align Expo image-picker manifest with the preserved SDK 57 lock entry (`~57.0.20`); Expo SDK remains unchanged
 - [x] Align TypeScript to `~6.0.3`, `@types/react` to `~19.2.4`, and use Expo Doctor 1.20.4; 20/21 checks passed, with only the Expo config schema request blocked by TLS/network access
-- [ ] Rerun Expo Doctor's config schema check when Expo API access is available; offline Expo install check warns its result is unreliable
+- [x] Rerun Expo Doctor after dynamic config integration: 21/21 checks passed; `expo install --check` offline warning remains informational only
 - [x] Recheck `npm audit --offline`: 0 findings in `apps/mobile`
+- [x] Online audit ran after Google provider install; applied compatible non-force updates and reran it: 40 findings (13 moderate, 27 high, 0 critical)
+- [ ] Review remaining Expo `node-forge` and Firebase Firestore `@grpc/grpc-js` advisories; available automated remediation would downgrade Expo/Firebase, so no `--force` fix was applied
 - [ ] Phone development build and real-device animation/keyboard test
 - [ ] GitHub private repo, branch protection and CI run
 
@@ -38,9 +40,10 @@ Complete one milestone before broad migration. Every item needs success, invalid
 
 ## 1 — Authentication and data foundation
 - [ ] Dev/staging/prod projects and region decision
-- [ ] Google sign-in/native OAuth configuration; persistent session/logout
-- [ ] Public/private user split and validated profile writes
-- [ ] Scoped rules + emulator allow/deny tests
+- [x] Firebase Auth session listener, native AsyncStorage persistence adapter, provider sign-out and existing-screen route gate; real device restore pending
+- [x] Public/private profile, private-user and membership schema/service split; connect actual onboarding/profile writes after trusted college service exists
+- [x] Deny-by-default scoped rules passed local emulator allow/deny tests; review before any deployment
+- [ ] Real Google OAuth project/provider/app ID configuration and real-account test on a development build
 - [ ] Analytics/error logging with PII redaction; usage/billing monitoring
 
 ### Backend foundation Phase A/B progress — 2026-10-02
@@ -48,9 +51,14 @@ Complete one milestone before broad migration. Every item needs success, invalid
 - [x] Add fail-closed, explicit preview/emulator/development runtime config parser; add typed public/private/membership shapes and four config tests
 - [x] Configure the local demo project alias and emulator ports without selecting a cloud project
 - [x] Install Firebase JS SDK and rules-test dependencies; implement explicit runtime modes, AsyncStorage-backed auth persistence, session/profile/membership listener cleanup, Google credential exchange and logout
-- [ ] Start Auth/Firestore emulators and run rules tests for unauthenticated access, ownership, private-record isolation, cross-college reads, and prohibited membership/role/status changes (Firestore emulator download stalled before startup)
+- [x] Diagnose emulator download stall: dead inherited proxy at `127.0.0.1:9`; clear proxy for download; grant Firebase CLI permission to spawn Java/write user cache; Firestore emulator JAR cached locally
+- [x] Start Auth/Firestore with the demo project; Firestore rules tests passed 5/5 for unauthenticated access, public/private separation, ownership, allowed updates, cross-college isolation and denied self-approval/admin roles
+- [x] Add Auth emulator session observer/logout test (1/1) and auth route-state tests (3/3); these are not real Google provider or native-persistence tests
 - [x] Draft deny-by-default college-scoped public profile, owner-only private user and read-only membership rules; keep deployment blocked pending emulator test review
-- [ ] Confirm and configure authorized Firebase/Google development project, OAuth credentials, and app identifiers
+- [x] Connect the existing sign-in, college selection, pending/rejected, approved student/VP, account and logout screens to Firebase session and membership state when Firebase mode is selected
+- [x] Install Expo-supported native Google sign-in package and conditional iOS scheme config; native provider still requires project OAuth values and a development build
+- [ ] Configure real Firebase/Google project, app IDs and OAuth provider; test with a real Google account on a development build
+- [ ] Connect a trusted college directory and application/review service; client membership writes remain denied
 - [ ] Real Google sign-in and native phone verification remain pending; native Google provider UI requires a development build and emulator results cannot verify a real provider account
 - [ ] Populate the approved 24-category DNA catalogue later; no DNA expansion in this foundation
 

@@ -87,7 +87,7 @@ export const settingSections: {
     label: "Logout",
     route: "SettingsLogout",
     art: "exit",
-    detail: "End this preview session",
+    detail: "End the local preview or signed-in account session",
   },
 ];
 export const helpTopics: Record<

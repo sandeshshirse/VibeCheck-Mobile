@@ -54,6 +54,7 @@ import {
   AdminReviewScreen,
   AdminAccessScreen,
 } from "../../admin-onboarding/screens/AdminScreens";
+import { useFirebaseSession } from "../../../services/firebase/FirebaseSession";
 const sampleID = {
   realName: "Sandesh Shirse",
   phone: "9000000000",
@@ -461,6 +462,8 @@ export function EntryRoleScreen({ navigation }: any) {
 }
 export function EntrySignInScreen({ navigation }: any) {
   const { go, data } = useEntryNav(navigation);
+  const auth = useFirebaseSession();
+  const connected = auth.mode !== "preview";
   const [google, setGoogle] = useState(false);
   return (
     <EntryFrame
@@ -476,29 +479,36 @@ export function EntrySignInScreen({ navigation }: any) {
         <EntryLogo size={190} />
       </View>
       <EntryLink
-        label="Sign in with Google"
+        label={connected && auth.busy ? "Connecting to Google…" : "Sign in with Google"}
         tint={c.white}
-        onPress={() => setGoogle(true)}
+        disabled={connected && (auth.busy || auth.mode === "error")}
+        onPress={() => {
+          if (!connected) return setGoogle(true);
+          auth.clearError();
+          auth.signInGoogle().catch(() => undefined);
+        }}
       />
+      {connected && auth.error ? <Text accessibilityRole="alert" style={s.error}>{auth.error}</Text> : null}
+      {connected && <EntryNote>{auth.busy ? "Connecting to Google…" : "Google authenticates your account. College membership and approval are checked separately."}</EntryNote>}
       <Text style={[s.small, { textAlign: "center", marginVertical: 15 }]}>
-        OR
+        {connected ? "GOOGLE ACCOUNT REQUIRED" : "OR"}
       </Text>
-      <EntryLink
+      {!connected && <EntryLink
         label="Sign in with Email"
         onPress={() =>
           navigation.navigate("EntryAlternative", { method: "email" })
         }
-      />
-      <EntryLink
+      />}
+      {!connected && <EntryLink
         label="Sign in with Phone"
         onPress={() =>
           navigation.navigate("EntryAlternative", { method: "phone" })
         }
-      />
-      <EntryNote>
+      />}
+      {!connected && <EntryNote>
         No account is created in this UI preview. Use sample details to explore
         the flow.
-      </EntryNote>
+      </EntryNote>}
       <EntryLink
         label="Terms & privacy preview"
         onPress={() => navigation.navigate("EntryPolicies")}
@@ -507,7 +517,7 @@ export function EntrySignInScreen({ navigation }: any) {
         label="Sign-in help"
         onPress={() => navigation.navigate("EntryHelp")}
       />
-      <Sheet
+      {!connected && <Sheet
         title="Google authentication preview"
         visible={google}
         onClose={() => setGoogle(false)}
@@ -528,7 +538,7 @@ export function EntrySignInScreen({ navigation }: any) {
           label="Cancel Google preview"
           onPress={() => setGoogle(false)}
         />
-      </Sheet>
+      </Sheet>}
     </EntryFrame>
   );
 }
@@ -681,6 +691,7 @@ export function EntryEmailScreen({ navigation }: any) {
 }
 export function EntryCollegesScreen({ navigation }: any) {
   const { go, data } = useEntryNav(navigation);
+  const auth = useFirebaseSession();
   const [query, setQuery] = useState(""),
     [filter, setFilter] = useState(false);
   const ref = useRef<TextInput>(null);
@@ -694,6 +705,37 @@ export function EntryCollegesScreen({ navigation }: any) {
         .toLowerCase()
         .includes(query.toLowerCase().trim()),
   );
+  if (auth.mode !== "preview") {
+    const connectedColleges = colleges.filter((x) =>
+      (x.name + " " + x.label + " " + x.city).toLowerCase().includes(query.toLowerCase().trim()),
+    );
+    return (
+      <EntryFrame navigation={navigation} title="CHOOSE YOUR COLLEGE" subtitle="We check your account against a server-issued membership.">
+        <EntryNote tint={c.yellow}>
+          This directory is sample data. Selecting a college checks for an existing membership only; it does not create a request or grant access.
+        </EntryNote>
+        <EntryField label="Search colleges" value={query} onChange={setQuery} inputRef={ref} />
+        {connectedColleges.map((g, i) => (
+          <TribeEntrance key={g.id} index={i}>
+            <Action label={`Check membership for ${g.label}`} onPress={() => auth.selectCollege(g.id)} disabled={auth.busy} style={s.card}>
+              <View style={s.row}>
+                <EntrySticker kind="college" size={58} />
+                <View style={{ flex: 1, gap: 5 }}>
+                  <Text style={s.bold}>{g.name}</Text>
+                  <Text style={s.small}>{g.city} · sample directory</Text>
+                  <Text style={s.small}>Check existing membership</Text>
+                </View>
+                <Icon name="arrow" />
+              </View>
+            </Action>
+          </TribeEntrance>
+        ))}
+        {!connectedColleges.length && <EntryNote>No college matches that search. Try another name.</EntryNote>}
+        {auth.error ? <Text accessibilityRole="alert" style={s.error}>{auth.error}</Text> : null}
+        <EntryLink label="Sign out" disabled={auth.busy} onPress={() => auth.signOut().catch(() => undefined)} />
+      </EntryFrame>
+    );
+  }
   return (
     <EntryFrame
       navigation={navigation}
@@ -1024,7 +1066,19 @@ export function EntryConfirmScreen({ navigation }: any) {
 }
 export function EntryPendingScreen({ navigation }: any) {
   const { go, college } = useEntryNav(navigation);
+  const auth = useFirebaseSession();
   const [outcome, setOutcome] = useState(false);
+  if (auth.mode !== "preview") {
+    const campus = colleges.find((x) => x.id === auth.membership?.collegeId);
+    return (
+      <EntryFrame navigation={navigation} title="PENDING APPROVAL" subtitle={campus?.name || auth.membership?.collegeId || "Your college"}>
+        <EntryHero kind="hourglass" title="Your request is awaiting review" body="This status comes from your college membership record." />
+        <EntryNote>Google sign-in confirms your account only. College membership remains pending until an authorized reviewer changes its server-issued status.</EntryNote>
+        <EntryLink label="Sign out" disabled={auth.busy} onPress={() => auth.signOut().catch(() => undefined)} />
+        {auth.error ? <Text accessibilityRole="alert" style={s.error}>{auth.error}</Text> : null}
+      </EntryFrame>
+    );
+  }
   return (
     <EntryFrame
       navigation={navigation}
@@ -1091,6 +1145,19 @@ export function EntryPendingScreen({ navigation }: any) {
 }
 export function EntryRejectedScreen({ navigation }: any) {
   const { go, data } = useEntryNav(navigation);
+  const auth = useFirebaseSession();
+  if (auth.mode !== "preview") {
+    const campus = colleges.find((x) => x.id === auth.membership?.collegeId);
+    return (
+      <EntryFrame navigation={navigation} title="MEMBERSHIP NOT APPROVED" subtitle={campus?.name || auth.membership?.collegeId || "Your college"}>
+        <EntryHero kind="id" />
+        <EntryNote tint={c.yellow}>Your college membership record is marked rejected. The app cannot change approval status. Contact the college group reviewer for next steps.</EntryNote>
+        <EntryLink label="Choose another college" onPress={() => navigation.navigate("EntryColleges")} />
+        <EntryLink label="Sign out" disabled={auth.busy} onPress={() => auth.signOut().catch(() => undefined)} />
+        {auth.error ? <Text accessibilityRole="alert" style={s.error}>{auth.error}</Text> : null}
+      </EntryFrame>
+    );
+  }
   return (
     <EntryFrame
       navigation={navigation}
