@@ -170,6 +170,16 @@
     "source": "apps/mobile/src/features/clubs/screens/ClubsScreen.tsx"
   },
   {
+    "export": "CollegeHomeScreen",
+    "feature": "college-home",
+    "source": "apps/mobile/src/features/college-home/screens/CollegeHomeScreen.tsx"
+  },
+  {
+    "export": "HomeAnnouncementScreen",
+    "feature": "college-home",
+    "source": "apps/mobile/src/features/college-home/screens/CollegeHomeScreen.tsx"
+  },
+  {
     "export": "RequestsScreen",
     "feature": "connections",
     "source": "apps/mobile/src/features/connections/screens/ConnectionsScreens.tsx"
@@ -461,11 +471,6 @@
   },
   {
     "export": "EntryVibeResultScreen",
-    "feature": "onboarding",
-    "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
-  },
-  {
-    "export": "EntryHomeScreen",
     "feature": "onboarding",
     "source": "apps/mobile/src/features/onboarding/screens/EntryScreens.tsx"
   },

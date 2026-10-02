@@ -25,6 +25,13 @@ Complete one milestone before broad migration. Every item needs success, invalid
 - [x] Profile card spacing/wrapping and single canonical Duel entry; typecheck and web export passed; navigation checks 10/10
 - [ ] Verify menu/Back behavior and safe-area spacing on an Android or iPhone device
 
+## Phase 2 — Student college Home feed
+- [x] Implement feed header, compact welcome illustration, announcement, poll, plans, Tribe activity and Clubs card
+- [x] Add Home-owned announcement detail and connect plan/Tribe cards to existing detail routes
+- [x] Cover local poll active/voted/closed behavior and feed route ownership
+- [x] Run typecheck, web export, navigation and poll behavior checks
+- [ ] Verify college branding fallback, compact artwork, safe areas and reduced motion on a real phone (pending)
+
 ## 1 — Authentication and data foundation
 - [ ] Dev/staging/prod projects and region decision
 - [ ] Google sign-in/native OAuth configuration; persistent session/logout

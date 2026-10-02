@@ -1,6 +1,6 @@
 # Inventory
 
-- SCREENS.md / screens.json: 158 exported screen symbols, including aliases.
+- SCREENS.md / screens.json: 159 exported screen symbols, including aliases.
 - navigation-actions.json: literal navigation targets with source locations; dynamic resets/maps require runtime inspection.
 - ui-actions.json: 629 actual UI callback bindings from parsed source, including control labels and callback code; provider/API implementation must be reviewed at its source.
 - source-relocations.json: old-to-new directory mapping.

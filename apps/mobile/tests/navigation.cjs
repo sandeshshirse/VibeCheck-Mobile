@@ -28,6 +28,7 @@ test("student tabs keep the agreed order, labels and icons", () => {
 test("routes stay in their owning tab, including all detail routes", () => {
   const expected = {
     Home: "HomeTab",
+    HomeAnnouncement: "HomeTab",
     Clubs: "HomeTab",
     Discover: "DiscoverTab",
     Student: "DiscoverTab",
@@ -50,7 +51,11 @@ test("routes stay in their owning tab, including all detail routes", () => {
     SettingsAbout: "ProfileTab",
   };
   for (const [route, tab] of Object.entries(expected)) {
-    assert.equal(STUDENT_ROUTE_OWNERS[route], tab, `${route} belongs to ${tab}`);
+    assert.equal(
+      STUDENT_ROUTE_OWNERS[route],
+      tab,
+      `${route} belongs to ${tab}`,
+    );
   }
   const nav = source("../src/navigation/StudentNavigation.tsx");
   for (const route of Object.keys(STUDENT_ROUTE_OWNERS)) {
@@ -65,7 +70,10 @@ test("context navigation opens a detail in the owning tab and preserves params",
     navigate: (...args) => calls.push(args),
   };
   navigateStudentRoute(
-    { navigate: () => assert.fail("tab navigation should use its parent"), getParent: () => tabNavigation },
+    {
+      navigate: () => assert.fail("tab navigation should use its parent"),
+      getParent: () => tabNavigation,
+    },
     "TribeRoom",
     { id: "study" },
   );
@@ -77,9 +85,13 @@ test("context navigation opens a detail in the owning tab and preserves params",
 
 test("VP and onboarding shortcuts enter the student tab shell explicitly", () => {
   const calls = [];
-  navigateStudentRoute({ navigate: (...args) => calls.push(args) }, "Discover", {
-    query: "travel",
-  });
+  navigateStudentRoute(
+    { navigate: (...args) => calls.push(args) },
+    "Discover",
+    {
+      query: "travel",
+    },
+  );
   assert.equal(calls[0][0], "StudentTabs");
   assert.equal(calls[0][1].screen, "DiscoverTab");
   assert.equal(calls[0][1].params.screen, "Discover");
@@ -98,7 +110,10 @@ test("profile menu opens only the canonical Settings, Support and About routes",
   const profile = source("../src/features/profile/screens/ProfileScreen.tsx");
   assert.match(profile, /PROFILE_MENU_ITEMS\.map/);
   assert.match(profile, /label="Open profile menu"/);
-  assert.match(profile, /close\(\);\s*navigateStudentRoute\(navigation, route\)/);
+  assert.match(
+    profile,
+    /close\(\);\s*navigateStudentRoute\(navigation, route\)/,
+  );
   assert.doesNotMatch(profile, /Open onboarding preview/);
   const about = source("../src/features/settings/screens/SettingsScreens.tsx");
   assert.match(about, /\{__DEV__ &&/);
@@ -112,7 +127,10 @@ test("Android Back closes the modal menu and tab Back uses visit history", () =>
   assert.match(tabs, /backBehavior="history"/);
   assert.equal((tabs.match(/<Stack\.Navigator/g) || []).length, 5);
   assert.doesNotMatch(tabs, /unmountOnBlur|popToTopOnBlur/);
-  assert.match(source("../src/features/dna/screens/LabScreens.tsx"), /navigation\.goBack\(\)/);
+  assert.match(
+    source("../src/features/dna/screens/LabScreens.tsx"),
+    /navigation\.goBack\(\)/,
+  );
 });
 
 test("only active quiz, Duel and individual conversation routes hide the tab bar", () => {
@@ -132,25 +150,96 @@ test("only active quiz, Duel and individual conversation routes hide the tab bar
 
 test("Profile and Discover use one canonical Duel flow; Profile has one Duel entry", () => {
   const profile = source("../src/features/profile/screens/ProfileScreen.tsx");
-  const discover = source("../src/features/discovery/screens/DiscoverScreens.tsx");
-  assert.equal((profile.match(/navigateStudentRoute\(navigation, "DuelStart"\)/g) || []).length, 1);
+  const discover = source(
+    "../src/features/discovery/screens/DiscoverScreens.tsx",
+  );
+  assert.equal(
+    (profile.match(/navigateStudentRoute\(navigation, "DuelStart"\)/g) || [])
+      .length,
+    1,
+  );
   assert.match(discover, /navigateStudentRoute\(navigation, "DuelStart"\)/);
   assert.match(profile, /Same Wavelength and Know Your Friend modes/);
   assert.match(profile, /marginBottom: spacing\.md/);
   assert.match(profile, /alignItems: "stretch"/);
   assert.match(profile, /cardColumn: \{ flex: 1, minWidth: 0 \}/);
-  assert.doesNotMatch(profile, /Check compatibility with a mutual friend|Explore expanded Duel/);
+  assert.doesNotMatch(
+    profile,
+    /Check compatibility with a mutual friend|Explore expanded Duel/,
+  );
 });
 
-test("Home shortcuts and screen-specific student tab bars are removed", () => {
+test("Home feed keeps details in Home and uses existing Tribe detail routes", () => {
+  const home = source(
+    "../src/features/college-home/screens/CollegeHomeScreen.tsx",
+  );
+  const tabs = source("../src/navigation/StudentNavigation.tsx");
+  assert.match(home, /navigation\.navigate\("HomeAnnouncement"/);
+  assert.match(home, /navigateStudentRoute\(navigation, "TribeRoom"/);
+  assert.match(home, /navigateStudentRoute\(navigation, "TribePlan"/);
+  assert.match(home, /navigation\.navigate\("Clubs"\)/);
+  assert.match(home, /hideBack/);
+  for (const route of ["HomeAnnouncement", "TribeRoom", "TribePlan", "Clubs"])
+    assert.match(tabs, new RegExp(`name="${route}"`), `${route} is reachable`);
+  assert.doesNotMatch(
+    home,
+    /navigateStudentRoute\(navigation, "Profile"|navigateStudentRoute\(navigation, "DuelStart"|Settings/,
+  );
+});
+
+test("Home announcement details keep Home ownership; plans and rooms keep Tribes ownership", () => {
+  const calls = [];
+  const tabNavigation = {
+    getState: () => ({ type: "tab" }),
+    navigate: (...args) => calls.push(args),
+  };
+  for (const [route, tab] of [
+    ["HomeAnnouncement", "HomeTab"],
+    ["TribePlan", "TribesTab"],
+    ["TribeRoom", "TribesTab"],
+  ]) {
+    const params = { id: "detail-1" };
+    navigateStudentRoute(
+      {
+        navigate: () => assert.fail("context route must use its owning tab"),
+        getParent: () => tabNavigation,
+      },
+      route,
+      params,
+    );
+    assert.equal(calls.at(-1)[0], tab);
+    assert.equal(calls.at(-1)[1].screen, route);
+    assert.equal(calls.at(-1)[1].params.id, params.id);
+  }
+});
+
+test("Home tabs and old onboarding-style Home content are replaced", () => {
   const entry = source("../src/features/onboarding/screens/EntryScreens.tsx");
-  const home = entry.split("export function EntryHomeScreen")[1].split("export function EntryCreateGroupScreen")[0];
-  assert.doesNotMatch(home, /Open my profile|Explore Duel|Open settings|Explore topic Tribes|Find my people/);
-  assert.match(home, /College clubs/);
-  assert.doesNotMatch(source("../src/features/profile/screens/ProfileScreen.tsx"), /s\.nav/);
-  assert.doesNotMatch(source("../src/features/discovery/screens/DiscoverScreens.tsx"), /function BottomNav|footer=\{<BottomNav/);
-  assert.doesNotMatch(source("../src/features/duels/screens/DuelScreens.tsx"), /s\.nav/);
-  assert.doesNotMatch(source("../src/shared/components/SettingsUI.tsx"), /navigation\.navigate\(route\)/);
+  const home = source(
+    "../src/features/college-home/screens/CollegeHomeScreen.tsx",
+  );
+  assert.doesNotMatch(entry, /export function EntryHomeScreen/);
+  assert.match(home, /Pinned announcement/);
+  assert.match(home, /Active poll/);
+  assert.match(home, /Upcoming campus plans/);
+  assert.match(home, /Recent Tribe activity/);
+  assert.match(home, /College Clubs/);
+  assert.doesNotMatch(
+    source("../src/features/profile/screens/ProfileScreen.tsx"),
+    /s\.nav/,
+  );
+  assert.doesNotMatch(
+    source("../src/features/discovery/screens/DiscoverScreens.tsx"),
+    /function BottomNav|footer=\{<BottomNav/,
+  );
+  assert.doesNotMatch(
+    source("../src/features/duels/screens/DuelScreens.tsx"),
+    /s\.nav/,
+  );
+  assert.doesNotMatch(
+    source("../src/shared/components/SettingsUI.tsx"),
+    /navigation\.navigate\(route\)/,
+  );
 });
 
 test("student navigation leaves onboarding and VP route families at root", () => {
@@ -159,6 +248,8 @@ test("student navigation leaves onboarding and VP route families at root", () =>
   assert.match(app, /\.\.\.VPScreens/);
   assert.match(app, /name="StudentTabs" component=\{StudentNavigation\}/);
   assert.match(app, /name !== "EntryHomeScreen"/);
-  const onboarding = source("../src/features/onboarding/screens/EntryScreens.tsx");
+  const onboarding = source(
+    "../src/features/onboarding/screens/EntryScreens.tsx",
+  );
   assert.match(onboarding, /routes: \[\{ name: "StudentTabs" \}\]/);
 });

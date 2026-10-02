@@ -1579,37 +1579,6 @@ export function EntryVibeResultScreen({ navigation }: any) {
     </EntryFrame>
   );
 }
-export function EntryHomeScreen({ navigation }: any) {
-  const { college } = useOnboarding();
-  const admin = useAdmin();
-  return (
-    <EntryFrame
-      navigation={navigation}
-      title="YOUR CAMPUS. YOUR PEOPLE."
-      subtitle={college.name}
-    >
-      <EntryHero kind="team" />
-      <EntryNote tint={c.yellow}>
-        You’re in the local college preview. Live membership and conversations
-        will be connected later.
-      </EntryNote>
-      {college.id === "created" && admin.data.name && (
-        <>
-          <GroupBrand />
-          <EntryLink
-            label="Open community bulletin"
-            onPress={() => navigation.navigate("AdminMemberPreview")}
-          />
-        </>
-      )}
-      <Heading>Where’s your vibe today?</Heading>
-      <EntryLink
-        label="College clubs · Coming soon"
-        onPress={() => navigation.navigate("Clubs")}
-      />
-    </EntryFrame>
-  );
-}
 export function EntryCreateGroupScreen({ navigation }: any) {
   return <AdminCreateGroupScreen navigation={navigation} />;
 }

@@ -90,6 +90,14 @@ Saved active sessions resume question/reveal/result. Profile identity uses the s
 
 Verification: tests/duels.cjs covers modes, reveal privacy, custom mix, scoring/skips, restore, write failure, confirmation, timer, keyboard, narrow/reduced-motion layouts and accessibility scans. New artwork uses existing runtime tokens plus illustration pigments; no palette rebrand. Existing DNA hidden-category behavior is unchanged.
 
+## College Home feed
+
+Phase 2 uses existing branding state for college name/logo and the bundled campus SVG mark when no logo is set. `CollegeHomeScreen` owns feed order and renders the compact welcome doodle, pinned announcement, poll, local Tribes plans/activity, and Clubs Coming soon. `HomeAnnouncementScreen` is registered in the Home stack so Back returns to the feed with the Home tab selected. Plan and room cards open existing `TribePlan` and `TribeRoom` routes through owner-aware tab navigation.
+
+Announcements/polls read existing local VP/Admin preview state. Missing content has explicit empty states. Poll choices validate against available options and active/closed status; submitting only changes mounted screen state. A voted card identifies only the current device's demo choice; no campus tally is fabricated or persisted. The Home header labels the feed LOCAL PREVIEW. Plans and messages remain Tribes local preview records. Frame safe areas and shared `MotionContext` retain reduced-motion and animation behavior.
+
+Verification: `tests/home-feed.cjs` exercises active, voted, closed, single-choice, multiple-choice and invalid vote behavior; `tests/navigation.cjs` checks Home detail ownership and Tribe plan/room route connectivity.
+
 ## Settings behavior contract
 
 Sources: user Section 8 Settings Parts 1/2 and explicit standard-settings research request, 1 October 2026; architecture and official-source rationale in SETTINGS-ARCHITECTURE.md. Hub and 20 connected routes reuse Frame/Action/PrimaryAction/Sheet. SettingsUI owns rows, Switches and audience sheets. SettingsProvider owns version-1 validated preferences, serialized writes, loading/busy/error/status. Changes show only after successful persistence; failed writes preserve the previous selection. Draft schedule and feedback forms guard in-app Back via usePreventRemove and shared Keep/Discard sheets. Every searchable input has immediate clear/recovery; local recent searches are recorded only on Enter.

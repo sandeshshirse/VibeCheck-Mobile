@@ -73,6 +73,7 @@ export function Frame({
   brand = "VIBECHECK / LAB",
   keyboard = false,
   tone = "student",
+  hideBack = false,
 }: {
   navigation: any;
   title: string;
@@ -82,6 +83,7 @@ export function Frame({
   brand?: string;
   keyboard?: boolean;
   tone?: "student" | "admin";
+  hideBack?: boolean;
 }) {
   const inset = useSafeAreaInsets();
   const { reduced, pauseMotion, setPauseMotion, ready } = useLab();
@@ -107,12 +109,16 @@ export function Frame({
           ]}
         >
           <View style={s.top}>
-            <CircleButton
-              icon="back"
-              label="Go back"
-              disabled={!navigation.canGoBack()}
-              onPress={() => navigation.goBack()}
-            />
+            {hideBack ? (
+              <View style={{ width: 44, height: 44 }} />
+            ) : (
+              <CircleButton
+                icon="back"
+                label="Go back"
+                disabled={!navigation.canGoBack()}
+                onPress={() => navigation.goBack()}
+              />
+            )}
             <Text style={s.brand}>{brand}</Text>
             <CircleButton
               icon={pauseMotion ? "moon" : "spark"}

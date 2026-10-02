@@ -5,7 +5,10 @@ import { getFocusedRouteNameFromRoute } from "@react-navigation/native";
 import { Icon } from "../shared/components/Artwork";
 import { colors as c, fonts as f } from "../shared/theme/tokens";
 import { useLab } from "../features/dna/state/LabState";
-import { EntryHomeScreen } from "../features/onboarding/screens/EntryScreens";
+import {
+  CollegeHomeScreen,
+  HomeAnnouncementScreen,
+} from "../features/college-home/screens/CollegeHomeScreen";
 import * as AdminScreens from "../features/admin-onboarding/screens/AdminScreens";
 import * as ClubsScreens from "../features/clubs/screens/ClubsScreen";
 import {
@@ -97,7 +100,11 @@ function HomeStack() {
         animation: reduced ? "none" : "slide_from_right",
       }}
     >
-      <Stack.Screen name="Home" component={EntryHomeScreen} />
+      <Stack.Screen name="Home" component={CollegeHomeScreen} />
+      <Stack.Screen
+        name="HomeAnnouncement"
+        component={HomeAnnouncementScreen}
+      />
       <Stack.Screen name="Clubs" component={ClubsScreens.ClubsScreen} />
       <Stack.Screen
         name="AdminMemberPreview"

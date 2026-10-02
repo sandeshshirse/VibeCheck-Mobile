@@ -14,6 +14,7 @@ const PROFILE_MENU_ITEMS = [
 
 const STUDENT_ROUTE_OWNERS = {
   Home: "HomeTab",
+  HomeAnnouncement: "HomeTab",
   Clubs: "HomeTab",
   AdminMemberPreview: "HomeTab",
   Discover: "DiscoverTab",

@@ -1,6 +1,6 @@
 # Screen inventory
 
-158 exported screen symbols; includes compatibility aliases.
+159 exported screen symbols; includes compatibility aliases.
 
 | Feature | Export | Source |
 |---|---|---|
@@ -38,6 +38,8 @@
 | branding | BrandPublishedScreen | `apps/mobile/src/features/branding/screens/BrandScreens.tsx` |
 | branding | CollegeInfoScreen | `apps/mobile/src/features/branding/screens/BrandScreens.tsx` |
 | clubs | ClubsScreen | `apps/mobile/src/features/clubs/screens/ClubsScreen.tsx` |
+| college-home | CollegeHomeScreen | `apps/mobile/src/features/college-home/screens/CollegeHomeScreen.tsx` |
+| college-home | HomeAnnouncementScreen | `apps/mobile/src/features/college-home/screens/CollegeHomeScreen.tsx` |
 | connections | RequestsScreen | `apps/mobile/src/features/connections/screens/ConnectionsScreens.tsx` |
 | connections | FriendsScreen | `apps/mobile/src/features/connections/screens/ConnectionsScreens.tsx` |
 | connections | FriendRoundScreen | `apps/mobile/src/features/connections/screens/ConnectionsScreens.tsx` |
@@ -97,7 +99,6 @@
 | onboarding | EntryVibeIntroScreen | `apps/mobile/src/features/onboarding/screens/EntryScreens.tsx` |
 | onboarding | EntryVibeQuestionScreen | `apps/mobile/src/features/onboarding/screens/EntryScreens.tsx` |
 | onboarding | EntryVibeResultScreen | `apps/mobile/src/features/onboarding/screens/EntryScreens.tsx` |
-| onboarding | EntryHomeScreen | `apps/mobile/src/features/onboarding/screens/EntryScreens.tsx` |
 | onboarding | EntryCreateGroupScreen | `apps/mobile/src/features/onboarding/screens/EntryScreens.tsx` |
 | onboarding | EntryAdminScreen | `apps/mobile/src/features/onboarding/screens/EntryScreens.tsx` |
 | onboarding | EntryAdminReviewScreen | `apps/mobile/src/features/onboarding/screens/EntryScreens.tsx` |

@@ -8,16 +8,20 @@ accessibility labels are declared in `apps/mobile/src/navigation/studentRoutes.c
 
 | Tab | Owned routes |
 |---|---|
-| Home | `Home`, `Clubs` (Coming soon), `AdminMemberPreview` (local bulletin preview) |
+| Home | College feed, `HomeAnnouncement`, `Clubs` (Coming soon), `AdminMemberPreview` (local bulletin preview) |
 | Discover | People search and detail, requests, friends, friend-round setup, and the canonical Vibe Duel setup/question/reveal/result flow |
 | Tribes | Topic list, room, plan creation, and plan detail |
 | Chats | Personal chat availability notice and the reserved individual-conversation route |
 | Profile | Profile editing, DNA, interests, Personality Lab, Settings, support, and About |
 
-Home is the ownership boundary for the college feed, announcements, polls,
-college information, and Clubs entry. This navigation phase only keeps the
-existing campus preview, member bulletin route, and Clubs placeholder under
-Home; it does not add or redesign feed content.
+Home owns the college feed and pinned-announcement details. Its ordered feed
+shows current college branding, compact school artwork, announcements, polls,
+Tribes plans/activity, and Clubs Coming soon. Announcement and poll content
+comes from local VP/Admin preview state; without it, helpful empty states are
+shown. Poll selection/results are screen-local demo state, with no campus
+totals or server persistence. Plans and activity come from local Tribes state.
+Plan and room shortcuts use existing Tribes routes; the new announcement detail
+remains in Home.
 
 Chats is a truthful placeholder. There is no personal conversation list,
 individual message history, live delivery, or end-to-end encryption in this
@@ -42,14 +46,17 @@ build. Tribes remains a local preview as documented by its feature owner.
   before opening its canonical destination. The native modal handles Android
   Back by closing the sheet first. Motion follows the shared reduced-motion
   setting.
+- Home hides the onboarding Back control at its root, while announcement
+  details retain Home ownership and the tab bar. Its college logo uses existing
+  branding state and falls back to the campus SVG mark when no logo is set.
 - Profile presents one Vibe Duel entry to the canonical `DuelStart` flow. That
   flow retains Same Wavelength and Know Your Friend modes, then offers mutual
   friends as opponents when available. The DNA/Explore Tags row uses shared
   16px spacing below it; paired cards stretch to equal height and allow labels
   and descriptions to wrap.
-- Clubs stays reachable from Home as Coming soon. Home retains its existing
-  campus artwork and sample content; the former generic shortcuts to Profile,
-  Settings, Discover, Tribes, and Duel are removed.
+- Clubs stays reachable from Home as Coming soon. The feed keeps the campus
+  SVG artwork and has no generic shortcuts to Profile, Settings, Discover,
+  Tribes, or Duel.
 - Onboarding preview entry is available only in development, from Settings
   About. Normal student screens do not expose onboarding controls.
 - The app has no configured `NavigationContainer` deep-link mapping. Existing

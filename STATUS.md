@@ -2,7 +2,7 @@
 
 | Area | Actual state |
 |---|---|
-| Frontend | Existing Expo UI with a shared student tab shell, 158 exported screen symbols, regrouped into feature directories |
+| Frontend | Existing Expo UI with a shared student tab shell, 159 exported screen symbols, regrouped into feature directories |
 | Artwork | Editable TSX SVG illustrations preserved; standalone school SVG included |
 | Browser preview | Rebuilt and verified during packaging; see validation report |
 | QA evidence | Historical reports/fixtures retained separately from new packaging validation |
@@ -47,3 +47,11 @@ The recovered runtime App.tsx and source exactly matched the latest local Brandi
 - Profile and Discover both enter `DuelStart`. Bottom-tab labels, Home, doodles, colors and motion are unchanged.
 - `npm run test:navigation`: passed, 10/10. `npm run typecheck`: passed. `npm run build:web`: passed; 640 modules exported to `apps/mobile/dist`.
 - Export emitted the existing unsupported Node v20.18.0 warning (minimum v20.19.4). Native phone verification remains pending.
+
+## Phase 2 — Student college Home feed — 2 October 2026
+
+- Replaced the onboarding-style student Home with the ordered college feed: existing branding/logo with SVG fallback, compact campus doodle, pinned announcement/details, local poll, Tribes plans/activity, and Clubs Coming soon. Home root no longer shows the onboarding Back control.
+- Home reads existing VP/Admin announcements and polls plus local Tribes plans/messages. Poll votes remain screen-local demo state, support active/voted/closed states, and never invent campus-wide totals. Empty states cover announcements, polls, plans and Tribe activity.
+- `HomeAnnouncement` belongs to Home; plan/room cards route to existing Tribes-owned detail screens. Five tabs and their labels remain unchanged; Profile and VP screens were not visually changed.
+- `npm run typecheck`: passed. `npm run build:web`: passed; 642 modules exported to `apps/mobile/dist`. Export reported existing Node v20.18.0 warning (minimum v20.19.4).
+- `npm run test:navigation`: passed, 12/12. `node tests/home-feed.cjs`: passed, 3/3 local poll-model checks. Browser screenshot inspection and native phone verification remain pending.
