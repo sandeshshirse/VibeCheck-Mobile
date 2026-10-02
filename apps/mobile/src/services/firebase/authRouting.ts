@@ -36,10 +36,20 @@ export function resolveAuthDestination(snapshot: AuthGateSnapshot): AuthDestinat
   }
   if (snapshot.phase === 'signedOut') return 'EntrySignIn';
   if (snapshot.phase === 'collegeSelection') return 'EntryColleges';
-  if (snapshot.phase === 'pending') return 'EntryPending';
-  if (snapshot.phase === 'rejected') return 'EntryRejected';
+  // Membership phases are trusted only when backed by a matching server record.
+  // A stale/partial phase can never open protected screens.
+  if (!snapshot.session) return 'EntrySignIn';
+  if (snapshot.phase === 'pending') {
+    return snapshot.membership?.status === 'pending' ? 'EntryPending' : 'EntryColleges';
+  }
+  if (snapshot.phase === 'rejected') {
+    return snapshot.membership?.status === 'rejected' ? 'EntryRejected' : 'EntryColleges';
+  }
   if (snapshot.phase === 'approved') {
-    return snapshot.membership?.role === 'vp' ? 'VPDashboard' : 'StudentTabs';
+    if (snapshot.membership?.status !== 'approved') return 'EntryColleges';
+    if (snapshot.membership.role === 'vp') return 'VPDashboard';
+    if (snapshot.membership.role === 'student') return 'StudentTabs';
+    return 'EntryColleges';
   }
   return 'EntrySignIn';
 }

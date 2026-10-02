@@ -12,6 +12,8 @@ const compiled = babel.transformSync(fs.readFileSync(file, 'utf8'), {
 const moduleWrapper = { exports: {} };
 new Function('module', 'exports', compiled)(moduleWrapper, moduleWrapper.exports);
 const { resolveAuthDestination } = moduleWrapper.exports;
+const appSource = fs.readFileSync(path.join(__dirname, '..', 'App.tsx'), 'utf8');
+const sessionSource = fs.readFileSync(path.join(__dirname, '..', 'src', 'services', 'firebase', 'FirebaseSession.tsx'), 'utf8');
 
 const base = { mode: 'emulator', session: { uid: 'student-1' }, membership: null };
 test('Firebase gate covers restore, sign-in, college selection and all membership states', () => {
@@ -32,4 +34,27 @@ test('preview remains separate and malformed config never opens protected screen
 test('an authenticated membership lookup error returns to college selection where retry and sign-out exist', () => {
   assert.equal(resolveAuthDestination({ ...base, phase: 'error' }), 'EntryColleges');
   assert.equal(resolveAuthDestination({ ...base, phase: 'error', session: null }), 'EntrySignIn');
+});
+
+test('membership loading errors and malformed records fail closed', () => {
+  assert.equal(resolveAuthDestination({ ...base, phase: 'approved', membership: null }), 'EntryColleges');
+  assert.equal(resolveAuthDestination({ ...base, phase: 'approved', membership: { status: 'pending', role: 'student' } }), 'EntryColleges');
+  assert.equal(resolveAuthDestination({ ...base, phase: 'approved', membership: { status: 'approved', role: 'admin' } }), 'EntryColleges');
+  assert.equal(resolveAuthDestination({ ...base, phase: 'pending', membership: null }), 'EntryColleges');
+  assert.equal(resolveAuthDestination({ ...base, phase: 'rejected', membership: { status: 'pending', role: 'student' } }), 'EntryColleges');
+  assert.equal(resolveAuthDestination({ ...base, phase: 'approved', session: null, membership: { status: 'approved', role: 'student' } }), 'EntrySignIn');
+});
+
+test('preview cannot be inferred from development mode or membership-shaped local state', () => {
+  assert.equal(resolveAuthDestination({ ...base, mode: 'development', phase: 'approved', membership: null }), 'EntryColleges');
+  assert.equal(resolveAuthDestination({ ...base, mode: 'emulator', phase: 'collegeSelection', membership: { status: 'approved', role: 'student' } }), 'EntryColleges');
+});
+
+test('account changes remount feature state and navigation history', () => {
+  assert.match(appSource, /key=\{auth\.session\?\.uid \?\? "signed-out"\}/);
+  assert.match(appSource, /<NavigationContainer[\s\S]*?<RootNavigation \/>/);
+  assert.match(appSource, /<RootStack\.Navigator\s+key=\{destination\}/);
+  assert.match(sessionSource, /memberUnsubscribe\.current\?\.\(\)/);
+  assert.match(sessionSource, /clearLocalAccountState\(\)/);
+  assert.match(sessionSource, /AsyncStorage\.multiRemove\(appKeys\)/);
 });

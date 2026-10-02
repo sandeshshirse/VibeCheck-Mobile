@@ -135,36 +135,49 @@ export default function App() {
     );
   return (
     <SafeAreaProvider>
-      <LabProvider>
-        <ConnectionsProvider>
-          <TribesProvider>
-            <DNADetailsProvider>
-              <DuelsProvider>
-                <SettingsProvider>
-                  <OnboardingProvider>
-                    <AdminProvider>
-                      <VPProvider>
-                        <CommunityDNAProvider>
-                          <FirebaseSessionProvider>
-                          <NavigationContainer
-                            documentTitle={{
-                              formatter: (_options, route) =>
-                                `${route?.name || "Home"} — VibeCheck`,
-                            }}
-                          >
-                            <RootNavigation />
-                          </NavigationContainer>
-                          </FirebaseSessionProvider>
-                        </CommunityDNAProvider>
-                      </VPProvider>
-                    </AdminProvider>
-                  </OnboardingProvider>
-                </SettingsProvider>
-              </DuelsProvider>
-            </DNADetailsProvider>
-          </TribesProvider>
-        </ConnectionsProvider>
-      </LabProvider>
+      <FirebaseSessionProvider>
+        <AccountNavigationState />
+      </FirebaseSessionProvider>
     </SafeAreaProvider>
+  );
+}
+
+/** A UID change clears feature providers and the complete navigation history. */
+function AccountNavigationState() {
+  const auth = useFirebaseSession();
+  return (
+    <AccountStateProviders key={auth.session?.uid ?? "signed-out"}>
+      <NavigationContainer
+        documentTitle={{
+          formatter: (_options, route) => `${route?.name || "Home"} — VibeCheck`,
+        }}
+      >
+        <RootNavigation />
+      </NavigationContainer>
+    </AccountStateProviders>
+  );
+}
+
+function AccountStateProviders({ children }: { children: React.ReactNode }) {
+  return (
+    <LabProvider>
+      <ConnectionsProvider>
+        <TribesProvider>
+          <DNADetailsProvider>
+            <DuelsProvider>
+              <SettingsProvider>
+                <OnboardingProvider>
+                  <AdminProvider>
+                    <VPProvider>
+                      <CommunityDNAProvider>{children}</CommunityDNAProvider>
+                    </VPProvider>
+                  </AdminProvider>
+                </OnboardingProvider>
+              </SettingsProvider>
+            </DuelsProvider>
+          </DNADetailsProvider>
+        </TribesProvider>
+      </ConnectionsProvider>
+    </LabProvider>
   );
 }

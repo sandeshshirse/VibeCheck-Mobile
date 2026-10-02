@@ -18,10 +18,10 @@ new Function('module', 'exports', compiled)(moduleWrapper, moduleWrapper.exports
 const { FirebaseConfigurationError, resolveFirebaseRuntimeConfig } = moduleWrapper.exports;
 
 const complete = {
-  projectId: 'vibecheck-development',
+  projectId: 'vibecheck-dev-1404',
   apiKey: 'local-test-key',
   appId: 'local-test-app',
-  authDomain: 'vibecheck-development.firebaseapp.com',
+  authDomain: 'vibecheck-dev-1404.firebaseapp.com',
   messagingSenderId: '123456',
 };
 
@@ -69,5 +69,7 @@ test('development mode requires full project configuration and rejects demo IDs'
     () => resolveFirebaseRuntimeConfig({ mode: 'development', ...complete, projectId: 'demo-local' }),
     /not an emulator demo project/,
   );
-  assert.equal(resolveFirebaseRuntimeConfig({ mode: 'development', ...complete }).mode, 'development');
+  const config = resolveFirebaseRuntimeConfig({ mode: 'development', ...complete });
+  assert.equal(config.mode, 'development');
+  assert.equal(config.client.projectId, 'vibecheck-dev-1404');
 });

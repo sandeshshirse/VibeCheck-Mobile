@@ -15,8 +15,8 @@ Complete one milestone before broad migration. Every item needs success, invalid
 - [x] Align TypeScript to `~6.0.3`, `@types/react` to `~19.2.4`, and use Expo Doctor 1.20.4; 20/21 checks passed, with only the Expo config schema request blocked by TLS/network access
 - [x] Rerun Expo Doctor after dynamic config integration: 21/21 checks passed; `expo install --check` offline warning remains informational only
 - [x] Recheck `npm audit --offline`: 0 findings in `apps/mobile`
-- [x] Online audit ran after Google provider install; applied compatible non-force updates and reran it: 40 findings (13 moderate, 27 high, 0 critical)
-- [ ] Review remaining Expo `node-forge` and Firebase Firestore `@grpc/grpc-js` advisories; available automated remediation would downgrade Expo/Firebase, so no `--force` fix was applied
+- [x] Online `npm audit` after non-force fixes: 26 affected package records (11 moderate, 15 high, 0 critical); `npm audit --omit=dev`: 17 (8 moderate, 9 high). Paths and compatible remediation are documented in STATUS.md.
+- [x] Audit dry run confirmed remaining automatic remediations require downgrading Expo 57 to 44.0.6, Firebase 12 to 9.14.0 or Firebase CLI 15 to 14.23.0; no `--force` or downgrade used.
 - [ ] Phone development build and real-device animation/keyboard test
 - [ ] GitHub private repo, branch protection and CI run
 
@@ -54,10 +54,13 @@ Complete one milestone before broad migration. Every item needs success, invalid
 - [x] Diagnose emulator download stall: dead inherited proxy at `127.0.0.1:9`; clear proxy for download; grant Firebase CLI permission to spawn Java/write user cache; Firestore emulator JAR cached locally
 - [x] Start Auth/Firestore with the demo project; Firestore rules tests passed 5/5 for unauthenticated access, public/private separation, ownership, allowed updates, cross-college isolation and denied self-approval/admin roles
 - [x] Add Auth emulator session observer/logout test (1/1) and auth route-state tests (3/3); these are not real Google provider or native-persistence tests
+- [x] Recheck SDK versions after audit changes: Expo 57.0.26, expo-font 57.0.4, expo-image-picker 57.0.20, React Native 0.86.3, Firebase 12.19.0; `expo install --check` up to date; Expo Doctor 21/21
+- [x] Fail closed when membership is missing, mismatched or invalid; clear local VibeCheck state and remount providers/navigation on logout or UID change
+- [x] Re-run typecheck, web export, navigation 12/12, poll 3/3, Firebase config 4/4, auth routing 6/6, Auth emulator 1/1 and Firestore rules emulator 5/5 against demo-vibecheck-local
 - [x] Draft deny-by-default college-scoped public profile, owner-only private user and read-only membership rules; keep deployment blocked pending emulator test review
 - [x] Connect the existing sign-in, college selection, pending/rejected, approved student/VP, account and logout screens to Firebase session and membership state when Firebase mode is selected
 - [x] Install Expo-supported native Google sign-in package and conditional iOS scheme config; native provider still requires project OAuth values and a development build
-- [ ] Configure real Firebase/Google project, app IDs and OAuth provider; test with a real Google account on a development build
+- [ ] Configure supplied real development project `vibecheck-dev-1404`, Firebase client values, app IDs and Google OAuth provider; test with a real Google account on a development build (exact values documented in `apps/mobile/src/services/auth/README.md`)
 - [ ] Connect a trusted college directory and application/review service; client membership writes remain denied
 - [ ] Real Google sign-in and native phone verification remain pending; native Google provider UI requires a development build and emulator results cannot verify a real provider account
 - [ ] Populate the approved 24-category DNA catalogue later; no DNA expansion in this foundation

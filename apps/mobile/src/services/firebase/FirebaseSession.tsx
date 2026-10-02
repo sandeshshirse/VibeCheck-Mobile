@@ -11,6 +11,13 @@ import type { AuthGateSnapshot } from './authRouting';
 import type { Unsubscribe } from 'firebase/firestore';
 
 const COLLEGE_KEY = 'vibecheck.firebase.selected-college.v1';
+const APP_STORAGE_PREFIX = 'vibecheck.';
+
+async function clearLocalAccountState(): Promise<void> {
+  const keys = await AsyncStorage.getAllKeys();
+  const appKeys = keys.filter((key) => key.startsWith(APP_STORAGE_PREFIX));
+  if (appKeys.length) await AsyncStorage.multiRemove(appKeys);
+}
 
 export type FirebaseSessionState = AuthGateSnapshot & {
   phase: AuthGateSnapshot['phase'];
@@ -149,7 +156,12 @@ export function FirebaseSessionProvider({ children }: { children: React.ReactNod
           } catch (error) {
             setState((old) => ({ ...old, phase: 'error', error: describeAuthError(error) }));
           }
-        }, (error) => setState((old) => ({ ...old, phase: 'error', error: describeAuthError(error) })));
+        }, (error) => {
+          memberUnsubscribe.current?.();
+          memberUnsubscribe.current = null;
+          currentUid.current = null;
+          setState((old) => ({ ...old, phase: 'error', session: null, membership: null, selectedCollegeId: null, error: describeAuthError(error) }));
+        });
       }
     } catch (error) {
       setState((old) => ({ ...old, mode: 'error', phase: 'error', error: describeAuthError(error) }));
@@ -205,8 +217,15 @@ export function FirebaseSessionProvider({ children }: { children: React.ReactNod
 
   const signOut = useCallback(async () => {
     setState((old) => ({ ...old, busy: true, error: '' }));
+    const uid = currentUid.current;
     try {
       await signOutFromFirebase();
+      memberUnsubscribe.current?.();
+      memberUnsubscribe.current = null;
+      currentUid.current = null;
+      if (uid) await AsyncStorage.removeItem(`${COLLEGE_KEY}:${uid}`);
+      await clearLocalAccountState();
+      setState((old) => ({ ...old, phase: 'signedOut', session: null, membership: null, selectedCollegeId: null, error: '' }));
     } catch (error) {
       setState((old) => ({ ...old, error: describeAuthError(error) }));
       throw error;
