@@ -178,6 +178,7 @@ export function EntryField({
   keyboardType = "default",
   maxLength = 100,
   inputRef,
+  secureTextEntry = false,
 }: {
   label: string;
   value: string;
@@ -187,6 +188,7 @@ export function EntryField({
   keyboardType?: any;
   maxLength?: number;
   inputRef?: React.RefObject<TextInput | null>;
+  secureTextEntry?: boolean;
 }) {
   const fieldId = React.useId();
   return (
@@ -205,7 +207,8 @@ export function EntryField({
         maxLength={maxLength}
         multiline={multiline}
         keyboardType={keyboardType}
-        autoCapitalize={keyboardType === "email-address" ? "none" : "sentences"}
+        secureTextEntry={secureTextEntry}
+        autoCapitalize={keyboardType === "email-address" || secureTextEntry ? "none" : "sentences"}
         style={[
           entryStyles.input,
           multiline && { minHeight: 100, textAlignVertical: "top" },

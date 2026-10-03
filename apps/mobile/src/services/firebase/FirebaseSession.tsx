@@ -4,7 +4,7 @@ import {
   getFirebaseServices,
 } from './firebaseClient';
 import { resolveFirebaseRuntimeConfig } from './runtimeConfig';
-import { signInWithGoogleProvider, signOutFromFirebase, watchAuthSession, type AuthSession } from './authService';
+import { signInWithEmulatorPassword, signInWithGoogleProvider, signOutFromFirebase, watchAuthSession, type AuthSession } from './authService';
 import { readCollegeMembership, watchCollegeMembership } from './profileRepository';
 import { classifyMembershipFailure } from './membershipErrors';
 import type { CollegeMembership } from './schema';
@@ -13,6 +13,19 @@ import type { Unsubscribe } from 'firebase/firestore';
 
 const COLLEGE_KEY = 'vibecheck.firebase.selected-college.v1';
 const APP_STORAGE_PREFIX = 'vibecheck.';
+
+function firebaseEnvironment() {
+  return {
+    mode: process.env.EXPO_PUBLIC_FIREBASE_MODE,
+    emulatorHost: process.env.EXPO_PUBLIC_FIREBASE_EMULATOR_HOST,
+    projectId: process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID,
+    apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
+    appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID,
+    authDomain: process.env.EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN,
+    messagingSenderId: process.env.EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+    storageBucket: process.env.EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  };
+}
 
 async function clearLocalAccountState(): Promise<void> {
   const keys = await AsyncStorage.getAllKeys();
@@ -25,9 +38,10 @@ export type FirebaseSessionState = AuthGateSnapshot & {
   selectedCollegeId: string | null;
   error: string;
   busy: boolean;
-  selectCollege: (collegeId: string) => Promise<void>;
+  selectCollege: (collegeId: string) => Promise<'approved' | 'pending' | 'rejected' | 'missing' | 'error'>;
   retryMembership: () => Promise<void>;
   signInGoogle: () => Promise<'signedIn' | 'cancelled'>;
+  signInEmulatorPassword: (email: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
   clearError: () => void;
 };
@@ -40,25 +54,18 @@ const initial: FirebaseSessionState = {
   selectedCollegeId: null,
   error: '',
   busy: false,
-  selectCollege: async () => undefined,
+  selectCollege: async () => 'missing',
   retryMembership: async () => undefined,
   signInGoogle: async () => 'cancelled',
+  signInEmulatorPassword: async () => undefined,
   signOut: async () => undefined,
   clearError: () => undefined,
 };
 
 function initialSessionState(): FirebaseSessionState {
   try {
-    const config = resolveFirebaseRuntimeConfig({
-      mode: process.env.EXPO_PUBLIC_FIREBASE_MODE,
-      emulatorHost: process.env.EXPO_PUBLIC_FIREBASE_EMULATOR_HOST,
-      projectId: process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID,
-      apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
-      appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID,
-      authDomain: process.env.EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN,
-      messagingSenderId: process.env.EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-      storageBucket: process.env.EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET,
-    });
+    const environment = firebaseEnvironment();
+    const config = resolveFirebaseRuntimeConfig(environment);
     return { ...initial, mode: config.mode, phase: 'initializing' };
   } catch (error) {
     return {
@@ -142,20 +149,12 @@ export function FirebaseSessionProvider({ children }: { children: React.ReactNod
     alive.current = true;
     let authUnsubscribe: Unsubscribe | undefined;
     try {
-      const config = resolveFirebaseRuntimeConfig({
-        mode: process.env.EXPO_PUBLIC_FIREBASE_MODE,
-        emulatorHost: process.env.EXPO_PUBLIC_FIREBASE_EMULATOR_HOST,
-        projectId: process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID,
-        apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
-        appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID,
-        authDomain: process.env.EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN,
-        messagingSenderId: process.env.EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-        storageBucket: process.env.EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET,
-      });
+      const environment = firebaseEnvironment();
+      const config = resolveFirebaseRuntimeConfig(environment);
       if (config.mode === 'preview') {
         setState((old) => ({ ...old, mode: 'preview', phase: 'initializing', session: null, membership: null, error: '' }));
       } else {
-        const services = getFirebaseServices();
+        const services = getFirebaseServices(environment);
         if (services.mode === 'preview') throw new Error('Firebase mode unexpectedly resolved to preview.');
         setState((old) => ({ ...old, mode: config.mode, phase: 'initializing', error: '' }));
         authUnsubscribe = watchAuthSession(async (session) => {
@@ -200,7 +199,7 @@ export function FirebaseSessionProvider({ children }: { children: React.ReactNod
     const session = state.session;
     if (!session || state.mode === 'preview' || !collegeId.trim() || collegeId.includes('/') || state.busy) {
       setState((old) => ({ ...old, error: 'Sign in and choose a valid college to check membership.' }));
-      return;
+      return 'error' as const;
     }
     // Keep the college picker mounted during a user-triggered check. A transient
     // network failure should show Retry here instead of replacing the root stack.
@@ -208,7 +207,7 @@ export function FirebaseSessionProvider({ children }: { children: React.ReactNod
     try {
       await AsyncStorage.setItem(`${COLLEGE_KEY}:${session.uid}`, collegeId);
       const membership = await readCollegeMembership(collegeId, session.uid);
-      if (!alive.current || currentUid.current !== session.uid) return;
+      if (!alive.current || currentUid.current !== session.uid) return 'error' as const;
       if (!membership) {
         void AsyncStorage.removeItem(`${COLLEGE_KEY}:${session.uid}`).catch(() => undefined);
         setState((old) => ({
@@ -216,9 +215,11 @@ export function FirebaseSessionProvider({ children }: { children: React.ReactNod
           phase: 'collegeSelection',
           membership: null,
           selectedCollegeId: null,
-          error: 'No server-issued membership exists for this college yet. The sample directory cannot submit a membership request.',
+          error: state.mode === 'emulator'
+            ? 'No server-issued membership exists yet. Continue to submit a local application.'
+            : 'No server-issued membership exists for this college yet. Cloud applications are not available in this build.',
         }));
-        return;
+        return 'missing' as const;
       }
       const phase = membership?.status === 'approved'
         ? 'approved'
@@ -227,10 +228,12 @@ export function FirebaseSessionProvider({ children }: { children: React.ReactNod
           : membership?.status === 'rejected'
             ? 'rejected'
             : 'collegeSelection';
+      if (phase === 'collegeSelection') return 'missing' as const;
       setState((old) => ({ ...old, phase, membership, selectedCollegeId: collegeId, error: '' }));
       subscribeToMembership(session, collegeId, false);
+      return phase;
     } catch (error) {
-      if (!alive.current || currentUid.current !== session.uid) return;
+      if (!alive.current || currentUid.current !== session.uid) return 'error' as const;
       const failure = classifyMembershipFailure(error);
       setState((old) => ({
         ...old,
@@ -239,6 +242,7 @@ export function FirebaseSessionProvider({ children }: { children: React.ReactNod
         selectedCollegeId: collegeId,
         error: failure.message,
       }));
+      return 'error' as const;
     } finally {
       setState((old) => ({ ...old, busy: false }));
     }
@@ -263,6 +267,20 @@ export function FirebaseSessionProvider({ children }: { children: React.ReactNod
     }
   }, [state.busy]);
 
+  const signInEmulatorPassword = useCallback(async (email: string, password: string) => {
+    if (state.mode !== 'emulator') throw new Error('Local test accounts are available only in emulator mode.');
+    if (state.busy) return;
+    setState((old) => ({ ...old, busy: true, error: '' }));
+    try {
+      await signInWithEmulatorPassword(email, password);
+    } catch (error) {
+      setState((old) => ({ ...old, error: describeAuthError(error) }));
+      throw error;
+    } finally {
+      setState((old) => ({ ...old, busy: false }));
+    }
+  }, [state.busy, state.mode]);
+
   const signOut = useCallback(async () => {
     setState((old) => ({ ...old, busy: true, error: '' }));
     const uid = currentUid.current;
@@ -283,7 +301,7 @@ export function FirebaseSessionProvider({ children }: { children: React.ReactNod
   }, []);
 
   const clearError = useCallback(() => setState((old) => ({ ...old, error: '' })), []);
-  return <Context.Provider value={{ ...state, selectCollege, retryMembership, signInGoogle, signOut, clearError }}>{children}</Context.Provider>;
+  return <Context.Provider value={{ ...state, selectCollege, retryMembership, signInGoogle, signInEmulatorPassword, signOut, clearError }}>{children}</Context.Provider>;
 }
 
 export function useFirebaseSession(): FirebaseSessionState {

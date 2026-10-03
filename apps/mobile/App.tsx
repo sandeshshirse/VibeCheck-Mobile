@@ -58,14 +58,14 @@ function RootNavigation() {
     const allowed = destination === "EntrySignIn"
       ? ["EntrySignInScreen", "EntryHelpScreen", "EntryPoliciesScreen"]
       : destination === "EntryColleges"
-        ? ["EntryCollegesScreen", "EntryHelpScreen", "EntryPoliciesScreen"]
+        ? ["EntryCollegesScreen", "EntryIDScreen", "EntryConfirmScreen", "EntryHelpScreen", "EntryPoliciesScreen"]
         : destination === "EntryPending"
           ? ["EntryPendingScreen"]
-          : destination === "EntryRejected"
-            ? ["EntryRejectedScreen", "EntryCollegesScreen", "EntryHelpScreen"]
+      : destination === "EntryRejected"
+            ? ["EntryRejectedScreen", "EntryCollegesScreen", "EntryIDScreen", "EntryConfirmScreen", "EntryHelpScreen"]
             : destination === "StudentTabs"
               ? []
-              : Object.keys(rootScreens).filter((name) => name.startsWith("VP"));
+              : ["VPDashboardScreen", "VPSoulsScreen"];
     return (
       <RootStack.Navigator
         key={destination}
@@ -76,9 +76,6 @@ function RootNavigation() {
           <RootStack.Screen key={name} name={name.replace(/Screen$/, "")} component={(rootScreens as any)[name]} />
         ))}
         {destination === "StudentTabs" && <RootStack.Screen name="StudentTabs" component={StudentNavigation} />}
-        {destination === "VPDashboard" && Object.entries(rootScreens).filter(([name]) => name.startsWith("VP")).map(([name, component]) => (
-          <RootStack.Screen key={name} name={name.replace(/Screen$/, "")} component={component} />
-        ))}
       </RootStack.Navigator>
     );
   }

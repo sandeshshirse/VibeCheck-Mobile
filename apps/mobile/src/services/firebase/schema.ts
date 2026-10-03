@@ -25,4 +25,5 @@ export interface CollegeMembership {
   uid: string;
   status: MembershipStatus;
   role: CollegeRole;
+  reviewReason?: string;
 }

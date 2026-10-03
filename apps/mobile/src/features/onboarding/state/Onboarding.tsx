@@ -7,6 +7,7 @@ import React, {
 } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { colleges, College, vibeQuestions } from "../data/onboarding";
+import { useFirebaseSession } from "../../../services/firebase/FirebaseSession";
 export const ENTRY_KEY = "vibecheck.entry-preview.v1";
 const stages = [
   "Profile",
@@ -91,7 +92,7 @@ function restore(x: any): EntryData {
   const custom = x.customCollege;
   if (
     custom &&
-    (!(typeof custom.id === "string" && custom.id === "created") ||
+    (!(typeof custom.id === "string" && /^[a-z0-9-]{2,64}$/.test(custom.id)) ||
       typeof custom.name !== "string" ||
       custom.name.length < 3 ||
       custom.name.length > 90 ||
@@ -102,7 +103,7 @@ function restore(x: any): EntryData {
   )
     throw Error("Invalid saved group");
   if (
-    ![...colleges.map((c) => c.id), "created"].includes(x.collegeId) ||
+    !(typeof x.collegeId === "string" && /^[a-z0-9-]{2,64}$/.test(x.collegeId)) ||
     !Array.isArray(x.answers) ||
     x.answers.length > 6 ||
     !x.answers.every(
@@ -143,14 +144,14 @@ function restore(x: any): EntryData {
     reason: typeof x.reason === "string" ? x.reason.slice(0, 200) : "",
     customCollege: custom
       ? {
-          id: "created",
+          id: custom.id,
           name: custom.name,
           city: custom.city,
           domain: custom.domain,
           label: "YOUR CAMPUS",
           members: 1,
           description: "Your locally created college community.",
-          creator: true,
+          creator: custom.creator === true,
         }
       : null,
   };
@@ -183,6 +184,8 @@ export function OnboardingProvider({
 }: {
   children: React.ReactNode;
 }) {
+  const auth = useFirebaseSession();
+  const storageKey = auth.mode === "preview" ? ENTRY_KEY : `${ENTRY_KEY}:${auth.session?.uid ?? "signed-out"}`;
   const [data, setData] = useState<EntryData>(initial),
     [ready, setReady] = useState(false),
     [busy, setBusy] = useState(false),
@@ -192,7 +195,7 @@ export function OnboardingProvider({
     lock = useRef(false);
   useEffect(() => {
     let alive = true;
-    AsyncStorage.getItem(ENTRY_KEY)
+    AsyncStorage.getItem(storageKey)
       .then((raw) => {
         if (!alive || !raw) return;
         const d = restore(JSON.parse(raw));
@@ -212,7 +215,7 @@ export function OnboardingProvider({
     return () => {
       alive = false;
     };
-  }, []);
+  }, [storageKey]);
   async function save(patch: Partial<EntryData>) {
     if (lock.current || !ready) return false;
     lock.current = true;
@@ -220,7 +223,7 @@ export function OnboardingProvider({
     setError("");
     try {
       const d = restore({ ...ref.current, ...patch });
-      await AsyncStorage.setItem(ENTRY_KEY, JSON.stringify(d));
+      await AsyncStorage.setItem(storageKey, JSON.stringify(d));
       ref.current = d;
       setData(d);
       return true;
@@ -235,7 +238,7 @@ export function OnboardingProvider({
     }
   }
   const college =
-    data.customCollege && data.collegeId === "created"
+    data.customCollege && data.collegeId === data.customCollege.id
       ? data.customCollege
       : colleges.find((c) => c.id === data.collegeId) || colleges[0];
   return (

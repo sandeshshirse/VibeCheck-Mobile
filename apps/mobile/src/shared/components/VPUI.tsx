@@ -33,6 +33,7 @@ export function VPFrame({
   onAction,
   permission,
   publicView = false,
+  backendAuthorized = false,
   disabled = false,
 }: {
   navigation: any;
@@ -42,23 +43,27 @@ export function VPFrame({
   onAction?: () => void;
   permission?: Permission;
   publicView?: boolean;
+  backendAuthorized?: boolean;
   disabled?: boolean;
 }) {
   const v = useVP(),
     focused = useIsFocused();
-  const denied = !!permission && !v.can(permission);
+  const denied = !backendAuthorized && !!permission && !v.can(permission);
   return (
     <AdminFrame
       navigation={navigation}
       title={title}
       portal={!publicView}
       publicView={publicView}
+      backendAuthorized={backendAuthorized}
       action={action}
       disabled={disabled || denied || v.busy || !v.ready}
       onAction={v.busy || !v.ready ? () => {} : onAction}
     >
       <Text style={[s.small, { marginBottom: 12 }]}>
-        {publicView
+        {backendAuthorized
+          ? "VP · access is checked by the server"
+          : publicView
           ? "COMMUNITY DNA"
           : `VP · ${v.data.actor === OWNER ? "CREATOR / PERMANENT SEAT" : souls.find((s) => s.id === v.data.actor)?.name} · ${v.data.vps.length}/3 seats`}
       </Text>
@@ -75,14 +80,14 @@ export function VPFrame({
       ) : (
         children
       )}
-      {focused && v.error && (
+      {!backendAuthorized && focused && v.error && (
         <Text role="alert" style={s.error}>
           {v.error}
         </Text>
       )}
-      <Text style={s.small} accessibilityLiveRegion="polite">
+      {!backendAuthorized && <Text style={s.small} accessibilityLiveRegion="polite">
         {focused ? (v.busy ? "Saving VP controls…" : v.status) : ""}
-      </Text>
+      </Text>}
     </AdminFrame>
   );
 }

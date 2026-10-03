@@ -20,6 +20,7 @@
     "test:eas-config": "node tests/eas-config.cjs",
     "test:firebase-rules": "firebase emulators:exec --project demo-vibecheck-local --only auth,firestore \"node --test tests/firebase-rules.test.mjs\"",
     "test:onboarding-backend": "node tests/onboarding-emulator-runner.cjs",
+    "test:onboarding-app-emulator": "node tests/onboarding-app-emulator-runner.cjs",
     "test:firebase-auth": "firebase emulators:exec --project demo-vibecheck-local --only auth \"node --test tests/firebase-auth.test.mjs\"",
     "test:ui": "node tests/profile.cjs",
     "format": "prettier --write App.tsx index.ts src tests",

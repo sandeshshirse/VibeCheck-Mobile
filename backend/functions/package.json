@@ -7,6 +7,7 @@
   },
   "scripts": {
     "test:domain": "node --test test/admin-policy.test.mjs",
+    "seed:onboarding:emulator": "node scripts/seed-local-onboarding.cjs",
     "test:onboarding:emulator": "firebase emulators:exec --project demo-vibecheck-local --only auth,firestore,functions \"node --test test/onboarding-emulator.test.mjs\""
   },
   "dependencies": {

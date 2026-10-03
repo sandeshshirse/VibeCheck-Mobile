@@ -51,6 +51,8 @@ import {
 import { useOnboarding } from "../../onboarding/state/Onboarding";
 import { colors as c, fonts as f } from "../../../shared/theme/tokens";
 import { useFirebaseSession } from "../../../services/firebase/FirebaseSession";
+import { listPendingCollegeApplications, reviewCollegeApplication } from "../../../services/firebase/onboardingService";
+import type { PendingCollegeApplication } from "../../../services/firebase/onboardingService";
 import { navigateStudentRoute } from "../../../navigation/studentRoutes.cjs";
 const quick: [string, string, VPArt][] = [
   ["VPSouls", "Review join requests", "shield"],
@@ -82,6 +84,17 @@ export function VPDashboardScreen({ navigation }: any) {
   const a = useAdmin(),
     v = useVP(),
     members = useCampusSouls();
+  const firebase = useFirebaseSession();
+  if (firebase.mode === "development") return <VPFrame navigation={navigation} title="COLLEGE REVIEW UNAVAILABLE" backendAuthorized>
+    <EntryNote tint={c.lavender}>Cloud onboarding and review services are unavailable in this build until the reviewed backend is deployed. No preview queue or approval fallback will be used.</EntryNote>
+    <EntryLink label="Sign out" disabled={firebase.busy} onPress={() => firebase.signOut().catch(() => undefined)} />
+  </VPFrame>;
+  if (firebase.mode === "emulator") return <VPFrame navigation={navigation} title="YOUR COLLEGE REVIEW" backendAuthorized>
+    <VPHero kind="members" title="Review applications for your college." body="The server-issued VP membership on this account controls every queue read and decision." />
+    <EntryNote tint={c.lavender}>Local emulator only · synthetic accounts and application data · private ID images are not collected.</EntryNote>
+    <EntryLink label="Review college applications" tint={c.yellow} onPress={() => navigation.navigate("VPSouls")} />
+    <EntryLink label={firebase.busy ? "Signing out…" : "Sign out of local VP account"} disabled={firebase.busy} onPress={() => firebase.signOut().catch(() => undefined)} />
+  </VPFrame>;
   const tiles = [
     ["Total Souls", members.length, "VPSouls"],
     [
@@ -196,7 +209,63 @@ export function VPSoulsScreen({ navigation }: any) {
     members = useCampusSouls();
   const [view, setView] = useState("Pending"),
     [query, setQuery] = useState("");
+  const firebase = useFirebaseSession();
+  const [serverQueue, setServerQueue] = useState<PendingCollegeApplication[]>([]);
+  const [queueLoading, setQueueLoading] = useState(false);
+  const [queueError, setQueueError] = useState("");
+  const [reviewingUid, setReviewingUid] = useState("");
+  const [reviewReason, setReviewReason] = useState("");
   const input = useRef<TextInput>(null);
+  const queueLock = useRef(false);
+  const decisionLock = useRef(false);
+  const loadServerQueue = async () => {
+    if (queueLock.current || firebase.mode !== "emulator" || !firebase.membership?.collegeId) return;
+    queueLock.current = true;
+    setQueueLoading(true);
+    setQueueError("");
+    try { setServerQueue(await listPendingCollegeApplications(firebase.membership.collegeId)); }
+    catch (error) { setQueueError(error instanceof Error ? error.message : "Review queue could not be loaded."); }
+    finally { queueLock.current = false; setQueueLoading(false); }
+  };
+  useEffect(() => {
+    if (firebase.mode === "emulator") void loadServerQueue();
+    else setServerQueue([]);
+  }, [firebase.mode, firebase.membership?.collegeId, firebase.session?.uid]);
+  if (firebase.mode === "development") return <VPFrame navigation={navigation} title="COLLEGE REVIEW UNAVAILABLE" backendAuthorized>
+    <EntryNote tint={c.lavender}>The cloud college review service is unavailable. No preview applications or approvals are substituted.</EntryNote>
+    <EntryLink label="Back to VP dashboard" onPress={() => navigation.navigate("VPDashboard")} />
+  </VPFrame>;
+  if (firebase.mode === "emulator") return <VPFrame navigation={navigation} title="COLLEGE APPLICATIONS" backendAuthorized>
+    <VPHero kind="members" title="Review real local applications." body="The backend checks your server-issued VP role and college scope for every queue read and decision." />
+    <EntryNote tint={c.lavender}>Synthetic emulator data only · ID images and phone numbers are not shown to reviewers.</EntryNote>
+    {queueError ? <Text accessibilityRole="alert" style={s.error}>{queueError}</Text> : null}
+    <EntryLink label={queueLoading ? "Loading applications…" : "Refresh application queue"} disabled={queueLoading || !!reviewingUid} onPress={() => void loadServerQueue()} />
+    {!queueLoading && !queueError && !serverQueue.length ? <EntryNote>No pending applications for this college.</EntryNote> : null}
+    {serverQueue.map((application) => <View key={application.uid} style={s.card}>
+      <Text style={s.bold}>{application.originalName}</Text>
+      <Text style={s.small}>Student number: {application.studentNumber}</Text>
+      <Text style={s.small}>Course: {application.course}</Text>
+      <Text style={s.small}>Verified college email: {application.verifiedCollegeEmail}</Text>
+      <EntryField label={`Rejection reason for ${application.originalName}`} value={reviewReason} onChange={setReviewReason} multiline maxLength={200} />
+      <EntryLink label={reviewingUid === application.uid ? "Applying decision…" : "Approve application"} tint={c.mint} disabled={queueLoading || !!reviewingUid} onPress={() => void decideServerApplication(application, "approve")} />
+      <EntryLink label="Reject application" disabled={queueLoading || !!reviewingUid || reviewReason.trim().length < 5} onPress={() => void decideServerApplication(application, "reject")} />
+    </View>)}
+    <EntryLink label="Back to VP dashboard" onPress={() => navigation.navigate("VPDashboard")} />
+  </VPFrame>;
+
+  async function decideServerApplication(application: PendingCollegeApplication, decision: "approve" | "reject") {
+    if (decisionLock.current) return;
+    if (decision === "reject" && reviewReason.trim().length < 5) return;
+    decisionLock.current = true;
+    setReviewingUid(application.uid);
+    setQueueError("");
+    try {
+      await reviewCollegeApplication({ collegeId: application.collegeId, applicantUid: application.uid, decision, ...(decision === "reject" ? { reason: reviewReason.trim() } : {}) });
+      await loadServerQueue();
+      setReviewReason("");
+    } catch (error) { setQueueError(error instanceof Error ? error.message : "The server did not accept this review. Retry the queue."); }
+    finally { decisionLock.current = false; setReviewingUid(""); }
+  }
   const pending = a.data.requests
     .filter((r) => r.status === "pending")
     .map((r) => souls.find((s) => s.id === r.id)!);

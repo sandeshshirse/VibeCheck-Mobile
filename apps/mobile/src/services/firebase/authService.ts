@@ -3,6 +3,7 @@ import {
   onAuthStateChanged,
   signInWithPopup,
   signInWithCredential,
+  signInWithEmailAndPassword,
   signOut,
   type Unsubscribe,
   type User,
@@ -99,6 +100,18 @@ export async function signInWithGoogleProvider(webClientId?: string): Promise<Au
     ) throw new AuthSignInCancelled();
     throw error;
   }
+}
+
+/** Emulator-only account sign-in for synthetic local onboarding journeys. */
+export async function signInWithEmulatorPassword(email: string, password: string): Promise<AuthSession> {
+  const services = requireFirebaseServices();
+  if (services.mode !== 'emulator') {
+    throw new Error('Email/password test sign-in is available only with the local Auth emulator.');
+  }
+  const result = await signInWithEmailAndPassword(services.auth, email.trim(), password);
+  const session = toSession(result.user);
+  if (!session) throw new Error('The Auth emulator returned no account.');
+  return session;
 }
 
 export async function signOutFromFirebase(): Promise<void> {

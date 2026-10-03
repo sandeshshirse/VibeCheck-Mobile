@@ -10,7 +10,7 @@ export const vpTabs = [
   ["VPAnalytics", "Analytics", "bolt"],
   ["VPSettings", "Settings", "settings"],
 ] as const;
-export function VPNav({ navigation }: { navigation: any }) {
+export function VPNav({ navigation, onboardingOnly = false }: { navigation: any; onboardingOnly?: boolean }) {
   const route =
     navigation.getState()?.routes[navigation.getState()?.index]?.name;
   const area = /Soul|Request|Review|Members/.test(route)
@@ -34,7 +34,7 @@ export function VPNav({ navigation }: { navigation: any }) {
         paddingTop: 8,
       }}
     >
-      {vpTabs.map(([target, label, icon]) => (
+      {vpTabs.filter(([target]) => !onboardingOnly || target === "VPDashboard" || target === "VPSouls").map(([target, label, icon]) => (
         <Action
           key={target}
           label={`${label} tab`}

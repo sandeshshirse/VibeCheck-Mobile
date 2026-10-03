@@ -92,7 +92,15 @@ function buildServices(config: FirebaseRuntimeConfig): FirebaseServices {
 
 /** Initialize lazily. Missing/invalid configuration throws; production is never inferred. */
 export function getFirebaseServices(environment = readExpoEnvironment()): FirebaseServices {
-  if (!cachedServices) cachedServices = buildServices(resolveFirebaseRuntimeConfig(environment));
+  const config = resolveFirebaseRuntimeConfig(environment);
+  // Preview is stateless. Do not let an early preview lookup poison a later
+  // explicit emulator/development initialization (for example during a hot
+  // reload or when the provider and adapter are first touched in different order).
+  if (config.mode === 'preview') return { mode: 'preview' };
+  if (!cachedServices || cachedServices.mode === 'preview') cachedServices = buildServices(config);
+  else if (cachedServices.mode !== config.mode) {
+    throw new Error(`Firebase mode mismatch: the existing client is ${cachedServices.mode}, but runtime configuration requests ${config.mode}. Restart the app after changing Firebase mode.`);
+  }
   return cachedServices;
 }
 

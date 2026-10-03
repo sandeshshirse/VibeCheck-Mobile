@@ -1,5 +1,13 @@
 # Profile UI behavior contract
 
+## Connected local college onboarding
+
+In explicit Firebase emulator mode, `EntryScreens.tsx` owns college selection, synthetic ID/details and persistent membership status; `VPScreens.tsx` owns the authorized college review queue. Both reuse `EntryField`, `EntryLink`, `EntryNote`, `Action` and the existing animated student/VP frames. `onboardingService.ts` is the sole callable adapter, pinned through the demo Firebase config to local Functions in `us-central1`. Server validation and membership are authoritative. Preview approvals never satisfy Firebase routing; development mode exposes service-unavailable feedback instead of preview fallback.
+
+Submission and review wait for the server, prevent duplicate activation, retain editable inputs on failure, and expose readable error/retry states. Callable startup has a bounded 60-second deadline. Directory/queue reads show loading, empty and failure states. Review reasons are shown to the rejected student. Private verification text and synthetic fixture choice are not persisted in device storage. College application context uses a UID-scoped key; logout clears app storage, provider state and route history. Pending/rejected status restores from the membership listener and approval alone opens student tabs. Authenticated VP navigation exposes only the connected dashboard and review destinations.
+
+Verification: `npm run test:onboarding-app-emulator` builds a fresh emulator-mode export and exercises the actual student/VP screens with synthetic accounts on `demo-vibecheck-local`, including reload, queue connection failure/retry, rejection/resubmission, listener-driven approval and logout/account switch. Windows and phone LAN steps are in `docs/architecture/ONBOARDING_LOCAL_DEMO.md`. Native Google sign-in, phone LAN and native session persistence are pending actual device verification.
+
 Connected Profile and six DNA Lab screens; local preview. No authentication, server permissions or destructive account actions.
 
 | Capability | Canonical owner | Source of truth | Allowed variants | Verification |

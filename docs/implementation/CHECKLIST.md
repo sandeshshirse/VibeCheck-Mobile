@@ -124,7 +124,11 @@ Complete one milestone before broad migration. Every item needs success, invalid
 - [x] College-scoped VP pending queue and review; unauthorized and cross-college calls denied; approval atomically issues student membership
 - [x] Duplicate submission, repeated decision and concurrent approval handling; first creator VP bootstrap protected by trusted operator claim and designated UID
 - [ ] Production directory governance and real college-email verification delivery/confirmation (Google account verification is separate)
-- [ ] Connect mobile application and VP review UI to the backend; add recoverable remote error states
+- [x] Connect existing mobile application and VP review UI to actual emulator callables; persistent pending/rejected/resubmit, authorized queue/review, server membership listener and recoverable errors
+- [x] Complete app browser integration on `demo-vibecheck-local`: submit → pending/reload → VP queue → reject/reload → resubmit → approve → student tabs; interrupted queue/retry and logout/account switch clear user state
+- [x] Diagnose slow first VP queue call using local endpoint/region, valid Auth/VP authorization and cold/warm response timing; use bounded 60-second startup allowance and explicit Retry
+- [x] Provide runnable Windows setup, synthetic accounts and explicit optional phone LAN config in `docs/architecture/ONBOARDING_LOCAL_DEMO.md`; preserve loopback defaults
+- [ ] Run the emulator-connected journey on the installed phone development client; native Google sign-in and native persistence remain pending
 - [ ] Configure private ID storage, upload validation, retention and deletion before any real ID capture/upload
 - [ ] Approved membership access revocation and operational review/audit workflow
 - [ ] Group creation/name/logo uniqueness + permanent creator assignment

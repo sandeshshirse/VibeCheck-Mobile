@@ -47,6 +47,7 @@ export function AdminFrame({
   publicView = false,
   disabled = false,
   vpPermission,
+  backendAuthorized = false,
 }: {
   navigation: any;
   title: string;
@@ -58,17 +59,19 @@ export function AdminFrame({
   publicView?: boolean;
   disabled?: boolean;
   vpPermission?: Permission;
+  /** This route's access is checked by the server on every request. */
+  backendAuthorized?: boolean;
 }) {
   const focused = useIsFocused();
   const vp = useVP();
   const a = useAdmin(),
     e = useOnboarding();
-  const denied =
+  const denied = !backendAuthorized && (
     (!publicView && e.data.role !== "creator") ||
     (portal &&
       (!e.data.customCollege ||
         e.data.collegeId !== "created" ||
-        !a.data.ready));
+        !a.data.ready)));
   const permissionDenied = !!vpPermission && !vp.can(vpPermission);
   return (
     <Frame
@@ -94,7 +97,7 @@ export function AdminFrame({
               }
             />
           )}{" "}
-          {portal && !denied && <VPNav navigation={navigation} />}
+          {portal && !denied && <VPNav navigation={navigation} onboardingOnly={backendAuthorized} />}
           {step && (
             <View
               accessibilityRole="progressbar"
@@ -146,9 +149,9 @@ export function AdminFrame({
       ) : (
         children
       )}
-      <Text style={s.small}>
+      {!backendAuthorized && <Text style={s.small}>
         LOCAL UI PREVIEW · fictional activity · no external delivery
-      </Text>
+      </Text>}
       <Text accessibilityLiveRegion="polite" style={s.small}>
         {focused ? (a.busy ? "Saving…" : a.status) : ""}
       </Text>

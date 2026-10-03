@@ -55,6 +55,8 @@ import {
   AdminAccessScreen,
 } from "../../admin-onboarding/screens/AdminScreens";
 import { useFirebaseSession } from "../../../services/firebase/FirebaseSession";
+import { listTrustedColleges, resubmitCollegeApplication, submitCollegeApplication } from "../../../services/firebase/onboardingService";
+import type { TrustedCollege } from "../../../services/firebase/onboardingService";
 const sampleID = {
   realName: "Sandesh Shirse",
   phone: "9000000000",
@@ -465,6 +467,8 @@ export function EntrySignInScreen({ navigation }: any) {
   const auth = useFirebaseSession();
   const connected = auth.mode !== "preview";
   const [google, setGoogle] = useState(false);
+  const [testEmail, setTestEmail] = useState("");
+  const [testPassword, setTestPassword] = useState("");
   return (
     <EntryFrame
       navigation={navigation}
@@ -489,9 +493,17 @@ export function EntrySignInScreen({ navigation }: any) {
         }}
       />
       {connected && auth.error ? <Text accessibilityRole="alert" style={s.error}>{auth.error}</Text> : null}
-      {connected && <EntryNote>{auth.busy ? "Connecting to Google…" : "Google authenticates your account. College membership and approval are checked separately."}</EntryNote>}
+      {connected && <EntryNote>{auth.mode === "emulator" ? (auth.busy ? "Signing in to the local Auth emulator…" : "Synthetic emulator authentication and college membership approval are checked separately.") : auth.busy ? "Connecting to Google…" : "Google authenticates your account. College membership and approval are checked separately."}</EntryNote>}
+      {auth.mode === "development" && <EntryNote tint={c.yellow}>Cloud onboarding is unavailable in this build until the reviewed Functions are deployed and college email verification is configured. It will not switch to preview approvals.</EntryNote>}
+      {auth.mode === "emulator" && <View style={[s.card, { backgroundColor: c.lavender }]}>
+        <Text style={s.bold}>LOCAL EMULATOR TEST ACCOUNTS</Text>
+        <EntryNote>Use only synthetic accounts created by the local emulator seed script. This sign-in is disabled outside emulator mode.</EntryNote>
+        <EntryField label="Test account email" value={testEmail} onChange={setTestEmail} keyboardType="email-address" />
+        <EntryField label="Test account password" value={testPassword} onChange={setTestPassword} secureTextEntry />
+        <EntryLink label={auth.busy ? "Signing in…" : "Sign in to local emulator"} tint={c.yellow} disabled={auth.busy || !testEmail.trim() || !testPassword} onPress={() => auth.signInEmulatorPassword(testEmail, testPassword).catch(() => undefined)} />
+      </View>}
       <Text style={[s.small, { textAlign: "center", marginVertical: 15 }]}>
-        {connected ? "GOOGLE ACCOUNT REQUIRED" : "OR"}
+        {connected ? (auth.mode === "emulator" ? "SYNTHETIC TEST ACCOUNT REQUIRED" : "GOOGLE ACCOUNT REQUIRED") : "OR"}
       </Text>
       {!connected && <EntryLink
         label="Sign in with Email"
@@ -690,11 +702,24 @@ export function EntryEmailScreen({ navigation }: any) {
   );
 }
 export function EntryCollegesScreen({ navigation }: any) {
-  const { go, data } = useEntryNav(navigation);
+  const { go, data, save, error: onboardingError } = useEntryNav(navigation);
   const auth = useFirebaseSession();
   const [query, setQuery] = useState(""),
     [filter, setFilter] = useState(false);
+  const [trusted, setTrusted] = useState<TrustedCollege[]>([]);
+  const [directoryLoading, setDirectoryLoading] = useState(false);
+  const [directoryError, setDirectoryError] = useState("");
   const ref = useRef<TextInput>(null);
+  useEffect(() => {
+    if (auth.mode !== "emulator") return;
+    let active = true;
+    setDirectoryLoading(true);
+    setDirectoryError("");
+    listTrustedColleges().then((items) => { if (active) setTrusted(items); })
+      .catch((error) => { if (active) setDirectoryError(error instanceof Error ? error.message : "Could not load the trusted directory."); })
+      .finally(() => { if (active) setDirectoryLoading(false); });
+    return () => { active = false; };
+  }, [auth.mode, auth.session?.uid]);
   const found = [
     ...colleges,
     ...(data.customCollege ? [data.customCollege] : []),
@@ -706,35 +731,49 @@ export function EntryCollegesScreen({ navigation }: any) {
         .includes(query.toLowerCase().trim()),
   );
   if (auth.mode !== "preview") {
-    const connectedColleges = colleges.filter((x) =>
+    if (auth.mode === "development") return <EntryFrame navigation={navigation} title="COLLEGE ONBOARDING UNAVAILABLE" subtitle="Cloud service is not deployed">
+      <EntryNote tint={c.yellow}>This development build cannot submit applications until the reviewed college Functions and college email verification service are deployed. No sample or preview approval will be used.</EntryNote>
+      {auth.session?.email ? <EntryNote>Signed in as {auth.session.email}</EntryNote> : null}
+      <EntryLink label="Retry membership" disabled={auth.busy || !auth.selectedCollegeId} onPress={() => auth.retryMembership()} />
+      <EntryLink label="Sign out" disabled={auth.busy} onPress={() => auth.signOut().catch(() => undefined)} />
+    </EntryFrame>;
+    const connectedColleges = trusted.filter((x) =>
       (x.name + " " + x.label + " " + x.city).toLowerCase().includes(query.toLowerCase().trim()),
     );
     return (
-      <EntryFrame navigation={navigation} title="CHOOSE YOUR COLLEGE" subtitle="We check your account against a server-issued membership.">
+      <EntryFrame navigation={navigation} title="CHOOSE YOUR COLLEGE" subtitle="Trusted local directory · applications are reviewed by a college VP.">
         <EntryNote tint={c.paper}>
-          Signed in as {auth.session?.email || auth.session?.displayName || "your Google account"}. Google sign-in confirms this account; college verification and membership approval are separate.
+          Signed in as {auth.session?.email || auth.session?.displayName || "your account"}. {auth.mode === "emulator" ? "This is a synthetic local Auth session; college verification and membership approval are separate." : "Google sign-in confirms this account; college verification and membership approval are separate."}
         </EntryNote>
-        <EntryNote tint={c.yellow}>
-          This directory is sample data. Selecting a college checks for an existing membership only; it does not create a request or grant access.
-        </EntryNote>
+        <EntryNote tint={c.yellow}>Local Auth/Firestore/Functions emulators · synthetic application details only · ID images are not uploaded.</EntryNote>
         <EntryField label="Search colleges" value={query} onChange={setQuery} inputRef={ref} />
+        {directoryLoading ? <EntryNote>Loading trusted college directory…</EntryNote> : null}
+        {directoryError ? <Text accessibilityRole="alert" style={s.error}>{directoryError}</Text> : null}
+        {directoryError ? <EntryLink label={directoryLoading ? "Retrying…" : "Retry directory"} disabled={directoryLoading} onPress={() => { setTrusted([]); setDirectoryError(""); setDirectoryLoading(true); listTrustedColleges().then(setTrusted).catch((e) => setDirectoryError(e instanceof Error ? e.message : "Directory unavailable.")).finally(() => setDirectoryLoading(false)); }} /> : null}
         {connectedColleges.map((g, i) => (
           <TribeEntrance key={g.id} index={i}>
-            <Action label={auth.busy && auth.selectedCollegeId === g.id ? `Checking membership for ${g.label}` : `Check membership for ${g.label}`} onPress={() => auth.selectCollege(g.id)} disabled={auth.busy} style={s.card}>
+            <Action label={`Apply to ${g.label}`} onPress={async () => {
+              const campus: College = { id: g.id, name: g.name, city: g.city, label: g.label, members: 0, domain: g.emailDomain, description: `Trusted directory entry for ${g.name}.` };
+              const existing = await auth.selectCollege(g.id);
+              if (existing !== "missing") return;
+              const saved = await save({ collegeId: g.id, customCollege: campus, approval: "none" });
+              if (saved) navigation.navigate("EntryID");
+            }} disabled={auth.busy || directoryLoading} style={s.card}>
               <View style={s.row}>
                 <EntrySticker kind="college" size={58} />
                 <View style={{ flex: 1, gap: 5 }}>
                   <Text style={s.bold}>{g.name}</Text>
-                  <Text style={s.small}>{g.city} · sample directory</Text>
-                  <Text style={s.small}>{auth.busy && auth.selectedCollegeId === g.id ? "Checking existing membership…" : "Check existing membership"}</Text>
+                  <Text style={s.small}>{g.city} · trusted local directory</Text>
+                  <Text style={s.small}>College email domain: {g.emailDomain}</Text>
                 </View>
                 <Icon name="arrow" />
               </View>
             </Action>
           </TribeEntrance>
         ))}
-        {!connectedColleges.length && <EntryNote>No college matches that search. Try another name.</EntryNote>}
+        {!directoryLoading && !directoryError && !connectedColleges.length && <EntryNote>No trusted college matches that search. Ask an operator to configure the directory.</EntryNote>}
         {auth.error ? <Text accessibilityRole="alert" style={s.error}>{auth.error}</Text> : null}
+        {onboardingError ? <Text accessibilityRole="alert" style={s.error}>{onboardingError}</Text> : null}
         {auth.error && auth.selectedCollegeId ? <EntryLink label={auth.busy ? "Retrying membership check…" : "Retry membership check"} disabled={auth.busy} onPress={() => auth.retryMembership()} /> : null}
         <EntryLink label="Sign out" disabled={auth.busy} onPress={() => auth.signOut().catch(() => undefined)} />
       </EntryFrame>
@@ -838,6 +877,7 @@ export function EntryGroupScreen({ navigation }: any) {
 }
 export function EntryIDScreen({ navigation }: any) {
   const { draft, setDraft, go } = useEntryNav(navigation);
+  const auth = useFirebaseSession();
   const [error, setError] = useState(""),
     [picking, setPicking] = useState(false);
   const picker = async (camera: boolean) => {
@@ -901,12 +941,14 @@ export function EntryIDScreen({ navigation }: any) {
     <EntryFrame
       navigation={navigation}
       title="VERIFY YOUR ID"
-      subtitle="A clear photo of the front of your college ID."
+      subtitle={auth.mode === "emulator" ? "Synthetic ID fixture for local testing only." : "A clear photo of the front of your college ID."}
       action="Review ID & details"
-      disabled={!draft.photo || picking}
+      disabled={auth.mode === "development" || (!draft.photo && auth.mode !== "emulator") || picking}
       onAction={() => go("EntryConfirm")}
     >
-      <View style={[s.card, { backgroundColor: c.ink, padding: 12 }]}>
+      {auth.mode === "development" ? <EntryNote tint={c.yellow}>Cloud college onboarding is unavailable until the Functions service and college email verification are configured. No preview approval fallback is available.</EntryNote> : null}
+      {auth.mode === "emulator" ? <EntryNote tint={c.lavender}>No ID capture or upload occurs in emulator mode. The backend stores only the synthetic text fields required by the local test.</EntryNote> : null}
+      {auth.mode !== "emulator" ? <View style={[s.card, { backgroundColor: c.ink, padding: 12 }]}>
         {draft.photo ? (
           <IDPreview />
         ) : (
@@ -928,8 +970,8 @@ export function EntryIDScreen({ navigation }: any) {
             </Text>
           </View>
         )}
-      </View>
-      <View style={s.row}>
+      </View> : null}
+      {auth.mode !== "emulator" ? <View style={s.row}>
         <View style={{ flex: 1 }}>
           <EntryLink
             label="Take ID photo"
@@ -945,12 +987,13 @@ export function EntryIDScreen({ navigation }: any) {
             onPress={() => picker(false)}
           />
         </View>
-      </View>
-      <EntryLink
+      </View> : null}
+      {auth.mode === "preview" ? <EntryLink
         label="Use fictional sample ID"
         onPress={() => setDraft((x) => ({ ...x, ...sampleID }))}
-      />
-      {draft.photo && (
+      /> : null}
+      {auth.mode === "emulator" ? <EntryLink label="Use fictional synthetic ID fixture" tint={c.yellow} onPress={() => setDraft((x) => ({ ...x, photo: "synthetic-emulator-fixture" }))} /> : null}
+      {auth.mode !== "emulator" && draft.photo && (
         <EntryLink
           label="Remove ID image"
           onPress={() => setDraft((x) => ({ ...x, photo: "" }))}
@@ -969,9 +1012,12 @@ export function EntryIDScreen({ navigation }: any) {
   );
 }
 export function EntryConfirmScreen({ navigation }: any) {
-  const { draft, setDraft, go } = useEntryNav(navigation);
+  const { draft, setDraft, go, data } = useEntryNav(navigation);
+  const auth = useFirebaseSession();
   const [errors, setErrors] = useState<Record<string, string>>({}),
-    [consent, setConsent] = useState(false);
+    [consent, setConsent] = useState(false),
+    [submitting, setSubmitting] = useState(false);
+  const submissionLock = useRef(false);
   const refs = [
     useRef<TextInput>(null),
     useRef<TextInput>(null),
@@ -984,7 +1030,8 @@ export function EntryConfirmScreen({ navigation }: any) {
     ["roll", "Roll / student number", 30],
     ["branch", "Branch / course", 60],
   ] as const;
-  const submit = () => {
+  const submit = async () => {
+    if (submissionLock.current) return;
     const e: Record<string, string> = {};
     fields.forEach(([k, label]) => {
       if (!draft[k].trim()) e[k] = `Enter your ${label.toLowerCase()}.`;
@@ -994,25 +1041,41 @@ export function EntryConfirmScreen({ navigation }: any) {
       !/^\+?[0-9]{10,15}$/.test(draft.phone.replace(/\s/g, ""))
     )
       e.phone = "Enter 10–15 digits, optionally starting with +.";
-    if (!draft.photo)
+    if (auth.mode === "development") e.service = "Cloud onboarding is unavailable in this development build.";
+    if (auth.mode !== "emulator" && !draft.photo)
       e.photo = "Choose or recapture your ID before submitting.";
     if (!consent)
       e.consent = "Confirm that you want to share this information for review.";
     setErrors(e);
     const first = fields.findIndex(([k]) => e[k]);
     if (first >= 0) refs[first].current?.focus();
-    if (Object.keys(e).length) return;
-    go("EntryPending", { approval: "pending", reason: "" });
+    if (Object.keys(e).length) { setErrors(e); return; }
+    if (auth.mode === "emulator") {
+      submissionLock.current = true;
+      setSubmitting(true);
+      try {
+        const input = { collegeId: data.collegeId, originalName: draft.realName.trim(), phone: draft.phone.trim(), studentNumber: draft.roll.trim(), course: draft.branch.trim() };
+        if (auth.phase === "rejected") await resubmitCollegeApplication(input);
+        else await submitCollegeApplication(input);
+        const nextState = await auth.selectCollege(data.collegeId);
+        if (!["pending", "rejected", "approved"].includes(nextState)) throw new Error("The application was saved, but membership status could not be refreshed. Use Retry membership; do not submit again.");
+      } catch (error) {
+        setErrors((old) => ({ ...old, submit: error instanceof Error ? error.message : "Application submission failed. Retry." }));
+      } finally { submissionLock.current = false; setSubmitting(false); }
+      return;
+    }
+    await go("EntryPending", { approval: "pending", reason: "" });
   };
   return (
     <EntryFrame
       navigation={navigation}
       title="CONFIRM YOUR ID"
       subtitle="Review your photo and details before requesting entry."
-      action="Confirm & submit preview request"
+      action={auth.mode === "emulator" ? (auth.phase === "rejected" ? "Resubmit application" : "Submit college application") : "Confirm & submit preview request"}
+      disabled={submitting || auth.busy || auth.mode === "development"}
       onAction={submit}
     >
-      {draft.photo ? (
+      {auth.mode === "emulator" ? <EntryNote tint={c.lavender}>Synthetic ID fixture only. No photo or ID document is sent to the backend.</EntryNote> : draft.photo ? (
         <IDPreview />
       ) : (
         <EntryNote tint={c.yellow}>
@@ -1020,10 +1083,10 @@ export function EntryConfirmScreen({ navigation }: any) {
           submitting.
         </EntryNote>
       )}
-      <EntryLink
+      {auth.mode !== "emulator" ? <EntryLink
         label="Retake or replace ID"
         onPress={() => navigation.navigate("EntryID")}
-      />
+      /> : null}
       {fields.map(([k, label, max], i) => (
         <EntryField
           key={k}
@@ -1061,10 +1124,11 @@ export function EntryConfirmScreen({ navigation }: any) {
           {errors.photo || errors.consent}
         </Text>
       )}
-      <Text style={s.small}>
+      {errors.submit ? <Text accessibilityRole="alert" style={s.error}>{errors.submit}</Text> : null}
+      {auth.mode === "emulator" ? <Text style={s.small}>Application data is private to the backend. College email proof must be seeded by the local trusted test setup and is not inferred from Google sign-in.</Text> : <Text style={s.small}>
         Preview request saves only its status and group choice. Your ID image,
         phone and email are not saved or sent.
-      </Text>
+      </Text>}
     </EntryFrame>
   );
 }
@@ -1078,8 +1142,10 @@ export function EntryPendingScreen({ navigation }: any) {
       <EntryFrame navigation={navigation} title="PENDING APPROVAL" subtitle={campus?.name || auth.membership?.collegeId || "Your college"}>
         <EntryHero kind="hourglass" title="Your request is awaiting review" body="This status comes from your college membership record." />
         <EntryNote>Google sign-in confirms your account only. College membership remains pending until an authorized reviewer changes its server-issued status.</EntryNote>
-        <EntryLink label="Sign out" disabled={auth.busy} onPress={() => auth.signOut().catch(() => undefined)} />
+        {auth.mode === "emulator" ? <EntryNote tint={c.lavender}>This application is stored by the local backend. Keep the emulator running to receive server membership updates.</EntryNote> : null}
         {auth.error ? <Text accessibilityRole="alert" style={s.error}>{auth.error}</Text> : null}
+        <EntryLink label={auth.busy ? "Refreshing…" : "Refresh membership"} disabled={auth.busy || !auth.selectedCollegeId} onPress={() => auth.retryMembership()} />
+        <EntryLink label="Sign out" disabled={auth.busy} onPress={() => auth.signOut().catch(() => undefined)} />
       </EntryFrame>
     );
   }
@@ -1164,7 +1230,10 @@ export function EntryRejectedScreen({ navigation }: any) {
     return (
       <EntryFrame navigation={navigation} title="MEMBERSHIP NOT APPROVED" subtitle={campus?.name || auth.membership?.collegeId || "Your college"}>
         <EntryHero kind="id" />
-        <EntryNote tint={c.yellow}>Your college membership record is marked rejected. The app cannot change approval status. Contact the college group reviewer for next steps.</EntryNote>
+        <EntryNote tint={c.yellow}>{auth.mode === "emulator" ? "Your college membership record is marked rejected. Correct your synthetic test application and resubmit; an authorized reviewer controls the next decision." : "Your college membership record is marked rejected. Cloud application resubmission is unavailable in this build; contact your college reviewer."}</EntryNote>
+        {auth.membership?.reviewReason ? <EntryNote>Review reason: {auth.membership.reviewReason}</EntryNote> : null}
+        {auth.mode === "emulator" ? <EntryLink label="Correct details and resubmit" tint={c.yellow} onPress={() => navigation.navigate("EntryID")} /> : null}
+        <EntryLink label="Refresh membership" disabled={auth.busy || !auth.selectedCollegeId} onPress={() => auth.retryMembership()} />
         <EntryLink label="Choose another college" onPress={() => navigation.navigate("EntryColleges")} />
         <EntryLink label="Sign out" disabled={auth.busy} onPress={() => auth.signOut().catch(() => undefined)} />
         {auth.error ? <Text accessibilityRole="alert" style={s.error}>{auth.error}</Text> : null}
