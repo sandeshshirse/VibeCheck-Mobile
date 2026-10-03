@@ -717,13 +717,13 @@ export function EntryCollegesScreen({ navigation }: any) {
         <EntryField label="Search colleges" value={query} onChange={setQuery} inputRef={ref} />
         {connectedColleges.map((g, i) => (
           <TribeEntrance key={g.id} index={i}>
-            <Action label={`Check membership for ${g.label}`} onPress={() => auth.selectCollege(g.id)} disabled={auth.busy} style={s.card}>
+            <Action label={auth.busy && auth.selectedCollegeId === g.id ? `Checking membership for ${g.label}` : `Check membership for ${g.label}`} onPress={() => auth.selectCollege(g.id)} disabled={auth.busy} style={s.card}>
               <View style={s.row}>
                 <EntrySticker kind="college" size={58} />
                 <View style={{ flex: 1, gap: 5 }}>
                   <Text style={s.bold}>{g.name}</Text>
                   <Text style={s.small}>{g.city} · sample directory</Text>
-                  <Text style={s.small}>Check existing membership</Text>
+                  <Text style={s.small}>{auth.busy && auth.selectedCollegeId === g.id ? "Checking existing membership…" : "Check existing membership"}</Text>
                 </View>
                 <Icon name="arrow" />
               </View>
@@ -732,6 +732,7 @@ export function EntryCollegesScreen({ navigation }: any) {
         ))}
         {!connectedColleges.length && <EntryNote>No college matches that search. Try another name.</EntryNote>}
         {auth.error ? <Text accessibilityRole="alert" style={s.error}>{auth.error}</Text> : null}
+        {auth.error && auth.selectedCollegeId ? <EntryLink label={auth.busy ? "Retrying membership check…" : "Retry membership check"} disabled={auth.busy} onPress={() => auth.retryMembership()} /> : null}
         <EntryLink label="Sign out" disabled={auth.busy} onPress={() => auth.signOut().catch(() => undefined)} />
       </EntryFrame>
     );

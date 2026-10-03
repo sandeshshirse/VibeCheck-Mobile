@@ -91,6 +91,19 @@ Complete one milestone before broad migration. Every item needs success, invalid
 - [x] Start Android development build `760e8104-800f-47c5-9c7f-8d4527872bb8`; current status `IN_PROGRESS`, [EAS build page](https://expo.dev/accounts/sandeshshirse222/projects/vibecheck-profile/builds/760e8104-800f-47c5-9c7f-8d4527872bb8)
 - [ ] Real Google sign-in, native AsyncStorage session persistence and phone verification remain pending; no rules deployment or sample-data upload
 
+### College selection / Firestore connectivity — 2026-10-03
+- [x] Trace session/provider and root-navigation lifecycle: provider is not remounted; the old `checkingMembership` loader replaced the root navigator, then authenticated lookup errors routed back to college selection
+- [x] Verify local/EAS runtime project is `vibecheck-dev-1404` in development mode; emulator connections only occur in explicit emulator mode; add safe mode/project diagnostics and cached-project mismatch guard
+- [x] Keep failed membership checks on the selection screen; add Retry/Sign out paths and distinct missing-document, offline, permission-denied, and database-setup messaging without granting access
+- [x] Preserve explicit sample-directory labeling; do not create membership requests or approvals client-side
+- [x] Confirm read-only that `vibecheck-dev-1404` has a Standard Native `(default)` database in `asia-south1` (Spark plan)
+- [x] Review active repository rules for default-deny access, private/public separation, owner scope, approved-member checks and server-only membership writes; legacy reference rules are excluded
+- [x] Re-run Firestore rules emulator (5/5) and Auth emulator (1/1), both pinned to `demo-vibecheck-local`; no cloud rules deployment or data upload
+- [x] Re-run typecheck, web export, navigation (12/12), auth-routing (7/7), Firebase config (6/6) and membership errors (4/4)
+- [ ] Inspect the deployed Firestore release/ruleset read-only after Firebase CLI reauthentication; cached credentials currently fail with “credentials are no longer valid”
+- [ ] Compare deployed rules to `backend/firebase/firestore.rules`; only then is deployment review complete. Prepared command: `firebase deploy --only firestore:rules --project vibecheck-dev-1404` (not run)
+- [ ] Re-test membership selection against the development database after rules review; keep real Google sign-in, native session persistence and phone verification pending device verification
+
 ## 2 — College and VP onboarding
 - [ ] College directory, allowed email domains and email verification
 - [ ] Private ID upload, request review and pending/rejected/resubmit screens

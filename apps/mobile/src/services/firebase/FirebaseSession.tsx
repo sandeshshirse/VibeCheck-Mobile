@@ -6,6 +6,7 @@ import {
 import { resolveFirebaseRuntimeConfig } from './runtimeConfig';
 import { signInWithGoogleProvider, signOutFromFirebase, watchAuthSession, type AuthSession } from './authService';
 import { readCollegeMembership, watchCollegeMembership } from './profileRepository';
+import { classifyMembershipFailure } from './membershipErrors';
 import type { CollegeMembership } from './schema';
 import type { AuthGateSnapshot } from './authRouting';
 import type { Unsubscribe } from 'firebase/firestore';
@@ -25,6 +26,7 @@ export type FirebaseSessionState = AuthGateSnapshot & {
   error: string;
   busy: boolean;
   selectCollege: (collegeId: string) => Promise<void>;
+  retryMembership: () => Promise<void>;
   signInGoogle: () => Promise<'signedIn' | 'cancelled'>;
   signOut: () => Promise<void>;
   clearError: () => void;
@@ -39,6 +41,7 @@ const initial: FirebaseSessionState = {
   error: '',
   busy: false,
   selectCollege: async () => undefined,
+  retryMembership: async () => undefined,
   signInGoogle: async () => 'cancelled',
   signOut: async () => undefined,
   clearError: () => undefined,
@@ -87,10 +90,12 @@ export function FirebaseSessionProvider({ children }: { children: React.ReactNod
   const currentUid = useRef<string | null>(null);
   const alive = useRef(true);
 
-  const subscribeToMembership = useCallback((session: AuthSession, collegeId: string) => {
+  const subscribeToMembership = useCallback((session: AuthSession, collegeId: string, showLoading = true) => {
     memberUnsubscribe.current?.();
     memberUnsubscribe.current = null;
-    setState((old) => ({ ...old, phase: 'checkingMembership', selectedCollegeId: collegeId, membership: null, error: '' }));
+    if (showLoading) {
+      setState((old) => ({ ...old, phase: 'checkingMembership', selectedCollegeId: collegeId, membership: null, error: '' }));
+    }
     try {
       memberUnsubscribe.current = watchCollegeMembership(
         collegeId,
@@ -108,11 +113,28 @@ export function FirebaseSessionProvider({ children }: { children: React.ReactNod
         },
         (error) => {
           if (!alive.current || currentUid.current !== session.uid) return;
-          setState((old) => ({ ...old, phase: 'error', error: describeAuthError(error) }));
+          memberUnsubscribe.current = null;
+          const failure = classifyMembershipFailure(error);
+          setState((old) => ({
+            ...old,
+            phase: 'collegeSelection',
+            membership: null,
+            selectedCollegeId: collegeId,
+            busy: false,
+            error: failure.message,
+          }));
         },
       );
     } catch (error) {
-      setState((old) => ({ ...old, phase: 'error', error: describeAuthError(error) }));
+      const failure = classifyMembershipFailure(error);
+      setState((old) => ({
+        ...old,
+        phase: 'collegeSelection',
+        membership: null,
+        selectedCollegeId: collegeId,
+        busy: false,
+        error: failure.message,
+      }));
     }
   }, []);
 
@@ -176,15 +198,28 @@ export function FirebaseSessionProvider({ children }: { children: React.ReactNod
 
   const selectCollege = useCallback(async (collegeId: string) => {
     const session = state.session;
-    if (!session || state.mode === 'preview' || !collegeId.trim() || collegeId.includes('/')) {
+    if (!session || state.mode === 'preview' || !collegeId.trim() || collegeId.includes('/') || state.busy) {
       setState((old) => ({ ...old, error: 'Sign in and choose a valid college to check membership.' }));
       return;
     }
-    setState((old) => ({ ...old, phase: 'checkingMembership', error: '', selectedCollegeId: collegeId }));
+    // Keep the college picker mounted during a user-triggered check. A transient
+    // network failure should show Retry here instead of replacing the root stack.
+    setState((old) => ({ ...old, busy: true, phase: 'collegeSelection', error: '', selectedCollegeId: collegeId }));
     try {
       await AsyncStorage.setItem(`${COLLEGE_KEY}:${session.uid}`, collegeId);
       const membership = await readCollegeMembership(collegeId, session.uid);
       if (!alive.current || currentUid.current !== session.uid) return;
+      if (!membership) {
+        void AsyncStorage.removeItem(`${COLLEGE_KEY}:${session.uid}`).catch(() => undefined);
+        setState((old) => ({
+          ...old,
+          phase: 'collegeSelection',
+          membership: null,
+          selectedCollegeId: null,
+          error: 'No server-issued membership exists for this college yet. The sample directory cannot submit a membership request.',
+        }));
+        return;
+      }
       const phase = membership?.status === 'approved'
         ? 'approved'
         : membership?.status === 'pending'
@@ -192,13 +227,26 @@ export function FirebaseSessionProvider({ children }: { children: React.ReactNod
           : membership?.status === 'rejected'
             ? 'rejected'
             : 'collegeSelection';
-      setState((old) => ({ ...old, phase, membership, selectedCollegeId: membership ? collegeId : null, error: '' }));
-      if (membership) subscribeToMembership(session, collegeId);
-      else setState((old) => ({ ...old, error: 'No membership request exists for this college yet. College applications require the authorized verification service.' }));
+      setState((old) => ({ ...old, phase, membership, selectedCollegeId: collegeId, error: '' }));
+      subscribeToMembership(session, collegeId, false);
     } catch (error) {
-      setState((old) => ({ ...old, phase: 'error', error: describeAuthError(error) }));
+      if (!alive.current || currentUid.current !== session.uid) return;
+      const failure = classifyMembershipFailure(error);
+      setState((old) => ({
+        ...old,
+        phase: 'collegeSelection',
+        membership: null,
+        selectedCollegeId: collegeId,
+        error: failure.message,
+      }));
+    } finally {
+      setState((old) => ({ ...old, busy: false }));
     }
-  }, [state.mode, state.session, subscribeToMembership]);
+  }, [state.busy, state.mode, state.session, subscribeToMembership]);
+
+  const retryMembership = useCallback(async () => {
+    if (state.selectedCollegeId) await selectCollege(state.selectedCollegeId);
+  }, [selectCollege, state.selectedCollegeId]);
 
   const signInGoogle = useCallback(async () => {
     if (state.busy) return 'cancelled' as const;
@@ -235,7 +283,7 @@ export function FirebaseSessionProvider({ children }: { children: React.ReactNod
   }, []);
 
   const clearError = useCallback(() => setState((old) => ({ ...old, error: '' })), []);
-  return <Context.Provider value={{ ...state, selectCollege, signInGoogle, signOut, clearError }}>{children}</Context.Provider>;
+  return <Context.Provider value={{ ...state, selectCollege, retryMembership, signInGoogle, signOut, clearError }}>{children}</Context.Provider>;
 }
 
 export function useFirebaseSession(): FirebaseSessionState {

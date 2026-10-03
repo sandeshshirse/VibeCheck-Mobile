@@ -61,6 +61,17 @@ function buildServices(config: FirebaseRuntimeConfig): FirebaseServices {
   if (config.mode === 'preview') return { mode: 'preview' };
 
   const app = getApps().length ? getApp() : initializeApp(config.client);
+  if (app.options.projectId !== config.client.projectId) {
+    throw new Error(
+      `Firebase project mismatch: runtime selected ${config.client.projectId}, but the existing app uses ${app.options.projectId ?? 'no project ID'}. Restart the app after changing Firebase mode or project configuration.`,
+    );
+  }
+  if (__DEV__) {
+    const target = config.mode === 'emulator'
+      ? `${config.mode} project=${config.projectId} host=${config.emulatorHost}`
+      : `${config.mode} project=${config.client.projectId}`;
+    console.info(`[VibeCheck Firebase] ${target}`);
+  }
   const auth = createAuth(app);
   const firestore = getFirestore(app);
 

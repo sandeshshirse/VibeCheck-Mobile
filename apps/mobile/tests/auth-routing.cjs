@@ -14,6 +14,7 @@ new Function('module', 'exports', compiled)(moduleWrapper, moduleWrapper.exports
 const { resolveAuthDestination } = moduleWrapper.exports;
 const appSource = fs.readFileSync(path.join(__dirname, '..', 'App.tsx'), 'utf8');
 const sessionSource = fs.readFileSync(path.join(__dirname, '..', 'src', 'services', 'firebase', 'FirebaseSession.tsx'), 'utf8');
+const collegeSource = fs.readFileSync(path.join(__dirname, '..', 'src', 'features', 'onboarding', 'screens', 'EntryScreens.tsx'), 'utf8');
 
 const base = { mode: 'emulator', session: { uid: 'student-1' }, membership: null };
 test('Firebase gate covers restore, sign-in, college selection and all membership states', () => {
@@ -57,4 +58,18 @@ test('account changes remount feature state and navigation history', () => {
   assert.match(sessionSource, /memberUnsubscribe\.current\?\.\(\)/);
   assert.match(sessionSource, /clearLocalAccountState\(\)/);
   assert.match(sessionSource, /AsyncStorage\.multiRemove\(appKeys\)/);
+});
+
+test('membership errors preserve the signed-in session and keep the college picker mounted', () => {
+  const start = sessionSource.indexOf('const selectCollege = useCallback');
+  const end = sessionSource.indexOf('const retryMembership', start);
+  const selection = sessionSource.slice(start, end);
+  assert.match(selection, /phase: 'collegeSelection'/);
+  assert.doesNotMatch(selection, /phase: 'checkingMembership'/);
+  assert.match(selection, /classifyMembershipFailure\(error\)/);
+  assert.match(sessionSource, /phase: 'collegeSelection',[\s\S]{0,180}selectedCollegeId: collegeId/);
+  assert.match(collegeSource, /Retry membership check/);
+  assert.match(collegeSource, /auth\.signOut\(\)/);
+  assert.match(appSource, /<FirebaseSessionProvider>[\s\S]*<AccountNavigationState\s*\/>[\s\S]*<\/FirebaseSessionProvider>/);
+  assert.doesNotMatch(appSource, /<FirebaseSessionProvider[^>]*key=/);
 });

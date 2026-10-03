@@ -16,6 +16,7 @@
     "test:navigation": "node tests/navigation.cjs",
     "test:firebase-config": "node tests/firebase-config.cjs",
     "test:auth-routing": "node tests/auth-routing.cjs",
+    "test:membership-errors": "node tests/membership-errors.cjs",
     "test:eas-config": "node tests/eas-config.cjs",
     "test:firebase-rules": "firebase emulators:exec --project demo-vibecheck-local --only auth,firestore \"node --test tests/firebase-rules.test.mjs\"",
     "test:firebase-auth": "firebase emulators:exec --project demo-vibecheck-local --only auth \"node --test tests/firebase-auth.test.mjs\"",
