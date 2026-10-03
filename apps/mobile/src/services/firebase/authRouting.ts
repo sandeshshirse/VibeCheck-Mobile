@@ -30,15 +30,16 @@ export type AuthDestination =
 export function resolveAuthDestination(snapshot: AuthGateSnapshot): AuthDestination {
   if (snapshot.mode === 'preview') return 'Preview';
   if (snapshot.mode === 'error') return 'EntrySignIn';
-  if (snapshot.phase === 'error') return snapshot.session ? 'EntryColleges' : 'EntrySignIn';
   if (snapshot.phase === 'initializing' || snapshot.phase === 'checkingMembership') {
     return 'AuthLoading';
   }
-  if (snapshot.phase === 'signedOut') return 'EntrySignIn';
+  // The college picker is an authenticated destination in Firebase modes.
+  // A stale phase or navigation state must never stand in for a Firebase user.
+  if (!snapshot.session || snapshot.phase === 'signedOut') return 'EntrySignIn';
+  if (snapshot.phase === 'error') return 'EntryColleges';
   if (snapshot.phase === 'collegeSelection') return 'EntryColleges';
   // Membership phases are trusted only when backed by a matching server record.
   // A stale/partial phase can never open protected screens.
-  if (!snapshot.session) return 'EntrySignIn';
   if (snapshot.phase === 'pending') {
     return snapshot.membership?.status === 'pending' ? 'EntryPending' : 'EntryColleges';
   }

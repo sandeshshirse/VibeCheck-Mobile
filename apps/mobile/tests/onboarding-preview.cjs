@@ -67,7 +67,7 @@ const server = spawn(
       if (i === 226) await b("Confirm & submit preview request").click();
       if (i === 242) {
         await b("Preview approval outcome").click();
-        await b("Simulate approval").click();
+        await b("Approve local preview request").click();
       }
       if (i === 253) await b("Continue").click();
       if (i === 265) {

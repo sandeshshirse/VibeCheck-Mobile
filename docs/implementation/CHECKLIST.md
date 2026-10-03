@@ -108,6 +108,15 @@ Complete one milestone before broad migration. Every item needs success, invalid
 - [x] Read back active `cloud.firestore` release; ruleset `96465bfb-78b3-47ac-9cb7-c7f7bced2e38` matches `backend/firebase/firestore.rules` byte-for-byte (SHA-256 `481e5ab875aea9d87665340e3adc46e2590ae5b52f7eb52bf8dd2b8bc4d5c824`)
 - [ ] Re-test membership selection against the development database after rules deployment; keep real Google sign-in, native session persistence and phone verification pending device verification
 
+### Authenticated college selection and local enrollment preview — 2026-10-03
+- [x] Require a Firebase session before routing to college selection; stale `collegeSelection` without a session returns to sign-in
+- [x] Show the signed-in email/display name on the authenticated college picker without logging it
+- [x] Keep local application ID image and private fields in memory only; persist only preview status/college/review decision
+- [x] Clearly label local VP review preview; its approve/reject actions do not authenticate a VP or issue Firebase membership
+- [x] Add auth-routing and preview separation regression checks; typecheck, navigation, config/error tests and web export passed
+- [ ] Complete dedicated UI/browser QA; current end-to-end preview reaches the later onboarding screen, where the existing Axe check reports 4.28:1 contrast
+- [ ] Independently verify native Google sign-in and session persistence on the development build; phone verification remains pending
+
 ## 2 — College and VP onboarding
 - [ ] College directory, allowed email domains and email verification
 - [ ] Private ID upload, request review and pending/rejected/resubmit screens

@@ -711,6 +711,9 @@ export function EntryCollegesScreen({ navigation }: any) {
     );
     return (
       <EntryFrame navigation={navigation} title="CHOOSE YOUR COLLEGE" subtitle="We check your account against a server-issued membership.">
+        <EntryNote tint={c.paper}>
+          Signed in as {auth.session?.email || auth.session?.displayName || "your Google account"}. Google sign-in confirms this account; college verification and membership approval are separate.
+        </EntryNote>
         <EntryNote tint={c.yellow}>
           This directory is sample data. Selecting a college checks for an existing membership only; it does not create a request or grant access.
         </EntryNote>
@@ -1066,7 +1069,7 @@ export function EntryConfirmScreen({ navigation }: any) {
   );
 }
 export function EntryPendingScreen({ navigation }: any) {
-  const { go, college } = useEntryNav(navigation);
+  const { go, college, draft } = useEntryNav(navigation);
   const auth = useFirebaseSession();
   const [outcome, setOutcome] = useState(false);
   if (auth.mode !== "preview") {
@@ -1114,28 +1117,37 @@ export function EntryPendingScreen({ navigation }: any) {
         onPress={() => navigation.navigate("EntryHelp")}
       />
       <Sheet
-        title="Simulate an admin decision"
+        title="Local VP review preview"
         visible={outcome}
         onClose={() => setOutcome(false)}
       >
         <EntryNote>
-          This demonstrates the next screens. It does not grant real college
-          membership.
+          Local preview only. This shows the sample application details from this session; the ID is never uploaded or saved. No VP account is authenticated and these choices do not create Firebase membership.
         </EntryNote>
+        <View style={[s.card, { backgroundColor: c.paper }]}>
+          <Text style={s.bold}>{draft.realName || "Sample student"}</Text>
+          <Text style={s.small}>{college.name} · {draft.roll || "sample ID"}</Text>
+          {draft.branch ? <Text style={s.small}>{draft.branch}</Text> : null}
+          {draft.email ? <Text style={s.small}>{draft.email}</Text> : null}
+          {draft.phone ? <Text style={s.small}>Phone: {draft.phone}</Text> : null}
+        </View>
+        {draft.photo ? <IDPreview /> : <EntryNote tint={c.yellow}>The private ID image was cleared. Reopen the local preview application to review its sample ID.</EntryNote>}
         <EntryLink
-          label="Simulate approval"
+          label="Approve local preview request"
           tint={c.mint}
           onPress={() => {
             setOutcome(false);
-            go("EntryApproved", { approval: "approved" });
+            go("EntryApproved", { approval: "approved", reviewDecision: "approved", reviewReason: "" });
           }}
         />
         <EntryLink
-          label="Simulate rejection"
+          label="Reject local preview request"
           onPress={() => {
             setOutcome(false);
             go("EntryRejected", {
               approval: "rejected",
+              reviewDecision: "rejected",
+              reviewReason: "The sample ID needs a clearer front-side image.",
               reason: "The sample ID needs a clearer front-side image.",
             });
           }}

@@ -20,6 +20,14 @@ flowchart TD
  Access --> Decision
 ```
 
+In Firebase modes, the root route is derived from `onAuthStateChanged` and a
+server-issued membership. The college picker requires an active Firebase
+session; an absent session routes to sign-in. A missing membership keeps the
+user at college selection and does not create an application. The isolated
+Preview mode demonstrates local application and approve/reject screens only;
+the ID image and private fields remain in memory, and its local decisions never
+issue cloud membership.
+
 ```mermaid
 flowchart TD
  App["Expo app"] --> Entry["Onboarding and pending states: root stack"]

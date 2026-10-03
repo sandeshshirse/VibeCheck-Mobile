@@ -177,7 +177,7 @@ const server = spawn(
     expect(saved).not.toContain("@indira");
     expect(saved).not.toContain("data:image");
     await b("Preview approval outcome").click();
-    await b("Simulate rejection").click();
+    await b("Reject local preview request").click();
     await snap("rejected");
     await b("Update & resubmit").click();
     await b("Use fictional sample ID").click();
@@ -185,7 +185,7 @@ const server = spawn(
     await b("Allow admin review of these details").click();
     await b("Confirm & submit preview request").click();
     await b("Preview approval outcome").click();
-    await b("Simulate approval").click();
+    await b("Approve local preview request").click();
     await snap("approved");
     await b("Continue").click();
     await snap("hype");

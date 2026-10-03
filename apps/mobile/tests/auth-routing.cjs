@@ -12,8 +12,10 @@ const compiled = babel.transformSync(fs.readFileSync(file, 'utf8'), {
 const moduleWrapper = { exports: {} };
 new Function('module', 'exports', compiled)(moduleWrapper, moduleWrapper.exports);
 const { resolveAuthDestination } = moduleWrapper.exports;
+const routingSource = fs.readFileSync(file, 'utf8');
 const appSource = fs.readFileSync(path.join(__dirname, '..', 'App.tsx'), 'utf8');
 const sessionSource = fs.readFileSync(path.join(__dirname, '..', 'src', 'services', 'firebase', 'FirebaseSession.tsx'), 'utf8');
+const authServiceSource = fs.readFileSync(path.join(__dirname, '..', 'src', 'services', 'firebase', 'authService.ts'), 'utf8');
 const collegeSource = fs.readFileSync(path.join(__dirname, '..', 'src', 'features', 'onboarding', 'screens', 'EntryScreens.tsx'), 'utf8');
 
 const base = { mode: 'emulator', session: { uid: 'student-1' }, membership: null };
@@ -21,6 +23,7 @@ test('Firebase gate covers restore, sign-in, college selection and all membershi
   assert.equal(resolveAuthDestination({ ...base, phase: 'initializing' }), 'AuthLoading');
   assert.equal(resolveAuthDestination({ ...base, phase: 'signedOut', session: null }), 'EntrySignIn');
   assert.equal(resolveAuthDestination({ ...base, phase: 'collegeSelection' }), 'EntryColleges');
+  assert.equal(resolveAuthDestination({ ...base, phase: 'collegeSelection', session: null }), 'EntrySignIn');
   assert.equal(resolveAuthDestination({ ...base, phase: 'pending', membership: { status: 'pending', role: 'student' } }), 'EntryPending');
   assert.equal(resolveAuthDestination({ ...base, phase: 'rejected', membership: { status: 'rejected', role: 'student' } }), 'EntryRejected');
   assert.equal(resolveAuthDestination({ ...base, phase: 'approved', membership: { status: 'approved', role: 'student' } }), 'StudentTabs');
@@ -72,4 +75,24 @@ test('membership errors preserve the signed-in session and keep the college pick
   assert.match(collegeSource, /auth\.signOut\(\)/);
   assert.match(appSource, /<FirebaseSessionProvider>[\s\S]*<AccountNavigationState\s*\/>[\s\S]*<\/FirebaseSessionProvider>/);
   assert.doesNotMatch(appSource, /<FirebaseSessionProvider[^>]*key=/);
+});
+
+test('college selection requires a Firebase session and identifies the active account', () => {
+  assert.match(authServiceSource, /onAuthStateChanged\([\s\S]*?onSession\(toSession\(user\)\)/);
+  assert.match(collegeSource, /Signed in as \{auth\.session\?\.email/);
+  assert.match(collegeSource, /Google sign-in confirms this account; college verification and membership approval are separate/);
+  assert.match(collegeSource, /if \(auth\.mode !== "preview"\)/);
+  assert.match(routingSource, /!snapshot\.session/);
+});
+
+test('local college request and VP decision preview stay outside Firebase membership routing', () => {
+  const pendingStart = collegeSource.indexOf('export function EntryPendingScreen');
+  const pendingEnd = collegeSource.indexOf('export function EntryRejectedScreen', pendingStart);
+  const pending = collegeSource.slice(pendingStart, pendingEnd);
+  assert.ok(pending.indexOf('if (auth.mode !== "preview")') < pending.indexOf('Local VP review preview'));
+  assert.match(pending, /ID is never uploaded or saved/);
+  assert.match(pending, /do not create Firebase membership/);
+  assert.match(pending, /reviewDecision: "approved"/);
+  assert.match(pending, /reviewDecision: "rejected"/);
+  assert.match(sessionSource, /Client has no membership write API|readCollegeMembership/);
 });
