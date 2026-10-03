@@ -104,7 +104,8 @@ Complete one milestone before broad migration. Every item needs success, invalid
 - [x] Compare deployed rules with `backend/firebase/firestore.rules`; reviewed scoped public/private profile and self-membership reads, owner-only public profile writes, deny-all fallback, and server-only membership writes
 - [x] Confirm exact deployment scope is only default Firestore rules via `firebase deploy --only firestore:rules --project vibecheck-dev-1404`; do not deploy without separate authorization
 - [x] Re-run Firestore rules emulator 5/5 on `demo-vibecheck-local`
-- [ ] Deploy rules after explicit authorization; no deploy has been run
+- [x] Deploy only Firestore rules after explicit authorization; command `firebase deploy --only firestore:rules --project vibecheck-dev-1404` completed successfully
+- [x] Read back active `cloud.firestore` release; ruleset `96465bfb-78b3-47ac-9cb7-c7f7bced2e38` matches `backend/firebase/firestore.rules` byte-for-byte (SHA-256 `481e5ab875aea9d87665340e3adc46e2590ae5b52f7eb52bf8dd2b8bc4d5c824`)
 - [ ] Re-test membership selection against the development database after rules deployment; keep real Google sign-in, native session persistence and phone verification pending device verification
 
 ## 2 — College and VP onboarding
