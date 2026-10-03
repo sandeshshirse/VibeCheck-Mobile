@@ -4,7 +4,13 @@ dist/
 .env
 .env.*
 !.env.example
+google-services.json
+*-service-account*.json
+credentials.json
 *.jks
 *.keystore
 *.p12
+*.key
+*.p8
+*.pem
 *.mobileprovision

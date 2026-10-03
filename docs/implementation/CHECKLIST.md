@@ -65,6 +65,18 @@ Complete one milestone before broad migration. Every item needs success, invalid
 - [ ] Real Google sign-in and native phone verification remain pending; native Google provider UI requires a development build and emulator results cannot verify a real provider account
 - [ ] Populate the approved 24-category DNA catalogue later; no DNA expansion in this foundation
 
+### Android Google sign-in preparation — 2026-10-03
+- [x] Record missing package/EAS link; propose and configure development package `com.vibecheck.app.dev` without registering it
+- [x] Install Expo SDK 57 compatible `expo-dev-client` and configure internal development APK profile in `eas.json`
+- [x] Add Google Sign-In native config plugin and accept `GOOGLE_SERVICES_JSON` EAS secret file path in dynamic app config
+- [x] Add EAS archive include/exclude rules and config tests; verify app config, package lock, app source/assets stay included and local env/keystore/service-account/Google Services files stay excluded
+- [x] Verify `expo install --check`, Expo Doctor 21/21, typecheck, web export (672 modules), navigation (12/12), auth-routing (6/6), Firebase config (4/4), EAS config (4/4), Auth emulator (1/1) and Firestore rules emulator (5/5) on `demo-vibecheck-local`
+- [x] Confirm Auth/Firestore emulator project configuration remains `demo-vibecheck-local`
+- [ ] Link an authorized Expo account/project; add its real EAS project ID
+- [ ] Inspect actual archive with `eas build:inspect` after the EAS CLI/project is available; CLI fetch stalled during this pass
+- [ ] Register Android app in Firebase with the final package; create/sign development APK; add its EAS keystore SHA-1; configure Firebase Web app, Google Web OAuth client and EAS development environment
+- [ ] Perform real Google sign-in and native device verification; Android Studio remains deferred
+
 ## 2 — College and VP onboarding
 - [ ] College directory, allowed email domains and email verification
 - [ ] Private ID upload, request review and pending/rejected/resubmit screens
