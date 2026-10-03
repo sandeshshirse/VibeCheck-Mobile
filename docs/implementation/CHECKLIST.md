@@ -100,9 +100,12 @@ Complete one milestone before broad migration. Every item needs success, invalid
 - [x] Review active repository rules for default-deny access, private/public separation, owner scope, approved-member checks and server-only membership writes; legacy reference rules are excluded
 - [x] Re-run Firestore rules emulator (5/5) and Auth emulator (1/1), both pinned to `demo-vibecheck-local`; no cloud rules deployment or data upload
 - [x] Re-run typecheck, web export, navigation (12/12), auth-routing (7/7), Firebase config (6/6) and membership errors (4/4)
-- [ ] Inspect the deployed Firestore release/ruleset read-only after Firebase CLI reauthentication; cached credentials currently fail with “credentials are no longer valid”
-- [ ] Compare deployed rules to `backend/firebase/firestore.rules`; only then is deployment review complete. Prepared command: `firebase deploy --only firestore:rules --project vibecheck-dev-1404` (not run)
-- [ ] Re-test membership selection against the development database after rules review; keep real Google sign-in, native session persistence and phone verification pending device verification
+- [x] Inspect the deployed Firestore release/ruleset read-only after CLI reauthentication; active release is `cloud.firestore` and currently denies all reads/writes
+- [x] Compare deployed rules with `backend/firebase/firestore.rules`; reviewed scoped public/private profile and self-membership reads, owner-only public profile writes, deny-all fallback, and server-only membership writes
+- [x] Confirm exact deployment scope is only default Firestore rules via `firebase deploy --only firestore:rules --project vibecheck-dev-1404`; do not deploy without separate authorization
+- [x] Re-run Firestore rules emulator 5/5 on `demo-vibecheck-local`
+- [ ] Deploy rules after explicit authorization; no deploy has been run
+- [ ] Re-test membership selection against the development database after rules deployment; keep real Google sign-in, native session persistence and phone verification pending device verification
 
 ## 2 — College and VP onboarding
 - [ ] College directory, allowed email domains and email verification

@@ -105,6 +105,14 @@ The recovered runtime App.tsx and source exactly matched the latest local Brandi
 - Picker regression checks pass: selection stays on the college picker, missing membership remains distinct from read failures, offline/permission/database-setup errors have separate messages, and retry/sign-out are available. Sample-directory text still states that it checks existing membership only and cannot create a request.
 - Rechecked `npm run typecheck`, `npm run export:web`, navigation (12/12), auth-routing (7/7), Firebase config (6/6), membership-error (4/4), Firestore rules emulator (5/5) and Auth emulator (1/1). Real Google sign-in and native session persistence remain pending device verification; phone verification remains pending.
 
+## Active Firestore rules comparison — 3 October 2026
+
+- Read the deployed Firestore release through the Firebase Rules API after CLI reauthentication. Release: `projects/vibecheck-dev-1404/releases/cloud.firestore`; ruleset: `46a37305-09b0-4a52-9efe-4bfc2240e8ec`, created 2026-10-03 08:49:13 UTC. The active source is a single `match /{document=**} { allow read, write: if false; }` rule.
+- Compared it with `backend/firebase/firestore.rules`. There is no overlap/contradiction that grants unintended access: the deployed policy denies everything; the repository policy keeps the default deny but adds only explicitly scoped operations. These additions allow approved college members to read college public profiles; approved signed-in owners to create/update their own allowlisted public profile; signed-in owners to get/create/update their own private user record; and signed-in users to get their own college membership record. Membership list and all membership writes remain denied; every other collection remains denied. Public profile fields exclude phone and ID data. This is a deliberate access expansion from the current deny-all policy.
+- The reviewed repository rules passed 5/5 Firestore emulator cases in `demo-vibecheck-local`; `.firebaserc` and the npm emulator script remain pinned to that demo project.
+- Exact deployment scope, if/when separately authorized: `firebase deploy --only firestore:rules --project vibecheck-dev-1404`. With the current `firebase.json`, this deploys only `backend/firebase/firestore.rules` to the default Firestore rules release. It does not deploy indexes, Storage rules, Auth configuration, or data. No deploy was run.
+- Rules comparison is complete and the repository rules are prepared for deployment. Keep the cloud release at deny-all until deployment is explicitly authorized. No sample profiles or memberships were created. Google sign-in and native session persistence remain pending device verification; phone verification remains pending.
+
 ## Navigation Phase 1 — 2 October 2026
 
 - Added React Navigation bottom tabs 7.20.0; Expo SDK and existing runtime versions are unchanged.
