@@ -1,0 +1,34 @@
+# EAS archives the monorepo root for apps/mobile, so credential and build-output
+# exclusions must live here as well as in apps/mobile/.easignore.
+.git
+/.git
+/.git/**
+**/.git
+**/.git/**
+**/node_modules/
+**/.expo/
+**/dist/
+**/lib/
+**/native-export/
+apps/mobile/previews/web/
+apps/mobile/qa/
+apps/mobile/tests/
+backend/functions/test/
+**/.env
+**/.env.*
+!**/.env.example
+**/google-services.json
+**/credentials.json
+**/*-service-account*.json
+**/*.jks
+**/*.keystore
+**/*.p12
+**/*.pfx
+**/*.key
+**/*.p8
+**/*.pem
+**/*.mobileprovision
+**/firebase-debug.log
+**/firestore-debug.log
+**/test-results/
+**/playwright-report/

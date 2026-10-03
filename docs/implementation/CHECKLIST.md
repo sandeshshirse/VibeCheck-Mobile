@@ -60,22 +60,31 @@ Complete one milestone before broad migration. Every item needs success, invalid
 - [x] Draft deny-by-default college-scoped public profile, owner-only private user and read-only membership rules; keep deployment blocked pending emulator test review
 - [x] Connect the existing sign-in, college selection, pending/rejected, approved student/VP, account and logout screens to Firebase session and membership state when Firebase mode is selected
 - [x] Install Expo-supported native Google sign-in package and conditional iOS scheme config; native provider still requires project OAuth values and a development build
-- [ ] Configure supplied real development project `vibecheck-dev-1404`, Firebase client values, app IDs and Google OAuth provider; test with a real Google account on a development build (exact values documented in `apps/mobile/src/services/auth/README.md`)
+- [x] Configure local Firebase development client values in ignored `.env.local`; keep cloud EAS variables/provider and real-account/device test pending
 - [ ] Connect a trusted college directory and application/review service; client membership writes remain denied
 - [ ] Real Google sign-in and native phone verification remain pending; native Google provider UI requires a development build and emulator results cannot verify a real provider account
 - [ ] Populate the approved 24-category DNA catalogue later; no DNA expansion in this foundation
 
 ### Android Google sign-in preparation — 2026-10-03
-- [x] Record missing package/EAS link; propose and configure development package `com.vibecheck.app.dev` without registering it
+- [x] Configure development package `com.vibecheck.app.dev` and record Firebase registration as pending
 - [x] Install Expo SDK 57 compatible `expo-dev-client` and configure internal development APK profile in `eas.json`
 - [x] Add Google Sign-In native config plugin and accept `GOOGLE_SERVICES_JSON` EAS secret file path in dynamic app config
 - [x] Add EAS archive include/exclude rules and config tests; verify app config, package lock, app source/assets stay included and local env/keystore/service-account/Google Services files stay excluded
 - [x] Verify `expo install --check`, Expo Doctor 21/21, typecheck, web export (672 modules), navigation (12/12), auth-routing (6/6), Firebase config (4/4), EAS config (4/4), Auth emulator (1/1) and Firestore rules emulator (5/5) on `demo-vibecheck-local`
 - [x] Confirm Auth/Firestore emulator project configuration remains `demo-vibecheck-local`
-- [ ] Link an authorized Expo account/project; add its real EAS project ID
-- [ ] Inspect actual archive with `eas build:inspect` after the EAS CLI/project is available; CLI fetch stalled during this pass
+- [x] Link the supplied EAS identity: slug `vibecheck-profile`, owner `sandeshshirse222`, project ID `4cec0274-6a73-4f0c-864e-4b5987c93aa3`; verify dynamic config preserves it
+- [x] Inspect actual monorepo archive with installed EAS CLI; add repository-root exclusions after inspection showed the archive root was above `apps/mobile`
 - [ ] Register Android app in Firebase with the final package; create/sign development APK; add its EAS keystore SHA-1; configure Firebase Web app, Google Web OAuth client and EAS development environment
 - [ ] Perform real Google sign-in and native device verification; Android Studio remains deferred
+
+### Firebase development adapter and EAS environment — 2026-10-03
+- [x] Configure the existing Firebase adapter through ignored `apps/mobile/.env.local` using its actual runtime variable names; keep `.env.example` blank and in preview mode
+- [x] Add test coverage for Firebase runtime env names, EAS identity preservation, development environment selection, emulator project pinning, and Git/EAS ignore policies
+- [x] Inspect EAS development archive: app config, profile, package lock, source/assets and blank `.env.example` included; local env, Google services JSON, private credential/key files, Git pack, tests and generated file outputs excluded
+- [x] Keep `.firebaserc` and Auth/Firestore emulator scripts pinned to `demo-vibecheck-local`
+- [ ] Add matching `EXPO_PUBLIC_FIREBASE_*` and `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` public variables to this project's EAS `development` environment
+- [ ] Upload the Firebase Android `google-services.json` as `GOOGLE_SERVICES_JSON` with File type and Secret visibility after download
+- [ ] Real Google sign-in, native AsyncStorage session persistence and phone verification remain pending; no rules deployment or sample-data upload
 
 ## 2 — College and VP onboarding
 - [ ] College directory, allowed email domains and email verification

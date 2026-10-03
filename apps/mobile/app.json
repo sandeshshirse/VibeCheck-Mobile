@@ -13,7 +13,7 @@
     },
     "web": {
       "bundler": "metro",
-      "name": "VibeCheck \u00b7 Find your vibe"
+      "name": "VibeCheck · Find your vibe"
     },
     "plugins": [
       [
@@ -24,6 +24,12 @@
           "microphonePermission": false
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "4cec0274-6a73-4f0c-864e-4b5987c93aa3"
+      }
+    },
+    "owner": "sandeshshirse222"
   }
 }

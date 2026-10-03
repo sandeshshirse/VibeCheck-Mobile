@@ -6,6 +6,8 @@ const babel = require('@babel/core');
 
 const file = path.join(__dirname, '..', 'src', 'services', 'firebase', 'runtimeConfig.ts');
 const source = fs.readFileSync(file, 'utf8');
+const clientSource = fs.readFileSync(path.join(__dirname, '..', 'src', 'services', 'firebase', 'firebaseClient.ts'), 'utf8');
+const sessionSource = fs.readFileSync(path.join(__dirname, '..', 'src', 'services', 'firebase', 'FirebaseSession.tsx'), 'utf8');
 const compiled = babel.transformSync(source, {
   filename: file,
   plugins: [
@@ -72,4 +74,31 @@ test('development mode requires full project configuration and rejects demo IDs'
   const config = resolveFirebaseRuntimeConfig({ mode: 'development', ...complete });
   assert.equal(config.mode, 'development');
   assert.equal(config.client.projectId, 'vibecheck-dev-1404');
+});
+
+test('runtime adapters read the public client variable names used in the local and EAS development config', () => {
+  for (const variable of [
+    'EXPO_PUBLIC_FIREBASE_MODE',
+    'EXPO_PUBLIC_FIREBASE_PROJECT_ID',
+    'EXPO_PUBLIC_FIREBASE_API_KEY',
+    'EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN',
+    'EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET',
+    'EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID',
+    'EXPO_PUBLIC_FIREBASE_APP_ID',
+  ]) {
+    assert.match(clientSource, new RegExp(`process\\.env\\.${variable}`), `${variable} is read by Firebase client config`);
+    assert.match(sessionSource, new RegExp(`process\\.env\\.${variable}`), `${variable} is read by auth session config`);
+  }
+  assert.match(sessionSource, /process\.env\.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID/);
+  const template = fs.readFileSync(path.join(__dirname, '..', '.env.example'), 'utf8');
+  assert.match(template, /^EXPO_PUBLIC_FIREBASE_MODE=preview$/m);
+  for (const variable of [
+    'EXPO_PUBLIC_FIREBASE_PROJECT_ID',
+    'EXPO_PUBLIC_FIREBASE_API_KEY',
+    'EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN',
+    'EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET',
+    'EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID',
+    'EXPO_PUBLIC_FIREBASE_APP_ID',
+    'EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID',
+  ]) assert.match(template, new RegExp(`^${variable}=$`, 'm'), `${variable} stays a blank template`);
 });
