@@ -30,12 +30,25 @@ import * as ClubsScreens from "./src/features/clubs/screens/ClubsScreen";
 import { StudentNavigation } from "./src/navigation/StudentNavigation";
 import { FirebaseSessionProvider, useFirebaseSession } from "./src/services/firebase/FirebaseSession";
 import { resolveAuthDestination } from "./src/services/firebase/authRouting";
+import { StudentSetupProvider, useStudentSetup } from "./src/services/firebase/studentSetupService";
+import { EntryFrame, EntryNote, EntryLink } from "./src/shared/components/EntryUI";
 
 const RootStack = createNativeStackNavigator();
+function StudentSetupErrorScreen({ navigation }: any) {
+  const setup = useStudentSetup();
+  const auth = useFirebaseSession();
+  return <EntryFrame navigation={navigation} title="PROFILE SETUP UNAVAILABLE">
+    <EntryNote>{setup.error}</EntryNote>
+    {auth.error ? <EntryNote>{auth.error}</EntryNote> : null}
+    <EntryLink label="Retry profile loading" onPress={setup.retry} />
+    <EntryLink label="Sign out" disabled={auth.busy} onPress={() => auth.signOut().catch(() => undefined)} />
+  </EntryFrame>;
+}
 
 function RootNavigation() {
   const { reduced } = useLab();
   const auth = useFirebaseSession();
+  const setup = useStudentSetup();
   const rootScreens = {
     ...EntryScreens,
     ...AdminScreens,
@@ -45,17 +58,22 @@ function RootNavigation() {
     ...ClubsScreens,
   };
   if (auth.mode !== "preview") {
-    const destination = resolveAuthDestination(auth);
-    if (destination === "AuthLoading") {
+    const destination = resolveAuthDestination(auth, setup.destination);
+    if (destination === "StudentSetupError") return <RootStack.Navigator key={destination} screenOptions={{ headerShown: false }}><RootStack.Screen name="StudentSetupError" component={StudentSetupErrorScreen} /></RootStack.Navigator>;
+    if (destination === "AuthLoading" || destination === "StudentSetupLoading") {
       return (
         <View style={{ flex: 1, backgroundColor: colors.paper, justifyContent: "center", alignItems: "center", gap: 14 }}>
           <Text style={{ fontSize: 24, fontWeight: "800", color: colors.ink }}>VIBECHECK</Text>
           <ActivityIndicator color={colors.purple} />
-          <Text style={{ color: colors.ink }}>Restoring your account…</Text>
+          <Text style={{ color: colors.ink }}>{destination === "AuthLoading" ? "Restoring your account…" : "Loading your student profile…"}</Text>
         </View>
       );
     }
-    const allowed = destination === "EntrySignIn"
+    const allowed = destination === "EntryProfile"
+      ? ["EntryProfileScreen", "EntryAvatarScreen", "EntryProfilePreviewScreen"]
+      : ["EntryVibeIntro", "EntryVibeQuestion", "EntryVibeResult"].includes(destination)
+        ? ["EntryVibeIntroScreen", "EntryVibeQuestionScreen", "EntryVibeResultScreen"]
+      : destination === "EntrySignIn"
       ? ["EntrySignInScreen", "EntryHelpScreen", "EntryPoliciesScreen"]
       : destination === "EntryColleges"
         ? ["EntryCollegesScreen", "EntryIDScreen", "EntryConfirmScreen", "EntryHelpScreen", "EntryPoliciesScreen"]
@@ -73,9 +91,9 @@ function RootNavigation() {
         screenOptions={{ headerShown: false, animation: reduced ? "none" : "slide_from_right" }}
       >
         {allowed.map((name) => (
-          <RootStack.Screen key={name} name={name.replace(/Screen$/, "")} component={(rootScreens as any)[name]} />
+          <RootStack.Screen key={name} navigationKey={destination} name={name.replace(/Screen$/, "")} component={(rootScreens as any)[name]} />
         ))}
-        {destination === "StudentTabs" && <RootStack.Screen name="StudentTabs" component={StudentNavigation} />}
+        {destination === "StudentTabs" && <RootStack.Screen navigationKey={destination} name="StudentTabs" component={StudentNavigation} />}
       </RootStack.Navigator>
     );
   }
@@ -144,20 +162,29 @@ function AccountNavigationState() {
   const auth = useFirebaseSession();
   return (
     <AccountStateProviders key={auth.session?.uid ?? "signed-out"}>
-      <NavigationContainer
+      <AccountNavigationHost />
+    </AccountStateProviders>
+  );
+}
+
+/** Reset the container only when the trusted root gate changes; tab updates
+ * and ordinary browsing keep their complete navigation history. */
+function AccountNavigationHost() {
+  const auth = useFirebaseSession();
+  const setup = useStudentSetup();
+  const destination = resolveAuthDestination(auth, setup.destination);
+  return <NavigationContainer key={destination}
         documentTitle={{
           formatter: (_options, route) => `${route?.name || "Home"} — VibeCheck`,
         }}
       >
         <RootNavigation />
-      </NavigationContainer>
-    </AccountStateProviders>
-  );
+      </NavigationContainer>;
 }
 
 function AccountStateProviders({ children }: { children: React.ReactNode }) {
   return (
-    <LabProvider>
+    <StudentSetupProvider><LabProvider>
       <ConnectionsProvider>
         <TribesProvider>
           <DNADetailsProvider>
@@ -175,6 +202,6 @@ function AccountStateProviders({ children }: { children: React.ReactNode }) {
           </DNADetailsProvider>
         </TribesProvider>
       </ConnectionsProvider>
-    </LabProvider>
+    </LabProvider></StudentSetupProvider>
   );
 }

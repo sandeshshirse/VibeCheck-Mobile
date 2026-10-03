@@ -33,7 +33,7 @@ function functionsForLocalBackend() {
   return services.functions;
 }
 
-function onboardingCall<TInput, TResult>(name: string) {
+export function onboardingCall<TInput, TResult>(name: string) {
   // Keep the existing screen's retry control reachable when a local network
   // endpoint is offline or stops responding. Server mutations are idempotent.
   const call = httpsCallable<TInput, TResult>(functionsForLocalBackend(), name, { timeout: 60000 });

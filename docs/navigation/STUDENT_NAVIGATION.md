@@ -1,5 +1,9 @@
 # Student navigation
 
+## Connected student setup gate
+
+In emulator mode, approved student membership loads a server-confirmed private setup record before entering tabs. Missing profile opens existing Profile → Avatar → Preview screens; saved profile proceeds to the six-question Vibe intro/test and summary confirmation. Answers resume after refresh. Server completion opens Home. Loading, offline, denied and invalid records fail closed with Retry/Sign out; membership revocation takes precedence. Setup screens keep tabs hidden. Logout/UID changes clear navigation and feature providers. Development mode reports the undeployed service; preview completion is never substituted. See [profile/intro contract](../architecture/STUDENT_PROFILE_INTRO.md).
+
 The Expo app (`apps/mobile`) now has one shared student tab shell. The ordered
 tabs are Home, Discover, Tribes, Chats, and Profile. Their SVG icons and
 accessibility labels are declared in `apps/mobile/src/navigation/studentRoutes.cjs`.

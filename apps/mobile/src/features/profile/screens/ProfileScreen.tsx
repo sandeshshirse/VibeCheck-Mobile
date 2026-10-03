@@ -40,9 +40,15 @@ import {
 import { useFocusEffect, useIsFocused } from "@react-navigation/native";
 import { useConnections } from "../../connections/state/Connections";
 import { useTribes } from "../../tribes/state/Tribes";
+import { useFirebaseSession } from "../../../services/firebase/FirebaseSession";
+import { useStudentSetup, saveStudentProfile } from "../../../services/firebase/studentSetupService";
+import { toStudentProfile } from "../../../shared/hooks/useProfileSnapshot";
 const STORAGE = "vibecheck.profile-preview.v1";
 type Panel = "edit" | "tags" | "dna" | "menu" | null;
 export function ProfileScreen({ navigation, route }: any) {
+  const auth = useFirebaseSession();
+  const setup = useStudentSetup();
+  const connected = auth.mode !== "preview";
   const inset = useSafeAreaInsets();
   const focused = useIsFocused();
   const { mutual, incoming } = useConnections();
@@ -65,6 +71,10 @@ export function ProfileScreen({ navigation, route }: any) {
   }, []);
   useFocusEffect(
     useCallback(() => {
+      if (connected) {
+        if (setup.record) { setProfile(toStudentProfile(setup.record.profile)); setReady(true); }
+        return;
+      }
       let alive = true;
       AsyncStorage.getItem(STORAGE)
         .then((value) => {
@@ -102,7 +112,7 @@ export function ProfileScreen({ navigation, route }: any) {
       return () => {
         alive = false;
       };
-    }, []),
+    }, [connected, setup.record]),
   );
   useEffect(() => {
     float.setValue(0);
@@ -147,6 +157,7 @@ export function ProfileScreen({ navigation, route }: any) {
   }, [ready, route.params?.editProfile]);
   const save = async () => {
     if (savePending.current) return;
+    if (connected && panel === 'tags') { setError('Expanded interests remain preview-only; they are not saved to your account in this milestone.'); return; }
     const invalid = validateProfile(draft);
     if (invalid) {
       setError(invalid);
@@ -163,14 +174,15 @@ export function ProfileScreen({ navigation, route }: any) {
       bio: draft.bio.trim(),
     };
     try {
-      await AsyncStorage.setItem(STORAGE, JSON.stringify(cleaned));
+      if (connected) {
+        if (!setup.record || !auth.membership?.collegeId) throw new Error('Your server profile is not available. Retry.');
+        await saveStudentProfile(auth.membership.collegeId, { ...setup.record.profile, displayName: cleaned.name, bio: cleaned.bio, avatar: cleaned.avatar });
+      } else await AsyncStorage.setItem(STORAGE, JSON.stringify(cleaned));
       setProfile(cleaned);
       close();
-      setNotice("Your profile preview is saved on this device.");
-    } catch {
-      setError(
-        "Could not save on this device. Your edits are still here—try again.",
-      );
+      setNotice(connected ? "Your public profile is saved by the local backend." : "Your profile preview is saved on this device.");
+    } catch (e) {
+      setError(connected && e instanceof Error ? e.message : "Could not save on this device. Your edits are still here—try again.");
     } finally {
       savePending.current = false;
       setSaving(false);
@@ -465,7 +477,12 @@ export function ProfileScreen({ navigation, route }: any) {
                   </Text>
                 </View>
               </View>
-              <Text style={s.demo}>PROFILE DESIGN PREVIEW · SAMPLE DATA</Text>
+              <Text style={s.demo}>{connected ? "LOCAL BACKEND PROFILE · SOCIAL FEATURES REMAIN PREVIEW" : "PROFILE DESIGN PREVIEW · SAMPLE DATA"}</Text>
+              {connected && setup.record?.summary && <View style={s.notice}>
+                <Text style={s.roundTitle}>YOUR INTRODUCTORY VIBE</Text>
+                <Text style={s.copy}>{setup.record.summary.text}</Text>
+                <Text style={s.demo}>intro-v1 · six choices · private summary · full DNA assessment pending</Text>
+              </View>}
               {notice !== "" && (
                 <View style={s.notice}>
                   <Text
@@ -539,6 +556,7 @@ export function ProfileScreen({ navigation, route }: any) {
                     aria-invalid={key === "name" && !!error}
                     accessibilityLabel={String(label)}
                     value={draft[key as "name" | "headline" | "bio"]}
+                    editable={!connected || key !== "headline"}
                     onChangeText={(value) =>
                       setDraft((p) => ({ ...p, [key]: value }))
                     }

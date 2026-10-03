@@ -22,7 +22,7 @@ $env:FUNCTIONS_DISCOVERY_TIMEOUT = '60000'
 node apps/mobile/node_modules/firebase-tools/lib/bin/firebase.js emulators:start --project demo-vibecheck-local --only auth,firestore,functions
 ```
 
-Wait until all three emulators and all six callables are ready. Keep this terminal open. The first call to each function starts a separate worker and can take tens of seconds on this workstation; later requests are much faster. A timeout shows Retry instead of granting access. Inspect the Functions emulator log if it continues after startup.
+Wait until all three emulators and all nine callables are ready. Keep this terminal open. The first call to each function starts a separate worker and can take tens of seconds on this workstation; later requests are much faster. A timeout shows Retry instead of granting access. Inspect the Functions emulator log if it continues after startup.
 
 ## Terminal 2: seed synthetic accounts
 
@@ -40,6 +40,7 @@ The script refuses another project or missing emulator addresses. It seeds a tru
 | --- | --- | --- |
 | Student | `student@demo.vibecheck.test` | `VibeCheckLocal-2026!` |
 | Authorized college VP | `vp@demo.vibecheck.test` | `VibeCheckLocal-2026!` |
+| Approved student with reserved username `campusfriend`, no intro answers | `other@demo.vibecheck.test` | `VibeCheckLocal-2026!` |
 
 These accounts are synthetic fixtures. The seeded email proof is not an implemented email verification service. Real IDs are not captured or uploaded.
 
@@ -59,8 +60,13 @@ If Windows blocks the helper script, run `Set-ExecutionPolicy -Scope Process -Ex
 2. Enter fictional name `Synthetic Student`, phone `9000000123`, student number `DEMO-001`, and course `Computer Science`. Allow review and submit. The existing screen shows server-issued **PENDING APPROVAL**. Reload to confirm the status persists.
 3. In the private window sign in as the VP, choose **DEMO CAMPUS**, and open **Review college applications**. The real local queue contains the submitted student.
 4. Enter `Synthetic details need correction.` and reject. The student's membership listener opens **MEMBERSHIP NOT APPROVED** and shows the reason. Reload, choose **Correct details and resubmit**, re-enter fictional fields, and resubmit.
-5. Refresh the VP queue and approve. The student's membership listener opens the five student tabs, without a preview approval or manual access switch.
-6. Return to the VP dashboard and sign out. Sign into the student account in that window; choose the same college. Its own approved membership opens student tabs. The prior VP screen, draft, queue and navigation history are cleared.
+5. Refresh the VP queue and approve. The student's membership listener opens the existing **Create your profile** flow. Student tabs stay gated until successful profile and intro completion.
+6. Enter a fictional public name/bio and username `campusfriend`, choose a preset avatar and save the preview. Confirm the username conflict; edit it to `localstudent` (or another unused 4–20 lowercase letters), then retry.
+7. Start the existing six-question test. Answer two questions and refresh: question three resumes. Complete the remaining questions, inspect the `intro-v1` non-scientific summary, and select **Save summary & enter college**. The five student tabs open only after server completion.
+8. Refresh, open Profile and verify the saved public profile and private intro summary. Use Profile menu → Settings and privacy → Logout → Sign out, sign in again and choose the college: Home and your results restore.
+9. Switch to `other@demo.vibecheck.test`: its saved profile opens a fresh intro, not the previous student's results. **Sign out of setup** clears setup drafts/navigation. VP dashboard sign-out similarly clears its queue and account state.
+
+Details of private storage, global username transactions, question sources and scoring: [STUDENT_PROFILE_INTRO.md](STUDENT_PROFILE_INTRO.md). The six introductory choices do not complete the expanded 24-category DNA catalogue. Stop/restart without import clears this disposable backend; refresh alone does not.
 
 ## Phone on the same private Wi-Fi
 
@@ -95,6 +101,6 @@ $env:CHROMIUM_PATH = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
 npm run test:onboarding-app-emulator
 ```
 
-For Playwright Chromium instead of Chrome set `$env:CHROMIUM_PATH = node -p "require('@playwright/test').chromium.executablePath()"`. The test checks submission/pending, persistence after reload, interrupted queue/retry, reject/reload/reason, resubmit, approval via listener, and logout/account switching with cleared app storage.
+For Playwright Chromium instead of Chrome set `$env:CHROMIUM_PATH = node -p "require('@playwright/test').chromium.executablePath()"`. The runner also executes onboarding/profile backend and rules regressions. Browser checks include approval → profile conflict → interrupted saves/retry → six questions/refresh resume → saved summary → Home/refresh → logout/account switch/restored results, offline recovery and membership revocation. Tests use disposable synthetic records only.
 
 Reference: [Firebase emulator configuration](https://firebase.google.com/docs/emulator-suite/install_and_configure) and [local Functions testing](https://firebase.google.com/docs/functions/local-emulator). All commands intentionally specify the demo project.

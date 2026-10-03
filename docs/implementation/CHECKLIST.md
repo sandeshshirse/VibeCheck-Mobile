@@ -136,7 +136,22 @@ Complete one milestone before broad migration. Every item needs success, invalid
 - [ ] Moderators, soft removals, audit log and group branding publication
 
 ## 3 — Identity and social features
-- [ ] Persist profile/DNA/tags and approved full question catalogue
+
+### Student profile and introductory Vibe milestone — 2026-10-04
+
+- [x] Record user-reported browser/emulator application/approval, five tabs, refresh and sign-out observations; retain native/Google verification as pending
+- [x] Gate approved students through existing profile creation and six-question intro; loading/error/offline records cannot open student tabs
+- [x] Atomically reserve globally unique lowercase username; persist public display name, bio and preset avatar; keep verification and answers private
+- [x] Save private question progress with backend ID/option/version/order/revision validation and safe retries; refresh resumes committed answers
+- [x] Save deterministic `intro-v1` summary and completion through backend only; six preferences complete no DNA categories
+- [x] Connect Profile display/edit to persisted profile and show private restored intro summary; expanded interests remain preview-only
+- [x] Test actual browser approval → profile/conflict → six questions/refresh → summary → Home/refresh → logout/account switching → restored results, interrupted saves/Retry, offline recovery and revocation
+- [x] Recheck typecheck/web export, navigation (12), auth-routing (11), config (6), membership errors (4), actual onboarding/profile backend (7+3) and rules (6) on demo-vibecheck-local
+- [x] Document question sources/scoring, server schema and runnable Windows synthetic demonstration; preserve existing cloud config and processes, no deployments/billing
+- [ ] Verify the profile/test journey and session restoration on a native phone; independently verify real Google sign-in
+- [ ] Deploy reviewed profile/test callables and revised rules only after separate authorization and cloud readiness review
+- [ ] Persist expanded DNA/tags and populate the approved full 24-category question catalogue
+
 - [ ] Discover/search pagination and visibility controls
 - [ ] Requests/connections/block/report; friend rounds
 - [ ] Duel sessions, asynchronous answers, reveal and optional college leaderboard

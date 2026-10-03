@@ -4,6 +4,8 @@ Use Firebase Auth UID as identity. Keep public profile records separate from pri
 | Collection/path | Contents and access |
 |---|---|
 | colleges/{collegeId}/publicProfiles/{uid} | Public username, avatar, bio, explicitly shared traits; readable only by approved members of that college |
+| usernames/{username} | Local global username reservation; backend-only, no client reads/writes |
+| colleges/{collegeId}/studentOnboarding/{uid} | Local private profile/test progress and versioned intro summary; approved student owner get only, backend writes |
 | privateUsers/{uid} | Original name, phone and later verification references; owner-only until a separately authorized support workflow exists |
 | colleges/{collegeId} | Directory information, creatorUid, VP roster, branding |
 | colleges/{collegeId}/members/{uid} | Server-controlled status/role/permissions |

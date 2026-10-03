@@ -1,0 +1,167 @@
+{
+  "version": "intro-v1",
+  "questions": [
+    {
+      "id": "mood",
+      "title": "What's your go-to mood?",
+      "icon": "mood",
+      "options": [
+        {
+          "id": "mood-0",
+          "label": "Chill & relaxed",
+          "tag": "Chill"
+        },
+        {
+          "id": "mood-1",
+          "label": "Hyped & energetic",
+          "tag": "Energetic"
+        },
+        {
+          "id": "mood-2",
+          "label": "Deep & thoughtful",
+          "tag": "Thoughtful"
+        },
+        {
+          "id": "mood-3",
+          "label": "Fun & chaotic",
+          "tag": "Playful"
+        }
+      ]
+    },
+    {
+      "id": "interests",
+      "title": "What describes you best?",
+      "icon": "interest",
+      "options": [
+        {
+          "id": "interests-0",
+          "label": "I’m always gaming",
+          "tag": "Gaming"
+        },
+        {
+          "id": "interests-1",
+          "label": "Music is my therapy",
+          "tag": "Indie music"
+        },
+        {
+          "id": "interests-2",
+          "label": "I love deep conversations",
+          "tag": "Late-night talks"
+        },
+        {
+          "id": "interests-3",
+          "label": "I’m out exploring",
+          "tag": "Travel"
+        }
+      ]
+    },
+    {
+      "id": "hangout",
+      "title": "Pick your ideal hangout",
+      "icon": "hangout",
+      "options": [
+        {
+          "id": "hangout-0",
+          "label": "Mountains",
+          "tag": "Travel"
+        },
+        {
+          "id": "hangout-1",
+          "label": "Beach",
+          "tag": "Adventure"
+        },
+        {
+          "id": "hangout-2",
+          "label": "City café",
+          "tag": "Coffee"
+        },
+        {
+          "id": "hangout-3",
+          "label": "Cozy home",
+          "tag": "Homebody"
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "title": "Your friend needs you. You…",
+      "icon": "friend",
+      "options": [
+        {
+          "id": "support-0",
+          "label": "Listen without judging",
+          "tag": "Empathetic"
+        },
+        {
+          "id": "support-1",
+          "label": "Find a practical solution",
+          "tag": "Problem solver"
+        },
+        {
+          "id": "support-2",
+          "label": "Make them laugh",
+          "tag": "Playful"
+        },
+        {
+          "id": "support-3",
+          "label": "Plan a comforting hangout",
+          "tag": "Supportive"
+        }
+      ]
+    },
+    {
+      "id": "team",
+      "title": "In a team, you usually…",
+      "icon": "team",
+      "options": [
+        {
+          "id": "team-0",
+          "label": "Bring the ideas",
+          "tag": "Creative"
+        },
+        {
+          "id": "team-1",
+          "label": "Make the plan",
+          "tag": "Organised"
+        },
+        {
+          "id": "team-2",
+          "label": "Keep everyone connected",
+          "tag": "Connector"
+        },
+        {
+          "id": "team-3",
+          "label": "Try something new",
+          "tag": "Curious"
+        }
+      ]
+    },
+    {
+      "id": "friendship",
+      "title": "What matters most in a friendship?",
+      "icon": "values",
+      "options": [
+        {
+          "id": "friendship-0",
+          "label": "Trust & honesty",
+          "tag": "Loyal"
+        },
+        {
+          "id": "friendship-1",
+          "label": "Deep conversations",
+          "tag": "Thoughtful"
+        },
+        {
+          "id": "friendship-2",
+          "label": "Fun & adventure",
+          "tag": "Adventurous"
+        },
+        {
+          "id": "friendship-3",
+          "label": "Growing together",
+          "tag": "Growth minded"
+        }
+      ]
+    }
+  ]
+}

@@ -4,6 +4,7 @@ const { HttpsError, onCall } = require('firebase-functions/v2/https');
 
 initializeApp();
 const db = getFirestore();
+Object.assign(exports, require('./src/student-setup.cjs')(db));
 
 function requireUid(request) {
   const uid = request.auth?.uid;

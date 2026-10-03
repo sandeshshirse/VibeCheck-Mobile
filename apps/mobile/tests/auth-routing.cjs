@@ -26,8 +26,26 @@ test('Firebase gate covers restore, sign-in, college selection and all membershi
   assert.equal(resolveAuthDestination({ ...base, phase: 'collegeSelection', session: null }), 'EntrySignIn');
   assert.equal(resolveAuthDestination({ ...base, phase: 'pending', membership: { status: 'pending', role: 'student' } }), 'EntryPending');
   assert.equal(resolveAuthDestination({ ...base, phase: 'rejected', membership: { status: 'rejected', role: 'student' } }), 'EntryRejected');
-  assert.equal(resolveAuthDestination({ ...base, phase: 'approved', membership: { status: 'approved', role: 'student' } }), 'StudentTabs');
+  assert.equal(resolveAuthDestination({ ...base, phase: 'approved', membership: { status: 'approved', role: 'student' } }), 'StudentSetupLoading');
+  assert.equal(resolveAuthDestination({ ...base, phase: 'approved', membership: { status: 'approved', role: 'student' } }, 'StudentTabs'), 'StudentTabs');
   assert.equal(resolveAuthDestination({ ...base, phase: 'approved', membership: { status: 'approved', role: 'vp' } }), 'VPDashboard');
+});
+test('approved students cannot bypass the profile/test loading, error and incomplete gates', () => {
+  const approved = { ...base, phase: 'approved', membership: { status: 'approved', role: 'student' } };
+  for (const destination of ['StudentSetupLoading', 'StudentSetupError', 'EntryProfile', 'EntryVibeIntro', 'EntryVibeQuestion', 'EntryVibeResult']) assert.equal(resolveAuthDestination(approved, destination), destination);
+  assert.equal(resolveAuthDestination({ ...approved, phase: 'rejected', membership: { status: 'rejected', role: 'student' } }, 'StudentTabs'), 'EntryRejected');
+  assert.equal(resolveAuthDestination({ ...approved, session: null }, 'StudentTabs'), 'EntrySignIn');
+});
+
+test('setup progress changes replace stale root routes and listener state is account scoped', () => {
+  const app = fs.readFileSync(path.resolve(__dirname, '../App.tsx'), 'utf8');
+  const setup = fs.readFileSync(path.resolve(__dirname, '../src/services/firebase/studentSetupService.tsx'), 'utf8');
+  assert.match(app, /navigationKey=\{destination\}/);
+  assert.match(app, /NavigationContainer key=\{destination\}/);
+  assert.match(setup, /snapshot\.metadata\.fromCache/);
+  assert.match(setup, /loadedScope === scope/);
+  assert.match(setup, /active = false; stop\(\)/);
+  assert.match(setup, /auth\.mode !== 'emulator'/);
 });
 
 test('preview remains separate and malformed config never opens protected screens', () => {

@@ -23,7 +23,7 @@ const exported = spawnSync(process.execPath, [path.resolve(mobileDirectory, 'nod
 if (exported.error) throw exported.error;
 if (exported.status !== 0) process.exit(exported.status ?? 1);
 const firebaseCli = path.resolve(__dirname, '../node_modules/firebase-tools/lib/bin/firebase.js');
-const command = 'node ../../backend/functions/scripts/seed-local-onboarding.cjs && node tests/onboarding-app-emulator.cjs';
+const command = 'node --test --test-concurrency=1 ../../backend/functions/test/onboarding-emulator.test.mjs ../../backend/functions/test/student-setup-emulator.test.mjs && node --test tests/firebase-rules.test.mjs && node ../../backend/functions/scripts/seed-local-onboarding.cjs --reset-student && node tests/onboarding-app-emulator.cjs';
 const result = spawnSync(process.execPath, [firebaseCli, 'emulators:exec', '--log-verbosity', 'QUIET', '--project', 'demo-vibecheck-local', '--only', 'auth,firestore,functions', command], {
   cwd: path.resolve(__dirname, '..'),
   env: emulatorEnvironment,

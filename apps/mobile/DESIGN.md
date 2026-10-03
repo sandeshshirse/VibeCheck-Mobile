@@ -37,6 +37,8 @@ components:
 # VibeCheck Design System
 
 ## Overview
+
+Current local backend milestone: in explicit emulator mode the existing profile/avatar and six-question screens persist authenticated student setup. Profile shows the chosen public identity and a separate private introductory summary, while other social/DNA content remains labelled preview/pending. Setup has no student tabs until server-confirmed completion; loading/offline/denied errors offer Retry and Sign out. Theme, controls, doodles and motion below remain unchanged. Development cloud setup services and native verification remain pending.
 A personal campus scrapbook, based on the approved VibeCheck_UI_Sample.pdf Profile reference (page 21). Gen Z college students in India; English first, phone use. Product register: personality comes through illustration, and actions stay familiar. Permanent vector doodles and a consistent illustrated avatar are the signature. No generic gradient dashboard, leaderboard-style popularity treatment or photographic dating cards. The newer PDF approval supersedes older square-corner, all-italic UIUX rules. This screen is a local UI preview, not an authenticated account.
 
 ## Colors

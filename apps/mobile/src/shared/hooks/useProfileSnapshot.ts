@@ -7,12 +7,20 @@ import {
   validateProfile,
 } from "../../features/profile/data/profile";
 export const PROFILE_KEY = "vibecheck.profile-preview.v1";
+import { useFirebaseSession } from '../../services/firebase/FirebaseSession';
+import { useStudentSetup } from '../../services/firebase/studentSetupService';
+export function toStudentProfile(profile: { username: string; displayName: string; bio: string; avatar: number }): Profile {
+  return { name: profile.displayName, headline: `@${profile.username}`, bio: profile.bio, avatar: profile.avatar, tags: [] };
+}
 export function useProfileSnapshot() {
+  const auth = useFirebaseSession();
+  const setup = useStudentSetup();
   const [profile, setProfile] = useState<Profile>(initialProfile),
     [ready, setReady] = useState(false),
     [error, setError] = useState("");
   useFocusEffect(
     useCallback(() => {
+      if (auth.mode !== 'preview') return;
       let alive = true;
       AsyncStorage.getItem(PROFILE_KEY)
         .then((raw) => {
@@ -45,7 +53,8 @@ export function useProfileSnapshot() {
       return () => {
         alive = false;
       };
-    }, []),
+    }, [auth.mode]),
   );
+  if (auth.mode !== 'preview') return { profile: setup.record ? toStudentProfile(setup.record.profile) : { ...initialProfile, name: '', headline: '', bio: '', tags: [] }, ready: !!setup.record, error: setup.error };
   return { profile, ready, error };
 }

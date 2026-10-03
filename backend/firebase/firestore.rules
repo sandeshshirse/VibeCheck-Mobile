@@ -15,21 +15,6 @@ service cloud.firestore {
         && get(memberPath(collegeId, request.auth.uid)).data.status == 'approved';
     }
 
-    function validPublicProfile() {
-      let data = request.resource.data;
-      return data.keys().hasOnly(['username', 'avatar', 'bio', 'sharedTraits', 'updatedAt'])
-        && data.keys().hasAll(['username', 'avatar', 'bio', 'sharedTraits', 'updatedAt'])
-        && data.username is string
-        && data.username.size() >= 2
-        && data.username.size() <= 32
-        && (data.avatar == null || (data.avatar is string && data.avatar.size() <= 2048))
-        && data.bio is string
-        && data.bio.size() <= 280
-        && data.sharedTraits is list
-        && data.sharedTraits.size() <= 8
-        && data.updatedAt == request.time;
-    }
-
     function validPrivateUserFields() {
       let data = request.resource.data;
       return data.keys().hasOnly(['originalName', 'phone', 'createdAt', 'updatedAt'])
@@ -42,11 +27,19 @@ service cloud.firestore {
 
     match /colleges/{collegeId}/publicProfiles/{uid} {
       allow get, list: if isApprovedMember(collegeId);
-      allow create, update: if signedIn()
-        && request.auth.uid == uid
+      // Trusted transactions reserve globally unique usernames before writing.
+      allow create, update, delete: if false;
+    }
+
+    match /colleges/{collegeId}/studentOnboarding/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid
         && isApprovedMember(collegeId)
-        && validPublicProfile();
-      allow delete: if false;
+        && get(memberPath(collegeId, request.auth.uid)).data.role == 'student';
+      allow list, create, update, delete: if false;
+    }
+
+    match /usernames/{username} {
+      allow read, write: if false;
     }
 
     match /privateUsers/{uid} {

@@ -61,15 +61,16 @@ test('unauthenticated clients cannot read private profiles, college profiles, or
   await assertFails(setDoc(doc(db, 'collegeEmailVerifications', 'alice'), { status: 'verified' }));
 });
 
-test('approved member reads and writes own public profile but cannot write another account', async () => {
+test('approved members read college profiles but all profile writes require trusted username transactions', async () => {
   await seedMembers([
     { collegeId: 'north', uid: 'alice' },
     { collegeId: 'north', uid: 'bob' },
   ]);
   const aliceDb = user('alice');
-  await assertSucceeds(setDoc(doc(aliceDb, 'colleges', 'north', 'publicProfiles', 'alice'), profile));
+  await testEnv.withSecurityRulesDisabled((context) => setDoc(doc(context.firestore(), 'colleges', 'north', 'publicProfiles', 'alice'), { ...profile, updatedAt: new Date() }));
+  await assertFails(setDoc(doc(aliceDb, 'colleges', 'north', 'publicProfiles', 'alice'), profile));
   await assertSucceeds(getDoc(doc(aliceDb, 'colleges', 'north', 'publicProfiles', 'alice')));
-  await assertSucceeds(updateDoc(doc(aliceDb, 'colleges', 'north', 'publicProfiles', 'alice'), {
+  await assertFails(updateDoc(doc(aliceDb, 'colleges', 'north', 'publicProfiles', 'alice'), {
     bio: 'Updated public bio',
     updatedAt: serverTimestamp(),
   }));
@@ -84,6 +85,20 @@ test('approved member reads and writes own public profile but cannot write anoth
   await assertFails(setDoc(doc(aliceDb, 'colleges', 'north', 'publicProfiles', 'bob'), profile));
   await assertFails(updateDoc(doc(aliceDb, 'colleges', 'north', 'members', 'alice'), { role: 'vp' }));
   await assertFails(updateDoc(doc(aliceDb, 'colleges', 'north', 'members', 'alice'), { role: 'admin' }));
+});
+test('introductory answers, completion and username reservations are private and server-controlled', async () => {
+  await seedMembers([{ collegeId: 'north', uid: 'alice' }, { collegeId: 'north', uid: 'bob' }, { collegeId: 'north', uid: 'vp', role: 'vp' }]);
+  await testEnv.withSecurityRulesDisabled((context) => setDoc(doc(context.firestore(), 'colleges', 'north', 'studentOnboarding', 'alice'), { answers: ['private'], introComplete: true }));
+  await assertSucceeds(getDoc(doc(user('alice'), 'colleges', 'north', 'studentOnboarding', 'alice')));
+  await assertFails(getDoc(doc(user('bob'), 'colleges', 'north', 'studentOnboarding', 'alice')));
+  await assertFails(getDoc(doc(user('vp'), 'colleges', 'north', 'studentOnboarding', 'alice')));
+  await assertFails(getDoc(doc(user('vp'), 'colleges', 'north', 'studentOnboarding', 'vp')));
+  await assertFails(getDoc(doc(testEnv.unauthenticatedContext().firestore(), 'colleges', 'north', 'studentOnboarding', 'alice')));
+  await assertFails(updateDoc(doc(user('alice'), 'colleges', 'north', 'studentOnboarding', 'alice'), { introComplete: true }));
+  await assertFails(getDoc(doc(user('alice'), 'usernames', 'campusfriend')));
+  await assertFails(setDoc(doc(user('alice'), 'usernames', 'campusfriend'), { uid: 'alice' }));
+  await seedMembers([{ collegeId: 'north', uid: 'alice', status: 'rejected' }]);
+  await assertFails(getDoc(doc(user('alice'), 'colleges', 'north', 'studentOnboarding', 'alice')));
 });
 
 test('private records are owner-only and cannot contain membership or ID fields', async () => {

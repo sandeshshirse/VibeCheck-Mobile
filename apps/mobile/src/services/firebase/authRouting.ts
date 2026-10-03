@@ -25,9 +25,10 @@ export type AuthDestination =
   | 'EntryRejected'
   | 'StudentTabs'
   | 'VPDashboard';
+export type SetupDestination = 'StudentSetupLoading' | 'StudentSetupError' | 'EntryProfile' | 'EntryVibeIntro' | 'EntryVibeQuestion' | 'EntryVibeResult' | 'StudentTabs';
 
 /** The route is derived only from Firebase auth and a server-issued membership. */
-export function resolveAuthDestination(snapshot: AuthGateSnapshot): AuthDestination {
+export function resolveAuthDestination(snapshot: AuthGateSnapshot, setup: SetupDestination = 'StudentSetupLoading'): AuthDestination | SetupDestination {
   if (snapshot.mode === 'preview') return 'Preview';
   if (snapshot.mode === 'error') return 'EntrySignIn';
   if (snapshot.phase === 'initializing' || snapshot.phase === 'checkingMembership') {
@@ -49,7 +50,7 @@ export function resolveAuthDestination(snapshot: AuthGateSnapshot): AuthDestinat
   if (snapshot.phase === 'approved') {
     if (snapshot.membership?.status !== 'approved') return 'EntryColleges';
     if (snapshot.membership.role === 'vp') return 'VPDashboard';
-    if (snapshot.membership.role === 'student') return 'StudentTabs';
+    if (snapshot.membership.role === 'student') return setup;
     return 'EntryColleges';
   }
   return 'EntrySignIn';

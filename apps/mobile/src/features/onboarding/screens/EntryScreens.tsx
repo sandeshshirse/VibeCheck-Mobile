@@ -57,6 +57,7 @@ import {
 import { useFirebaseSession } from "../../../services/firebase/FirebaseSession";
 import { listTrustedColleges, resubmitCollegeApplication, submitCollegeApplication } from "../../../services/firebase/onboardingService";
 import type { TrustedCollege } from "../../../services/firebase/onboardingService";
+import { useStudentSetup, saveStudentProfile, introCatalogue, saveIntroAnswer, completeIntro } from "../../../services/firebase/studentSetupService";
 const sampleID = {
   realName: "Sandesh Shirse",
   phone: "9000000000",
@@ -1302,8 +1303,15 @@ export function EntryHypeScreen({ navigation }: any) {
     </EntryFrame>
   );
 }
+function SetupSignOut() {
+  const auth = useFirebaseSession();
+  const [error, setError] = useState('');
+  if (auth.mode === 'preview') return null;
+  return <><EntryLink label="Sign out of setup" disabled={auth.busy} onPress={() => { setError(''); auth.signOut().catch((e) => setError(e instanceof Error ? e.message : 'Sign-out failed. Retry.')); }} />{error ? <Text accessibilityRole="alert" style={s.error}>{error}</Text> : null}</>;
+}
 export function EntryProfileScreen({ navigation }: any) {
   const { go, draft, setDraft, data } = useEntryNav(navigation);
+  const auth = useFirebaseSession();
   const [username, setUsername] = useState(data.username),
     [errors, setErrors] = useState<Record<string, string>>({});
   const nameRef = useRef<TextInput>(null),
@@ -1317,8 +1325,8 @@ export function EntryProfileScreen({ navigation }: any) {
       onAction={() => {
         const e: Record<string, string> = {};
         if (!draft.publicName.trim()) e.name = "Enter a display name.";
-        if (!/^[a-zA-Z0-9_]{3,24}$/.test(username))
-          e.username = "Use 3–24 letters, numbers or underscores.";
+        if (!(auth.mode === "preview" ? /^[a-zA-Z0-9_]{3,24}$/ : /^[a-z]{4,20}$/).test(username))
+          e.username = auth.mode === "preview" ? "Use 3–24 letters, numbers or underscores." : "Use 4–20 lowercase letters only.";
         setErrors(e);
         if (e.name) nameRef.current?.focus();
         else if (e.username) userRef.current?.focus();
@@ -1339,11 +1347,11 @@ export function EntryProfileScreen({ navigation }: any) {
         error={errors.name}
         inputRef={nameRef}
       />
-      <EntryLink
+      {auth.mode === "preview" && <EntryLink
         label="Use verification name as display name"
         disabled={!draft.realName}
         onPress={() => setDraft((x) => ({ ...x, publicName: x.realName }))}
-      />
+      />}
       <EntryField
         label="Username"
         value={username}
@@ -1359,7 +1367,7 @@ export function EntryProfileScreen({ navigation }: any) {
         maxLength={140}
         multiline
       />
-      <EntryLink
+      {auth.mode === "preview" && <EntryLink
         label="Use fictional profile details"
         onPress={() => {
           setDraft((x) => ({
@@ -1369,16 +1377,17 @@ export function EntryProfileScreen({ navigation }: any) {
           }));
           setUsername("your_vibe");
         }}
-      />
+      />}
       <EntryNote>
-        Usernames are checked for format here. Availability needs a server
-        check.
+        {auth.mode === "preview" ? "Usernames are checked for format here. Availability needs a server check." : "Your username is reserved atomically when you save this public profile. Only 4–20 lowercase letters are accepted. Your verification information stays private."}
       </EntryNote>
+      <SetupSignOut />
     </EntryFrame>
   );
 }
 export function EntryAvatarScreen({ navigation }: any) {
   const { go, data, draft, setDraft } = useEntryNav(navigation);
+  const auth = useFirebaseSession();
   const [avatar, setAvatar] = useState(data.avatar),
     [error, setError] = useState("");
   const choosePhoto = async () => {
@@ -1435,7 +1444,7 @@ export function EntryAvatarScreen({ navigation }: any) {
           </Action>
         ))}
       </View>
-      <EntryLink label="Choose my own profile photo" onPress={choosePhoto} />
+      {auth.mode === "preview" && <EntryLink label="Choose my own profile photo" onPress={choosePhoto} />}
       {draft.publicPhoto && (
         <>
           <Image
@@ -1468,13 +1477,25 @@ export function EntryAvatarScreen({ navigation }: any) {
 }
 export function EntryProfilePreviewScreen({ navigation }: any) {
   const { go, data, draft } = useEntryNav(navigation);
+  const auth = useFirebaseSession();
+  const [saving, setSaving] = useState(false), [error, setError] = useState("");
+  const lock = useRef(false);
+  const publish = async () => {
+    if (auth.mode === "preview") { await go("EntryCreated"); return; }
+    if (lock.current || !auth.membership?.collegeId) return;
+    lock.current = true; setSaving(true); setError("");
+    try { await saveStudentProfile(auth.membership.collegeId, { username: data.username, displayName: draft.publicName, bio: draft.bio, avatar: data.avatar }); }
+    catch (e) { setError(e instanceof Error ? e.message : "Profile save failed. Retry."); }
+    finally { lock.current = false; setSaving(false); }
+  };
   return (
     <EntryFrame
       navigation={navigation}
       title="PROFILE PREVIEW"
       subtitle="This is how your public profile will look."
       action="Keep profile & continue"
-      onAction={() => go("EntryCreated")}
+      disabled={saving}
+      onAction={publish}
     >
       <View style={[s.card, { alignItems: "center", paddingVertical: 25 }]}>
         <View
@@ -1507,12 +1528,14 @@ export function EntryProfilePreviewScreen({ navigation }: any) {
       </View>
       <EntryLink
         label="Edit public profile"
-        onPress={() => navigation.navigate("EntryProfile")}
+        onPress={() => navigation.popTo("EntryProfile")}
       />
       <Text style={s.small}>
         Not published. Profile preview does not expose your ID image or phone
         number.
       </Text>
+      {saving ? <EntryNote>Saving your public profile…</EntryNote> : null}
+      {error ? <Text accessibilityRole="alert" style={s.error}>{error}</Text> : null}
     </EntryFrame>
   );
 }
@@ -1541,13 +1564,14 @@ export function EntryCreatedScreen({ navigation }: any) {
 }
 export function EntryVibeIntroScreen({ navigation }: any) {
   const { go } = useEntryNav(navigation);
+  const auth = useFirebaseSession();
   return (
     <EntryFrame
       navigation={navigation}
       title="LET’S FIND YOUR VIBE"
       subtitle="Six questions. Zero right or wrong answers."
       action="Start Vibe test"
-      onAction={() => go("EntryVibeQuestion")}
+      onAction={() => auth.mode === "preview" ? go("EntryVibeQuestion") : navigation.navigate("EntryVibeQuestion")}
     >
       <EntryHero kind="team" />
       <EntryNote>
@@ -1555,18 +1579,37 @@ export function EntryVibeIntroScreen({ navigation }: any) {
         Takes about 2–3 minutes{"\n"}• Progress saves after each answer{"\n"}•
         Results reflect your choices, not a psychological diagnosis
       </EntryNote>
+      <SetupSignOut />
     </EntryFrame>
   );
 }
 export function EntryVibeQuestionScreen({ navigation }: any) {
   const { go, data } = useEntryNav(navigation);
-  const [index, setIndex] = useState(Math.min(data.answers.length, 5)),
+  const auth = useFirebaseSession();
+  const setup = useStudentSetup();
+  const connected = auth.mode !== "preview";
+  const answersFromServer = setup.record?.answers.map((answer, i) => introCatalogue.questions[i].options.findIndex((o) => o.id === answer.optionId)) || [];
+  const savedAnswers = connected ? answersFromServer : data.answers;
+  const [remoteError, setRemoteError] = useState(""), [remoteSaving, setRemoteSaving] = useState(false);
+  const lock = useRef(false);
+  const [index, setIndex] = useState(Math.min(savedAnswers.length, 5)),
     [selected, setSelected] = useState<number | null>(
-      data.answers[Math.min(data.answers.length, 5)] ?? null,
+      savedAnswers[Math.min(savedAnswers.length, 5)] ?? null,
     );
   const q = vibeQuestions[index];
   const next = async () => {
-    if (selected === null) return;
+    if (selected === null || lock.current) return;
+    if (connected) {
+      if (!setup.record || !auth.membership?.collegeId) return;
+      lock.current = true; setRemoteSaving(true); setRemoteError("");
+      try {
+        await saveIntroAnswer(auth.membership.collegeId, introCatalogue.questions[index].id, introCatalogue.questions[index].options[selected].id, setup.record.revision);
+        if (index < 5) { setIndex(index + 1); setSelected(savedAnswers[index + 1] ?? null); }
+        else if (setup.record.answers.length === 6) navigation.navigate("EntryVibeResult");
+      } catch (e) { setRemoteError(e instanceof Error ? e.message : "Answer could not be saved. Retry."); }
+      finally { lock.current = false; setRemoteSaving(false); }
+      return;
+    }
     const answers = [...data.answers];
     answers[index] = selected;
     const { save } = entry;
@@ -1590,7 +1633,7 @@ export function EntryVibeQuestionScreen({ navigation }: any) {
       title={q.title.toUpperCase()}
       subtitle={`Question ${index + 1} of 6`}
       action={index === 5 ? "See my Vibe summary" : "Next question"}
-      disabled={selected === null}
+      disabled={selected === null || remoteSaving}
       onAction={next}
     >
       <View
@@ -1620,6 +1663,7 @@ export function EntryVibeQuestionScreen({ navigation }: any) {
             <Action
               label={t}
               selected={selected === i}
+              disabled={remoteSaving}
               onPress={() => setSelected(i)}
               style={[
                 s.choice,
@@ -1640,7 +1684,7 @@ export function EntryVibeQuestionScreen({ navigation }: any) {
           label="Previous question"
           onPress={() => {
             setIndex(index - 1);
-            setSelected(data.answers[index - 1] ?? null);
+            setSelected(savedAnswers[index - 1] ?? null);
           }}
         />
       )}
@@ -1648,18 +1692,34 @@ export function EntryVibeQuestionScreen({ navigation }: any) {
         Your committed answers resume after reopening. You can review earlier
         choices.
       </Text>
+      {remoteSaving ? <EntryNote>Saving this answer privately…</EntryNote> : null}
+      {remoteError ? <Text accessibilityRole="alert" style={s.error}>{remoteError}</Text> : null}
+      <SetupSignOut />
     </EntryFrame>
   );
 }
 export function EntryVibeResultScreen({ navigation }: any) {
   const { data, save, draft, college, clearPrivate } = useOnboarding();
+  const auth = useFirebaseSession();
+  const setup = useStudentSetup();
+  const connected = auth.mode !== "preview";
+  const committedAnswers = connected ? (setup.record?.answers.map((a, i) => introCatalogue.questions[i].options.findIndex((o) => o.id === a.optionId)) || []) : data.answers;
+  const lock = useRef(false);
   const [error, setError] = useState(""),
     [saving, setSaving] = useState(false);
-  const tags = data.answers
+  const tags = committedAnswers
     .map((a, i) => vibeQuestions[i].tags[a])
     .filter((x, i, a) => a.indexOf(x) === i);
   const finish = async () => {
-    if (saving) return;
+    if (lock.current) return;
+    if (connected) {
+      if (!auth.membership?.collegeId) return;
+      lock.current = true; setSaving(true); setError("");
+      try { await completeIntro(auth.membership.collegeId); clearPrivate(); }
+      catch (e) { setError(e instanceof Error ? e.message : "Completion was not saved. Retry."); }
+      finally { lock.current = false; setSaving(false); }
+      return;
+    }
     if (!draft.publicName) {
       setError(
         "Your public name was cleared after reopening. Re-enter your profile details; your answers are saved.",
@@ -1694,14 +1754,14 @@ export function EntryVibeResultScreen({ navigation }: any) {
       navigation={navigation}
       title="YOUR VIBE, IN SIX CHOICES"
       subtitle="A starting point. You’ll keep evolving."
-      action="Enter my college preview"
-      disabled={data.answers.length !== 6 || saving}
+      action={connected ? "Save summary & enter college" : "Enter my college preview"}
+      disabled={committedAnswers.length !== 6 || saving}
       onAction={finish}
     >
       <EntryHero kind="confetti" />
       <Tags tags={tags} />
       <View style={[s.card, { marginTop: 18 }]}>
-        {data.answers.map((a, i) => (
+        {committedAnswers.map((a, i) => (
           <View key={i} style={{ gap: 5, marginVertical: 7 }}>
             <Text style={s.small}>{vibeQuestions[i].title}</Text>
             <Text style={s.bold}>{vibeQuestions[i].options[a]}</Text>
@@ -1712,14 +1772,15 @@ export function EntryVibeResultScreen({ navigation }: any) {
         Your Vibe tags come directly from your answers. No compatibility
         percentage or personality score is invented.
       </EntryNote>
+      {connected && <EntryNote>{setup.record?.summary?.text}{"\n"}Introductory summary {introCatalogue.version} · six self-reported choices only. No DNA categories are marked complete. This is not a scientific personality assessment.</EntryNote>}
       <EntryLink
         label="Review my Vibe answers"
         onPress={() => navigation.navigate("EntryVibeQuestion")}
       />
-      <EntryLink
+      {!connected && <EntryLink
         label="Re-enter public profile details"
         onPress={() => navigation.navigate("EntryProfile")}
-      />
+      />}
       {error && (
         <Text role="alert" style={s.error}>
           {error}
