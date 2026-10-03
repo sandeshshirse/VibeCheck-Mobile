@@ -1,6 +1,6 @@
 # onboarding
 
-Status: existing connected local UI; remote authentication/authorization is not supplied by this feature.
+Status: the existing preview journey remains local. Firebase Auth/session routing is connected separately. Local onboarding callables now exist in `backend/functions`, but the student application and VP review screens are not yet connected to them. Firebase mode cannot use local preview approvals to obtain membership.
 
 ## Files
 

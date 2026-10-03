@@ -1,7 +1,7 @@
 export const colors = {
   paper: "#FFF9EB",
   ink: "#25231F",
-  muted: "#625C52",
+  muted: "#5E584F",
   yellow: "#FFD64B",
   lavender: "#D9C9F2",
   purple: "#7152A3",

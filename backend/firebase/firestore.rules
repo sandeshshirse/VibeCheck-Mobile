@@ -72,6 +72,25 @@ service cloud.firestore {
       allow create, update, delete: if false;
     }
 
+    // Directory, email-verification proofs, applications, review decisions,
+    // college records, and audit events are read/written only by callables.
+    // Admin SDK handlers authorize every operation explicitly.
+    match /collegeDirectory/{collegeId} {
+      allow read, write: if false;
+    }
+
+    match /collegeEmailVerifications/{uid} {
+      allow read, write: if false;
+    }
+
+    match /colleges/{collegeId}/enrollments/{requestId} {
+      allow read, write: if false;
+    }
+
+    match /colleges/{collegeId}/auditEvents/{eventId} {
+      allow read, write: if false;
+    }
+
     // Every other collection (including ID documents, enrollment decisions,
     // roles, VP rosters, chat and future collections) remains denied by default.
     match /{document=**} {

@@ -1,2 +1,3 @@
-# enrollment — reserved backend module
-Implementation pending. Use docs/architecture/API_CONTRACTS.md and DATA_MODEL.md. Keep handlers thin, services scoped, repository writes transactional, and side effects idempotent. Add emulator integration tests alongside implementation. No live handler exists here yet.
+# Enrollment callables
+
+Implemented callable handlers are exported from `backend/functions/index.js`: `submitEnrollment`, `resubmitEnrollment`, and `reviewEnrollment`. The Auth/Firestore/Functions emulator suite is `backend/functions/test/onboarding-emulator.test.mjs`. Applications are private server records, membership state is server-issued, and no ID file is uploaded in this phase. See `docs/architecture/ONBOARDING_BACKEND.md` for the bootstrap and deployment limits.

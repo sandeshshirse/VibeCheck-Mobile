@@ -28,4 +28,8 @@ Use Firebase Auth UID as identity. Keep public profile records separate from pri
 | deliveryJobs/{jobId} | Server-only retry/idempotency bookkeeping |
 
 Storage layout: verification/{collegeId}/{uid}/{requestId}/id; avatars/{uid}; branding/{collegeId}; tribe-media/{collegeId}/{tribeId}; dm-media/{threadId} encrypted before upload. Use controlled object paths, content-type/size limits, upload validation and no permanent public ID-card URLs.
+
+## Locally implemented onboarding subset
+
+The Functions emulator implements a server-only trusted `collegeDirectory/{collegeId}`, server-only `collegeEmailVerifications/{uid}` proof, and one `colleges/{collegeId}/enrollments/{uid}` application per applicant/college. Pending/rejected/approved membership and enrollment transitions are transactional. Test fixtures are synthetic and seeded only into `demo-vibecheck-local`. The ID storage path above remains a future design: this onboarding implementation accepts and stores no ID image.
 Indexes are defined from actual bounded queries. Use cursors and latest-message windows, server timestamps, attachment references, stable IDs and version fields. Decide retention/recovery/deletion policy explicitly before beta. Private phone/ID data never enters generic member exports.

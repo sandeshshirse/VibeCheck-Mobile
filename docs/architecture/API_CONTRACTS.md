@@ -7,8 +7,12 @@ All privileged commands require authenticated actor, college scope, membership/p
 | startCollegeEmailVerification | Allowed college domain; rate limit; short-lived challenge |
 | confirmCollegeEmail | Bind verified address to UID; never a client-written flag |
 | createCollegeGroup | Valid creation policy; creator assigned permanently, uniqueness transaction |
-| submitEnrollment | Owned validated ID upload + verified email; pending request |
-| reviewEnrollment | Scoped VP verify permission; pending -> approved/rejected atomically |
+| listCollegeDirectory | Authenticated read of trusted active directory; operator bootstrap fields filtered |
+| submitEnrollment | Validated private fields + server-verified college email; pending application and membership atomically; ID upload deferred |
+| resubmitEnrollment | Owner-only rejected -> pending transition; application and membership atomically |
+| listPendingEnrollments | Same-college approved VP; minimized pending queue, phone omitted |
+| reviewEnrollment | Same-college approved VP; pending -> approved/rejected with membership and redacted audit event atomically |
+| bootstrapCollegeCreator | One-time operator-designated founder plus temporary trusted claim; permanent creator VP membership |
 | changeMemberStatus | Scoped permission, creator protection, soft removal and session access revocation |
 | changeVP | Creator only; max three seats; eligible member; atomic roster update |
 | publishBranding | Branding permission; validate asset/palette; versioned draft -> published |
@@ -23,4 +27,4 @@ All privileged commands require authenticated actor, college scope, membership/p
 | submitReport | Authenticated rate-limited reporting; auditable review status |
 | requestAccountDeletion | Reauthentication; bounded asynchronous cleanup and status |
 
-Implement handlers incrementally with emulator and concurrent-write tests. This table does not represent implemented endpoints. Server SDKs bypass rules, so every handler must authorise independently.
+Onboarding callables `listCollegeDirectory`, `submitEnrollment`, `resubmitEnrollment`, `listPendingEnrollments`, `reviewEnrollment`, and `bootstrapCollegeCreator` are implemented in `backend/functions/index.js` and tested with Auth, Firestore, and Functions emulators on `demo-vibecheck-local`. All other commands remain planned. College-email delivery/confirmation is not implemented; integration tests seed trusted proof records through Admin SDK. Server SDKs bypass rules, so every handler authorizes independently. See `ONBOARDING_BACKEND.md` for transaction, bootstrap, and deployment details.

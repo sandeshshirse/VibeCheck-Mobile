@@ -11,6 +11,7 @@
     "test:firebase-config": "npm --prefix apps/mobile run test:firebase-config",
     "test:auth-routing": "npm --prefix apps/mobile run test:auth-routing",
     "test:firebase-rules": "npm --prefix apps/mobile run test:firebase-rules",
+    "test:onboarding-backend": "npm --prefix apps/mobile run test:onboarding-backend",
     "test:firebase-auth": "npm --prefix apps/mobile run test:firebase-auth",
     "build:web": "npm --prefix apps/mobile run export:web",
     "test:domain": "node --test backend/functions/test/*.test.mjs",

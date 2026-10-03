@@ -61,7 +61,9 @@ Complete one milestone before broad migration. Every item needs success, invalid
 - [x] Connect the existing sign-in, college selection, pending/rejected, approved student/VP, account and logout screens to Firebase session and membership state when Firebase mode is selected
 - [x] Install Expo-supported native Google sign-in package and conditional iOS scheme config; native provider still requires project OAuth values and a development build
 - [x] Configure local Firebase development client values in ignored `.env.local`; keep cloud EAS variables/provider and real-account/device test pending
-- [ ] Connect a trusted college directory and application/review service; client membership writes remain denied
+- [x] Implement local trusted-directory and college application/review callables with server-issued membership, resubmission, VP scope checks and one-time creator bootstrap; test against Auth/Firestore/Functions emulators on `demo-vibecheck-local`
+- [x] Keep client Firestore reads/writes for directory, verification proof, enrollment and audit records denied; client membership writes remain denied
+- [ ] Connect mobile application and VP review screens to the callables after email verification and deployment configuration are ready
 - [ ] Real Google sign-in and native phone verification remain pending; native Google provider UI requires a development build and emulator results cannot verify a real provider account
 - [ ] Populate the approved 24-category DNA catalogue later; no DNA expansion in this foundation
 
@@ -114,13 +116,17 @@ Complete one milestone before broad migration. Every item needs success, invalid
 - [x] Keep local application ID image and private fields in memory only; persist only preview status/college/review decision
 - [x] Clearly label local VP review preview; its approve/reject actions do not authenticate a VP or issue Firebase membership
 - [x] Add auth-routing and preview separation regression checks; typecheck, navigation, config/error tests and web export passed
-- [ ] Complete dedicated UI/browser QA; current end-to-end preview reaches the later onboarding screen, where the existing Axe check reports 4.28:1 contrast
+- [x] Complete the end-to-end onboarding browser flow and Axe scans after the small contrast adjustment; QA follows Profile and Tribe entries through the current student tabs
 - [ ] Independently verify native Google sign-in and session persistence on the development build; phone verification remains pending
 
 ## 2 — College and VP onboarding
-- [ ] College directory, allowed email domains and email verification
-- [ ] Private ID upload, request review and pending/rejected/resubmit screens
-- [ ] Approved membership and access revocation
+- [x] Local authenticated trusted-directory callable, application validation and persistent pending/rejected/resubmit/approved transitions
+- [x] College-scoped VP pending queue and review; unauthorized and cross-college calls denied; approval atomically issues student membership
+- [x] Duplicate submission, repeated decision and concurrent approval handling; first creator VP bootstrap protected by trusted operator claim and designated UID
+- [ ] Production directory governance and real college-email verification delivery/confirmation (Google account verification is separate)
+- [ ] Connect mobile application and VP review UI to the backend; add recoverable remote error states
+- [ ] Configure private ID storage, upload validation, retention and deletion before any real ID capture/upload
+- [ ] Approved membership access revocation and operational review/audit workflow
 - [ ] Group creation/name/logo uniqueness + permanent creator assignment
 - [ ] Atomic max-three VP invariant and scoped delegated permissions
 - [ ] Moderators, soft removals, audit log and group branding publication

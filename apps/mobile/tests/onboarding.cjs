@@ -228,14 +228,14 @@ const server = spawn(
     await snap("result");
     await b("Enter my college preview").click();
     await snap("home");
-    await b("Open my profile").click();
+    await page.getByLabel("Profile tab").click();
     await expect(
       page.getByText("Sandesh Shirse", { exact: true }),
     ).toBeVisible();
     await page.reload();
-    await expect(b("Explore topic Tribes")).toBeVisible();
-    await b("Explore topic Tribes").click();
     await expect(b("Open Travel & Trips Tribe")).toBeVisible();
+    await b("Open Travel & Trips Tribe").click();
+    await expect(page.getByLabel("Message the Tribe")).toBeVisible();
     // Expanded creator journey is verified separately in tests/admin.cjs.
     await page.setViewportSize({ width: 320, height: 780 });
     await snap("narrow");

@@ -3,6 +3,7 @@ import { getApp, getApps, initializeApp, type FirebaseApp } from 'firebase/app';
 import * as FirebaseAuth from 'firebase/auth';
 import { type Auth } from 'firebase/auth';
 import { connectFirestoreEmulator, getFirestore, type Firestore } from 'firebase/firestore';
+import { connectFunctionsEmulator, getFunctions, type Functions } from 'firebase/functions';
 import { Platform } from 'react-native';
 import {
   resolveFirebaseRuntimeConfig,
@@ -12,7 +13,8 @@ import {
 
 export type FirebaseServices =
   | { mode: 'preview' }
-  | { mode: 'emulator' | 'development'; app: FirebaseApp; auth: Auth; firestore: Firestore };
+  | { mode: 'emulator'; app: FirebaseApp; auth: Auth; firestore: Firestore; functions: Functions }
+  | { mode: 'development'; app: FirebaseApp; auth: Auth; firestore: Firestore };
 
 let cachedServices: FirebaseServices | undefined;
 
@@ -80,9 +82,12 @@ function buildServices(config: FirebaseRuntimeConfig): FirebaseServices {
       disableWarnings: true,
     });
     connectFirestoreEmulator(firestore, config.emulatorHost, config.firestorePort);
+    const functions = getFunctions(app, 'us-central1');
+    connectFunctionsEmulator(functions, config.emulatorHost, 5001);
+    return { mode: 'emulator', app, auth, firestore, functions };
   }
 
-  return { mode: config.mode, app, auth, firestore };
+  return { mode: 'development', app, auth, firestore };
 }
 
 /** Initialize lazily. Missing/invalid configuration throws; production is never inferred. */

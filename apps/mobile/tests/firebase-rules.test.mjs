@@ -56,6 +56,9 @@ test('unauthenticated clients cannot read private profiles, college profiles, or
   await assertFails(setDoc(doc(db, 'privateUsers', 'alice'), {
     originalName: 'Alice Example', phone: '555-0000', createdAt: serverTimestamp(), updatedAt: serverTimestamp(),
   }));
+  await assertFails(getDoc(doc(db, 'collegeDirectory', 'north')));
+  await assertFails(getDoc(doc(db, 'colleges', 'north', 'enrollments', 'alice')));
+  await assertFails(setDoc(doc(db, 'collegeEmailVerifications', 'alice'), { status: 'verified' }));
 });
 
 test('approved member reads and writes own public profile but cannot write another account', async () => {
@@ -128,4 +131,7 @@ test('approved college access is isolated and users cannot create or self-approv
   await assertFails(setDoc(doc(aliceDb, 'colleges', 'north', 'members', 'new-user'), {
     status: 'approved', role: 'admin',
   }));
+  await assertFails(getDoc(doc(aliceDb, 'colleges', 'north', 'enrollments', 'alice')));
+  await assertFails(setDoc(doc(aliceDb, 'colleges', 'north', 'enrollments', 'alice'), { status: 'approved' }));
+  await assertFails(getDoc(doc(aliceDb, 'collegeEmailVerifications', 'alice')));
 });
