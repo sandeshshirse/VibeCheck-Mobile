@@ -25,6 +25,30 @@ service cloud.firestore {
         && data.phone.size() <= 32;
     }
 
+    function approvedStudent(collegeId, uid) {
+      return exists(memberPath(collegeId, uid))
+        && get(memberPath(collegeId, uid)).data.status == 'approved'
+        && get(memberPath(collegeId, uid)).data.role == 'student';
+    }
+
+    match /colleges/{collegeId}/privateDNA/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid
+        && approvedStudent(collegeId, uid);
+      allow list, write: if false;
+    }
+
+    match /colleges/{collegeId}/sharedDNA/{uid}/answers/{questionId} {
+      allow get, list: if signedIn() && approvedStudent(collegeId, request.auth.uid)
+        && approvedStudent(collegeId, uid) && resource.data.audience == 'college';
+      allow write: if false;
+    }
+
+    match /colleges/{collegeId}/dnaHighlights/{uid} {
+      allow get, list: if signedIn() && approvedStudent(collegeId, request.auth.uid)
+        && approvedStudent(collegeId, uid);
+      allow write: if false;
+    }
+
     match /colleges/{collegeId}/publicProfiles/{uid} {
       allow get, list: if isApprovedMember(collegeId);
       // Trusted transactions reserve globally unique usernames before writing.

@@ -1,5 +1,27 @@
 # Profile UI behavior contract
 
+## Expanded DNA: Stage B local accounts
+
+CatalogueState owns account/college/mode-scoped drafts, confirmed record state
+and listener/operation cleanup. dnaService owns emulator-only private record
+subscriptions and bounded callables. The generated backend validator shares the
+canonical model; backend/functions/src/dna.cjs owns authorization, revisions,
+idempotency, category progress and separate sharing/highlight projections.
+LabScreens Frame, shared Action/PrimaryAction, DNACard and Sheet remain canonical
+controls/artwork/motion. Loading/error/cache-only DNA cannot open editable prompts;
+Retry stays reachable without changing authentication or membership guards.
+
+Save/Skip/highlights wait for acknowledgement. Failed saves retain drafts;
+stale edits offer Reload latest instead of overwriting another session. Sharing
+uses an explicit per-saved-answer confirmation Sheet; college audience requires
+approved student membership of owner and reader, and VPs cannot read private or
+shared answers. Connections audience is unavailable. Saving an answer removes
+its earlier shared projection. Logout/account changes/unmount/revocation clear
+drafts/listeners/retry state and invalidate late acknowledgements. Preview stays
+session-only, development explains unavailable cloud saving, and emulator saved
+state restores. No raw answers enter public profiles. See the Stage B contract
+and runnable commands in docs/architecture/DNA_CATALOGUE.md.
+
 ## Expanded DNA draft: Stage A
 
 Canonical content/types/state/screens live in features/dna. Existing Profile

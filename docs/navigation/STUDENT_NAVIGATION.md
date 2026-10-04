@@ -12,7 +12,10 @@ accessibility labels are declared in `apps/mobile/src/navigation/studentRoutes.c
 
 Stage A DNA routes retain their names and Profile ownership, now using the
 28-category draft. `Questions` still hides tabs. Profile shows the web and zero
-to four explicitly chosen highlights; catalogue answers stay in session memory.
+to four explicitly chosen highlights. Preview answers remain session-only;
+Stage B emulator answers/highlights restore from private server-confirmed records,
+with loading/error/Retry controls and per-answer sharing in the existing question
+screen. Development never substitutes preview data for unavailable cloud saving.
 The six-question setup gate is unchanged. See [catalogue contract](../architecture/DNA_CATALOGUE.md).
 
 | Tab | Owned routes |

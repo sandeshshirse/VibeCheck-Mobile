@@ -1,5 +1,21 @@
 # Firebase Functions backend
 
+## Expanded DNA Stage B (local only)
+
+`saveDNAAnswer`, `saveDNAHighlights`, `shareDNAAnswer` and `readSharedDNA` are
+implemented in `src/dna.cjs`. They authorize approved student membership inside
+transactions, validate the shared generated catalogue model, reject stale edits,
+deduplicate retries and keep canonical private records separate from explicitly
+shared answer/highlight projections. VPs cannot read private/shared answers;
+connections audience is rejected. No DNA service/rules are deployed.
+
+Run `npm --prefix apps/mobile run import:dna-catalogue` after changes to the
+canonical content/mobile typed validator. Generated `src/catalogue.v1.json` and
+`src/catalogue-validator.cjs` are checked against their source by catalogue tests.
+Use the fresh demo build/backend/rules/browser runner described in
+[DNA_CATALOGUE.md](../../docs/architecture/DNA_CATALOGUE.md). Dedicated fixtures
+are synthetic and local; no cloud credentials/data/billing are involved.
+
 The college-onboarding callables in `index.js` use Firebase Auth and Firestore through the Admin SDK. The local suite starts Auth, Firestore and Functions under the emulator-only project `demo-vibecheck-local`:
 
 ```powershell

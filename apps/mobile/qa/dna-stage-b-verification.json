@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "project": "demo-vibecheck-local",
+  "scope": "browser/emulator synthetic only; native pending",
+  "checks": [
+    "interrupted answer save/Retry retains draft; confirmed sharing/revocation; browser REST denies other-student/VP private reads and VP shared reads",
+    "answers/skips/four highlights refresh and sign-in restore; account switch isolates unsaved drafts",
+    "malformed saved record fails closed; loading Retry restores server-confirmed answer without stale draft",
+    "concurrent stale edit rejected; reload latest; membership revocation removes student/private answer screens; Axe passed"
+  ],
+  "recordedAt": "2026-10-04T12:36:01.365846+00:00",
+  "exportBundles": [
+    "index-9aa7cb3a61005bc632f92ac012fc1911.js"
+  ]
+}

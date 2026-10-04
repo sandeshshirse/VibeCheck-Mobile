@@ -1,11 +1,18 @@
 import React, { useRef, useState } from "react";
-import { View, Text, TextInput, StyleSheet } from "react-native";
+import {
+  View,
+  Text,
+  TextInput,
+  StyleSheet,
+  ActivityIndicator,
+} from "react-native";
 import { Frame } from "./LabScreens";
 import {
   Action,
   CircleButton,
   PrimaryAction,
   Heading,
+  Sheet,
 } from "../../../shared/components/Primitives";
 import { Icon, Scribble } from "../../../shared/components/Artwork";
 import { DNACard } from "../../../shared/components/DNACard";
@@ -28,8 +35,10 @@ function Note() {
   const session = useCatalogue();
   return (
     <Text style={s.caption}>
-      {session.modeLabel}. Refresh clears drafts. Private account saving and
-      sharing are next steps.
+      {session.modeLabel}.{" "}
+      {session.connected
+        ? "Saved answers and highlights restore after refresh. Unsaved edits stay in this session only."
+        : "Refresh clears drafts. This preview never saves or shares account answers."}
     </Text>
   );
 }
@@ -92,7 +101,9 @@ function Choice({
   );
 }
 export function CatalogueHighlights() {
-  const { highlights } = useCatalogue();
+  const session = useCatalogue();
+  const { highlights } = session;
+  if (session.status !== "ready") return <CatalogueStatus />;
   return (
     <View style={s.wrap}>
       {highlights.length ? (
@@ -112,6 +123,31 @@ export function CatalogueHighlights() {
     </View>
   );
 }
+function CatalogueStatus() {
+  const session = useCatalogue();
+  return (
+    <View style={s.card}>
+      {session.status === "loading" ? (
+        <>
+          <ActivityIndicator color={c.purple} />
+          <Text style={s.body}>Loading private DNA…</Text>
+        </>
+      ) : (
+        <Text accessibilityRole="alert" style={s.error}>
+          {session.error || "DNA is unavailable for this account."}
+        </Text>
+      )}
+      <PrimaryAction label="Retry DNA loading" onPress={session.retry} />
+    </View>
+  );
+}
+function Unavailable({ navigation }: any) {
+  return (
+    <Frame navigation={navigation} title="YOUR PRIVATE DNA">
+      <CatalogueStatus />
+    </Frame>
+  );
+}
 export function CatalogueHomeScreen({ navigation, route }: any) {
   const session = useCatalogue(),
     worlds = useCatalogueWorlds();
@@ -126,6 +162,8 @@ export function CatalogueHomeScreen({ navigation, route }: any) {
         .toLowerCase()
         .includes(query.toLowerCase().trim()),
   );
+  if (session.status !== "ready")
+    return <Unavailable navigation={navigation} />;
   return (
     <Frame
       navigation={navigation}
@@ -193,6 +231,8 @@ export function CatalogueHomeScreen({ navigation, route }: any) {
 export function CatalogueCategoryScreen({ navigation, route }: any) {
   const category = findCategory(route.params?.id || ""),
     session = useCatalogue();
+  if (session.status !== "ready")
+    return <Unavailable navigation={navigation} />;
   if (!category)
     return (
       <Frame navigation={navigation} title="CATEGORY NOT FOUND">
@@ -270,6 +310,8 @@ export function CatalogueCategoryScreen({ navigation, route }: any) {
 export function CatalogueQuestionScreen({ navigation, route }: any) {
   const session = useCatalogue();
   const category = findCategory(route.params?.id || "");
+  if (session.status !== "ready")
+    return <Unavailable navigation={navigation} />;
   if (!category)
     return (
       <Frame navigation={navigation} title="PROMPT UNAVAILABLE">
@@ -313,6 +355,13 @@ function QuestionJourney({
     [limit, setLimit] = useState(8),
     [error, setError] = useState(""),
     [status, setStatus] = useState("");
+  const busyRef = useRef(false);
+  const lastSkip = useRef(false);
+  const [busy, setBusy] = useState(false);
+  const [confirmShare, setConfirmShare] = useState<{
+    audience: "private" | "college";
+    revision: number;
+  } | null>(null);
   const q: Prompt = category.questions[index];
   const move = (to: number) => {
     setIndex(to);
@@ -324,6 +373,7 @@ function QuestionJourney({
     setStatus("");
   };
   const edit = (r: Response) => {
+    if (busyRef.current) return;
     const answer = { ...r, state: "answered" as const };
     setDraft(answer);
     session.editDraft(answer);
@@ -365,18 +415,27 @@ function QuestionJourney({
       otherText: specialChoice === "other" ? draft.otherText : "",
     });
   };
-  const record = (skip: boolean) => {
+  const record = async (skip: boolean) => {
+    if (busyRef.current) return;
+    lastSkip.current = skip;
+    busyRef.current = true;
+    setBusy(true);
+    setStatus(session.connected ? "Saving…" : "Keeping session draft…");
     try {
-      session.keep(
+      const savedRevision = await session.keep(
         skip ? { ...emptyResponse(q.id), state: "skipped" } : draft,
         revision,
       );
-      setRevision(revision + 1);
+      setRevision(savedRevision);
       setError("");
       setStatus(
-        skip
-          ? "Last prompt skipped for this session only."
-          : "Last answer kept for this session only.",
+        session.connected
+          ? skip
+            ? `Saved skip for prompt ${index + 1}.`
+            : `Saved answer for prompt ${index + 1}.`
+          : skip
+            ? "Last prompt skipped for this session only."
+            : "Last answer kept for this session only.",
       );
       if (index + 1 < category.questions.length) {
         const next = index + 1;
@@ -386,9 +445,13 @@ function QuestionJourney({
         setLimit(8);
       } else navigation.replace("Result", { id: category.id });
     } catch (e) {
+      setStatus("Not confirmed. Your draft is still here.");
       setError(
         e instanceof Error ? e.message : "Could not keep this draft. Retry.",
       );
+    } finally {
+      busyRef.current = false;
+      setBusy(false);
     }
   };
   const pool = q.option_pool ? catalogue.option_pools[q.option_pool] : null;
@@ -410,8 +473,9 @@ function QuestionJourney({
       keyboard
       footer={
         <PrimaryAction
-          label={error ? "Retry answer" : "Next prompt"}
-          onPress={() => record(false)}
+          label={busy ? "Saving…" : error ? "Retry answer" : "Next prompt"}
+          disabled={busy}
+          onPress={() => record(error ? lastSkip.current : false)}
         />
       }
     >
@@ -529,7 +593,11 @@ function QuestionJourney({
       <Text role="status" accessibilityLiveRegion="polite" style={s.caption}>
         {status ||
           (session.responses[q.id]
-            ? `${session.responses[q.id].state} for this session only`
+            ? session.connected
+              ? session.responses[q.id].state === "skipped"
+                ? "Saved skip."
+                : "Saved answer."
+              : `${session.responses[q.id].state} for this session only`
             : "Unanswered · nothing kept yet")}
       </Text>
       {error ? (
@@ -537,20 +605,128 @@ function QuestionJourney({
           {error}
         </Text>
       ) : null}
+      {session.connected && session.responses[q.id]?.state === "answered" && (
+        <View style={s.card}>
+          <Text style={s.body}>
+            Saved answer:{" "}
+            {session.visibility[q.id] === "college"
+              ? "shared with approved students in your college"
+              : "private to you"}
+            . Saving an answer resets sharing to private. VPs cannot read it.
+          </Text>
+          <Text style={s.caption}>
+            Connections audience unavailable until a trusted connection service
+            exists. Sharing applies only to the saved answer.
+          </Text>
+          <PrimaryAction
+            disabled={
+              busy ||
+              JSON.stringify(session.responses[q.id]) !== JSON.stringify(draft)
+            }
+            label={
+              session.visibility[q.id] === "college"
+                ? "Make saved answer private"
+                : "Share saved answer with college students"
+            }
+            onPress={() =>
+              setConfirmShare({
+                audience:
+                  session.visibility[q.id] === "college"
+                    ? "private"
+                    : "college",
+                revision: session.revision,
+              })
+            }
+          />
+          <Sheet
+            visible={!!confirmShare}
+            title={
+              confirmShare?.audience === "private"
+                ? "MAKE THIS ANSWER PRIVATE?"
+                : "SHARE THIS SAVED ANSWER?"
+            }
+            onClose={() => {
+              if (!busy) setConfirmShare(null);
+            }}
+          >
+            <Text style={s.body}>
+              {session.visibility[q.id] === "college"
+                ? "Remove it from future college reads. People who already saw it cannot unsee it."
+                : "Approved students in this college can read this answer. Other answers stay private. VPs cannot access it. You can revoke future reads."}
+            </Text>
+            <PrimaryAction
+              label="Cancel sharing change"
+              disabled={busy}
+              onPress={() => setConfirmShare(null)}
+            />
+            <PrimaryAction
+              label={busy ? "Saving sharing choice…" : "Confirm sharing choice"}
+              disabled={busy}
+              onPress={async () => {
+                if (busyRef.current) return;
+                busyRef.current = true;
+                setBusy(true);
+                setStatus("Saving sharing choice…");
+                try {
+                  const savedRevision = await session.share(
+                    q.id,
+                    confirmShare!.audience,
+                    confirmShare!.revision,
+                  );
+                  setRevision(savedRevision);
+                  setError("");
+                  setStatus("Saved sharing choice.");
+                  setConfirmShare(null);
+                } catch (e) {
+                  setStatus("Sharing not confirmed. Retry.");
+                  setError(e instanceof Error ? e.message : "Sharing failed.");
+                } finally {
+                  busyRef.current = false;
+                  setBusy(false);
+                }
+              }}
+            />
+            {error && (
+              <Text accessibilityRole="alert" style={s.error}>
+                {error}
+              </Text>
+            )}
+          </Sheet>
+        </View>
+      )}
+      {error && (
+        <PrimaryAction
+          label="Retry DNA save"
+          disabled={busy}
+          onPress={() => record(lastSkip.current)}
+        />
+      )}
       {error && (
         <PrimaryAction
           label="Reload latest answer"
           onPress={() => {
-            setDraft(session.responses[q.id] || emptyResponse(q.id));
+            const latest = session.responses[q.id] || emptyResponse(q.id);
+            setDraft(latest);
+            session.editDraft(latest);
             setRevision(session.revision);
             setError("");
+            setStatus(
+              session.connected
+                ? "Latest saved answer loaded."
+                : "Latest session answer loaded.",
+            );
           }}
         />
       )}
-      <PrimaryAction label="Skip this prompt" onPress={() => record(true)} />
+      <PrimaryAction
+        label="Skip this prompt"
+        disabled={busy}
+        onPress={() => record(true)}
+      />
       {index > 0 && (
         <PrimaryAction
           label="Previous prompt"
+          disabled={busy}
           onPress={() => move(index - 1)}
         />
       )}
@@ -561,6 +737,8 @@ export function CatalogueResultScreen({ navigation, route }: any) {
   const session = useCatalogue(),
     category = findCategory(route.params?.id || "");
   const p = category ? progress(category, session.responses) : null;
+  if (session.status !== "ready")
+    return <Unavailable navigation={navigation} />;
   return (
     <Frame
       navigation={navigation}
@@ -593,10 +771,19 @@ export function CatalogueResultScreen({ navigation, route }: any) {
 }
 export function CatalogueHighlightsScreen({ navigation }: any) {
   const session = useCatalogue();
+  if (session.status !== "ready")
+    return <Unavailable navigation={navigation} />;
+  return <HighlightsEditor navigation={navigation} />;
+}
+function HighlightsEditor({ navigation }: any) {
+  const session = useCatalogue();
   const [ids, setIds] = useState([...session.highlights]),
     [query, setQuery] = useState(""),
     [error, setError] = useState(""),
     [limit, setLimit] = useState(12);
+  const [revision, setRevision] = useState(session.revision);
+  const [busy, setBusy] = useState(false);
+  const busyRef = useRef(false);
   const available = allTags.filter((t) =>
     `${t.label} ${catalogue.categories.find((c) => c.suggested_interest_tags.some((x) => x.id === t.id))?.title}`
       .toLowerCase()
@@ -620,10 +807,24 @@ export function CatalogueHighlightsScreen({ navigation }: any) {
       keyboard
       footer={
         <PrimaryAction
-          label="Keep session highlights"
-          onPress={() => {
+          label={
+            busy
+              ? "Saving highlights…"
+              : session.connected
+                ? "Save highlights"
+                : "Keep session highlights"
+          }
+          disabled={busy}
+          onPress={async () => {
+            if (busyRef.current) return;
+            busyRef.current = true;
+            setBusy(true);
             try {
-              session.chooseHighlights(ids);
+              const savedRevision = await session.chooseHighlights(
+                ids,
+                revision,
+              );
+              setRevision(savedRevision);
               navigation.goBack();
             } catch (e) {
               setError(
@@ -631,6 +832,9 @@ export function CatalogueHighlightsScreen({ navigation }: any) {
                   ? e.message
                   : "Could not keep highlights. Retry.",
               );
+            } finally {
+              busyRef.current = false;
+              setBusy(false);
             }
           }}
         />
@@ -639,8 +843,9 @@ export function CatalogueHighlightsScreen({ navigation }: any) {
       <Note />
       <Heading>{ids.length} / 4 selected</Heading>
       <Text style={s.caption}>
-        These remain a private session preview. Nothing is published to your
-        public profile.
+        {session.connected
+          ? "These explicit highlights are saved separately for your profile. Raw answers are never added to public profiles."
+          : "These remain a private session preview. Nothing is published to your public profile."}
       </Text>
       <View style={s.wrap}>
         {ids.map((id) => (
@@ -667,6 +872,17 @@ export function CatalogueHighlightsScreen({ navigation }: any) {
           {error}
         </Text>
       ) : null}
+      {error && (
+        <PrimaryAction
+          label="Reload latest highlights"
+          disabled={busy}
+          onPress={() => {
+            setIds([...session.highlights]);
+            setRevision(session.revision);
+            setError("");
+          }}
+        />
+      )}
       {!available.length && (
         <Text role="status" accessibilityLiveRegion="polite" style={s.body}>
           No highlights match. Clear your search to browse.

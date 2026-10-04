@@ -139,6 +139,8 @@ Complete one milestone before broad migration. Every item needs success, invalid
 
 ### Expanded DNA catalogue Stage A — 2026-10-04
 
+- [x] Record user's Stage A browser approval as user-reported verification only; retain native verification as pending
+
 - [x] Import/validate canonical 28-category draft and deterministic mobile mirror: 290 prompts, 280 tags, 23 named pools; use the five actual JSON clusters
 - [x] Connect existing owner DNA/category routes; search/filter, optional prompts, answered/skipped progress, one-prompt Back/Skip/Next and validation/recovery
 - [x] Enforce exactly seven only for answered future.q01; other multi limits are maximums; all prompts skip; validate stable IDs/versions and 400-character plain text
@@ -147,11 +149,24 @@ Complete one milestone before broad migration. Every item needs success, invalid
 - [x] Separate session-only catalogue drafts from persisted intro/profile; scope memory by account/mode/college/auth state; preserve guards, five tabs, SDK, Duel and artwork/motion
 - [x] Typecheck/export (682 modules), catalogue 7/7, navigation 12/12, auth-routing 11/11, config 6/6; browser journey and five Axe scans including 320px/reduced motion; strict design audit zero findings
 - [x] Document Stage A limits/runnable Windows checks; preserve existing cloud configuration/rules, with no deployments/uploads/billing
-- [ ] Stage B: private persistent answers, trusted backend validation/authorization, retry/revision handling, sharing/revocation and connected-account emulator lifecycle tests on demo-vibecheck-local
+- [x] Stage B: private persistent answers, trusted backend validation/authorization, retry/revision handling, sharing/revocation and connected-account emulator lifecycle tests on demo-vibecheck-local
 - [ ] Migrate historical Lab/profile-flow/dna-extra sample-content browser fixtures; review pending named identities before release
 - [ ] Native phone/session persistence, real Google sign-in and cloud onboarding/profile integration verification
 
 Stage A answers/highlights clear on refresh; it is owner UI/content validation, not private backend persistence. The supplied 28-category draft supersedes earlier 24-category scope references. Matching, scoring and expanded VP access remain outside this milestone.
+
+### Expanded DNA Stage B — verified locally, 4 October 2026
+
+- [x] Implement private answer/skip/category progress and explicit 0–4 highlight persistence with trusted ownership/membership/version/ID/limit validation
+- [x] Implement atomic revision checks, bounded idempotency receipts and acknowledgement-only save feedback; keep preview/cloud modes isolated
+- [x] Implement per-answer confirmed college sharing and revocation using separate projections; deny VPs/private cross-user reads; connections audience disabled
+- [x] Confirm reused emulators target demo-vibecheck-local and preserve unrelated data/processes/screenshots
+- [x] Rerun trusted DNA/Firestore tests 4/4, typecheck/export (683 modules), catalogue 7/7, navigation 12/12, auth-routing 11/11, config 6/6 and membership errors 4/4
+- [x] Complete browser persistence after refresh/sign-in, failed answer/skip/highlight saves and Retry, confirmed sharing/revocation, other-student/VP private denial, account switching/concurrent edits, malformed-record recovery and membership revocation; Axe passed
+- [x] Required Stage B checks passed before preparing the local commit
+- [ ] Native phone/session persistence, real Google sign-in and cloud integration verification
+
+Earlier approval-review rejection and preview-export/extra-Back harness failures were not passes. Corrected full runs passed; no rejection was bypassed. Native/cloud integration and connections audience remain pending. See STATUS.md and DNA_CATALOGUE.md for runnable commands, current scope and environment limitations.
 
 ### Student profile and introductory Vibe milestone — 2026-10-04
 
@@ -174,7 +189,8 @@ These two checks are recorded from the user's report, not independently observed
 - [x] Document question sources/scoring, server schema and runnable Windows synthetic demonstration; preserve existing cloud config and processes, no deployments/billing
 - [ ] Verify the profile/test journey and session restoration on a native phone; independently verify real Google sign-in
 - [ ] Deploy reviewed profile/test callables and revised rules only after separate authorization and cloud readiness review
-- [ ] Persist expanded DNA/tags and complete content approval for the supplied 28-category draft (Stage B onward; older 24-category scope superseded)
+- [x] Persist expanded DNA answers/skips and 0-4 highlights locally (Stage B; older 24-category scope superseded)
+- [ ] Complete content release approval for the 28-category draft and pending named identities
 
 - [ ] Discover/search pagination and visibility controls
 - [ ] Requests/connections/block/report; friend rounds

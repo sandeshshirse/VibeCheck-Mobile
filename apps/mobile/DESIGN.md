@@ -36,6 +36,17 @@ components:
 ---
 # VibeCheck Design System
 
+## DNA Stage B persistence controls
+
+Extend the established owner journey with shared inline status/error controls,
+ActivityIndicator and the existing accessible confirmation Sheet. Keep the
+palette, typography, doodles, compact paired cards, web Reveal gestures and
+motion/reduced-motion behavior. Loading/unavailable web labels replace unknown
+answer counts. Saved feedback requires server acknowledgement; local preview
+retains session-only wording. Explicit per-answer college sharing names its
+audience and revocation limits; connections remain unavailable. No visitor,
+matching or VP redesign is introduced. See UX-CONTRACT.md for canonical owners.
+
 ## DNA catalogue owner journey — Stage A, 2026-10-04
 
 Preserve the scrapbook palette, Oswald/Space Grotesk, SVG doodles and shared
