@@ -139,6 +139,14 @@ Complete one milestone before broad migration. Every item needs success, invalid
 
 ### Student profile and introductory Vibe milestone — 2026-10-04
 
+- [x] User-reported manual browser check (2026-10-04, local `demo-vibecheck-local`): created student profile returns after browser refresh
+- [x] User-reported manual browser check (2026-10-04, local `demo-vibecheck-local`): sign-out/sign-in to the same synthetic student account restores the profile and introductory Vibe result
+
+These two checks are recorded from the user's report, not independently observed by Codex; other manual tests are not marked complete by this report. Existing cloud configuration and previously deployed rules are unchanged.
+
+- [ ] Native phone testing, native session persistence and real Google sign-in verification
+- [ ] Cloud onboarding/profile integration
+
 - [x] Record user-reported browser/emulator application/approval, five tabs, refresh and sign-out observations; retain native/Google verification as pending
 - [x] Gate approved students through existing profile creation and six-question intro; loading/error/offline records cannot open student tabs
 - [x] Atomically reserve globally unique lowercase username; persist public display name, bio and preset avatar; keep verification and answers private
