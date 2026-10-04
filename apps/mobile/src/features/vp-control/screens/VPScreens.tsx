@@ -5,6 +5,7 @@ import {
 import React, { useState, useRef, useEffect } from "react";
 import { View, Text, TextInput, Image, Platform, Share } from "react-native";
 import * as ImagePicker from "expo-image-picker";
+import { chooseImage, imageSelectionError } from "../../../shared/browser/imagePicker";
 import { useCommunityDNA } from "../../dna/state/CommunityDNA";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
@@ -816,7 +817,7 @@ export function VPComposeAnnouncementScreen({ navigation, route }: any) {
   }, [saved, navigation]);
   async function pick() {
     try {
-      const result = await ImagePicker.launchImageLibraryAsync({
+      const result = await chooseImage({
         mediaTypes: ["images"],
         quality: 0.65,
         base64: true,
@@ -830,8 +831,8 @@ export function VPComposeAnnouncementScreen({ navigation, route }: any) {
       setMedia(
         `data:image/${image.mimeType === "image/png" ? "png" : image.mimeType === "image/webp" ? "webp" : "jpeg"};base64,${image.base64}`,
       );
-    } catch {
-      setError("Could not open photos. Try again.");
+    } catch (error) {
+      setError(imageSelectionError(error, "Could not open photos. Try again."));
     }
   }
   return (

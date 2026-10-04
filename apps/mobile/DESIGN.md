@@ -186,3 +186,12 @@ The signature is the reference-style school doodle: cream clock tower with gable
 Branding is a separate ten-page save-draft/review/publish flow plus college information. BrandUI owns public BrandMark/BrandSurface, including draft overrides, computed contrast-safe foregrounds and Bold/Soft/Minimal geometry. GroupBrand/Crest delegate to those owners; old admin branding remains only for onboarding and redirects to BrandHome after setup. Light/Dark defaults apply to public community cards, not the entire student app or VP console; the preview can temporarily change mode without publishing it. Arbitrary user colours affect decorative/contrast-adjusted public surfaces; shared action colours stay fixed. The base AdminProvider owns draft and published metadata in one validated record; publishing atomically updates that local record and clears the draft.
 
 GroupScreens owns the canonical managed-group list/detail/create/edit, member roster/add/promote/remove, settings and events. VPGroups and VPGroup are compatibility routes. Search and wrapping filters follow the shared transient local pattern. Campus membership differs explicitly from topic membership. Membership additions require existing approved campus students or restore approved removed fixtures; pending students route to canonical identity review. Creator seat is permanent, cap three VPs, VPs cannot be removed through membership controls. Promotions/removals confirm; moderators apply to campus public activity only. No DM controls or actual backend authority are introduced. Settings/preferences and local event cards are persisted; live enforcement/delivery require backend work.
+
+## Mobile browser preparation
+
+Preserve existing tokens, fonts, artwork and motion. Extend canonical Action/Sheet
+wrapping and 44px touch targets. Web tabs reserve 60px plus safe-area inset;
+native tab height remains platform-owned. Inputs retain at least 16px on web.
+The existing 460px shell scales down to 320px; visual viewport changes resize
+content/sheets and keep focused inputs reachable. Real phone and Safari keyboard
+verification remains pending. No theme or navigation label redesign.

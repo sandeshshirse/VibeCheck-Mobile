@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "mode": "preview",
+  "scope": "installed Chromium touch emulation, not a phone",
+  "checks": [
+    "five tabs, narrow layout, touch target, menu routing, browser Back/Forward, detail refresh and Back",
+    "form input, readable input size, short viewport scrolling and reachable save; not a real OS keyboard test",
+    "direct DNA link, safe ID query, active prompt hides tabs, refresh, owning-tab Back",
+    "browser image choice, unsupported HEIC, corrupt image, synthetic PNG, removal/cancellation; no upload",
+    "Axe, no page errors, no Firebase requests in preview, SPA fallback and missing asset 404"
+  ]
+}

@@ -1,5 +1,14 @@
 # Status at packaging — 2 October 2026
 
+## Mobile browser readiness — verified locally, 4 October 2026
+
+- The existing Expo app now has web-only route linking, direct-detail refresh support through the local SPA preview server, browser Back/Forward integration, and query sanitisation. URLs never restore a UID, membership/approval state, private form data or answers. The existing authentication, membership and profile gates decide which URLs are available.
+- Narrow Chromium touch emulation passed at 320px: five tabs retain their fixed labels/order, each tab target measures at least 44px, forms use 16px web input text, long content scrolls, detail routes preserve owning-tab Back, active DNA questions hide the tab bar, and sheets retain focus/Escape/history-close behavior. Existing doodles, palette, animation and native behavior remain unchanged.
+- Browser image selection now gives clear unsupported-format, oversize, corrupt-file and cancellation states before local preview use. It only accepts browser-preview JPEG/PNG/WebP and never uploads an image or grants approval. Native selection remains the locked Expo ImagePicker path.
+- The membership listener now ignores cache-only snapshots until Firestore confirms the server result. Offline membership loading remains fail-closed and exposes existing retry/sign-out controls instead of treating an unconfirmed cache miss as a missing membership.
+- Passed: fresh preview export (686 modules); typecheck; navigation 12/12; auth routing 11/11; Firebase config 6/6; membership error checks 4/4; catalogue 7/7; URL guard tests 2/2; membership listener tests 2/2; strict UI audit with zero findings. Preview browser checks passed with reduced motion, including Axe. Demo emulator browser checks passed against `demo-vibecheck-local`: signed-out deep-link denial, approved direct Settings/refresh, offline failure/Retry recovery, Back and logout/history guards. The Firebase SDK attempted seven known external connectivity-probe GETs to `www.google.com/images/cleardot.gif`; the test blocked them and did not permit any cloud endpoint.
+- No deployment, cloud data write, billing action, APK build or SDK change occurred. Real phone-browser/Safari testing, native keyboard/session persistence, real Google sign-in, private Storage uploads, notifications, HTTPS hosting configuration and cloud rollout remain pending. See [WEB_READINESS.md](docs/architecture/WEB_READINESS.md).
+
 ## DNA catalogue Stage B - verified locally, 4 October 2026
 
 - Resumed the preserved uncommitted Stage B work from bd97f75. Owner-only DNA records, trusted validated/revisioned answer/skip/highlight saves, controlled per-answer college sharing/revocation and separate highlight projections are implemented locally. Connections audience is disabled. Raw answers never enter public profiles; VPs and other students cannot read canonical private answers. No cloud services/rules/data/configuration or billing changed.

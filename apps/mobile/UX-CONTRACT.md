@@ -199,3 +199,17 @@ Group settings persist category/description/public-post/invite preferences, publ
 
 ## Clubs placeholder
 Source: user requested Clubs Coming soon entry points. Student EntryHome and VP GMGroups open one Clubs route. EntryFrame/VPFrame own layout, EntryLink owns navigation, EntryNote owns informational content, SchoolHero owns artwork. No mutations, signups, roster or club authority are implied. Back returns to the invoking page.
+
+## Mobile browser readiness
+
+App.tsx and shared/browser/useBrowserViewport own the web viewport and minimum
+input typography; StudentNavigation owns the five safe-area tabs and detected
+keyboard hiding. webLinking owns web-only URLs under the existing trusted root
+gate, with only route IDs/indices accepted. Native linking/auth policy remain
+unchanged. Shared Action and Sheet own minimum touch targets, wrapping, focus
+and history-close behavior. shared/browser/imagePicker owns browser file
+validation/cancellation; native selection delegates to the locked Expo picker.
+No selection implies private upload. scripts/serve-web.cjs owns local SPA fallback.
+See docs/architecture/WEB_READINESS.md and tests/web-readiness.cjs,
+tests/web-linking.cjs and tests/web-auth-readiness.cjs. Physical phone keyboard,
+Safari, Google OAuth, private uploads, notifications and hosting remain pending.

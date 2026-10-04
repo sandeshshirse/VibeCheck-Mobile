@@ -6,6 +6,7 @@ import { Choices } from "../../../shared/components/VPUI";
 import React, { useState, useRef, useEffect } from "react";
 import { View, Text, Image, Switch, TextInput, Platform } from "react-native";
 import * as ImagePicker from "expo-image-picker";
+import { chooseImage, imageSelectionError } from "../../../shared/browser/imagePicker";
 import { usePreventRemove } from "@react-navigation/native";
 import {
   AdminFrame,
@@ -182,7 +183,7 @@ export function AdminIDScreen({ navigation }: any) {
         setError("Use the gallery upload in this browser.");
         return;
       }
-      const permission = camera
+      const permission = Platform.OS === "web" ? { granted: true } : camera
         ? await ImagePicker.requestCameraPermissionsAsync()
         : await ImagePicker.requestMediaLibraryPermissionsAsync();
       if (!permission.granted) {
@@ -196,7 +197,7 @@ export function AdminIDScreen({ navigation }: any) {
             mediaTypes: ["images"],
             quality: 0.6,
           })
-        : await ImagePicker.launchImageLibraryAsync({
+        : await chooseImage({
             mediaTypes: ["images"],
             quality: 0.6,
           });
@@ -204,8 +205,8 @@ export function AdminIDScreen({ navigation }: any) {
         e.setDraft((d) => ({ ...d, photo: r.assets[0].uri }));
         setError("");
       }
-    } catch {
-      setError("Could not open photos. Try the gallery or sample ID.");
+    } catch (error) {
+      setError(imageSelectionError(error, "Could not open photos. Try the gallery or sample ID."));
     }
   };
   return (
@@ -546,7 +547,7 @@ function AdminSetupBranding({ navigation }: any) {
   const guard = useDirtyGuard(navigation, dirty && !saved);
   async function pick() {
     try {
-      const r = await ImagePicker.launchImageLibraryAsync({
+      const r = await chooseImage({
         mediaTypes: ["images"],
         quality: 0.65,
         base64: true,
@@ -567,8 +568,8 @@ function AdminSetupBranding({ navigation }: any) {
             : "jpeg";
       setLogo(`data:image/${mime};base64,${v.base64}`);
       setError("");
-    } catch {
-      setError("Could not open your photos. Try again.");
+    } catch (error) {
+      setError(imageSelectionError(error, "Could not open your photos. Try again."));
     }
   }
   return (

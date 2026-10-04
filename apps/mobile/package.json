@@ -45,7 +45,10 @@
     "preview:vp": "node tests/vp-preview.cjs",
     "test:branding": "node tests/branding.cjs",
     "preview:branding": "node tests/branding-preview.cjs",
-    "test:clubs": "node tests/clubs.cjs"
+    "test:clubs": "node tests/clubs.cjs",
+    "preview:web": "node scripts/serve-web.cjs",
+    "test:web-readiness": "node tests/web-readiness.cjs",
+    "test:web-auth-readiness": "node tests/web-auth-readiness-runner.cjs"
   },
   "dependencies": {
     "@expo-google-fonts/oswald": "^0.4.2",

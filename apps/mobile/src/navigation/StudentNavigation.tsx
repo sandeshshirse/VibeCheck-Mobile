@@ -1,4 +1,5 @@
 import React from "react";
+import { Platform } from "react-native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { getFocusedRouteNameFromRoute } from "@react-navigation/native";
@@ -86,6 +87,9 @@ import {
   PreviewWelcomeScreen,
 } from "../features/settings/screens/SettingsScreens";
 import { STUDENT_TABS, HIDDEN_TAB_BAR_ROUTES } from "./studentRoutes.cjs";
+
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useBrowserKeyboard } from "../shared/browser/useBrowserViewport";
 
 const Tabs = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -256,6 +260,8 @@ const tabScreens = {
 } as const;
 
 export function StudentNavigation() {
+  const inset = useSafeAreaInsets();
+  const browserKeyboard = useBrowserKeyboard();
   const { reduced } = useLab();
   return (
     <Tabs.Navigator
@@ -276,11 +282,17 @@ export function StudentNavigation() {
           tabBarHideOnKeyboard: true,
           tabBarStyle: [
             styles.tabBar,
-            HIDDEN_TAB_BAR_ROUTES.has(focusedRoute) && styles.hidden,
+            {
+              paddingBottom: Math.max(4, inset.bottom),
+              ...(Platform.OS === "web" ? { height: 60 + inset.bottom } : {}),
+            },
+            (browserKeyboard || HIDDEN_TAB_BAR_ROUTES.has(focusedRoute)) &&
+              styles.hidden,
           ],
           tabBarActiveTintColor: c.ink,
           tabBarInactiveTintColor: c.muted,
           tabBarLabelStyle: styles.tabLabel,
+          tabBarItemStyle: { minHeight: 44 },
           tabBarIcon: ({ color, size, focused }) => {
             const item = STUDENT_TABS.find((x) => x.name === route.name);
             return item ? (

@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "project": "demo-vibecheck-local",
+  "blockedConnectivityProbes": 7,
+  "scope": "browser/emulator only; existing synthetic fixtures; no backend fixture changes",
+  "checks": [
+    "signed-out direct links/preview denied",
+    "approved session direct Settings and refresh, owning-tab Back and tab browser Back",
+    "offline reload fails closed and Retry recovers",
+    "logout and browser history cannot reopen student tabs"
+  ]
+}

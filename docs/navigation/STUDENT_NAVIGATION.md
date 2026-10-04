@@ -87,3 +87,13 @@ build. Tribes remains a local preview as documented by its feature owner.
   registration/ownership, contextual parameters, menu destinations, Back
   behavior, hidden-bar routes, duplicate-entry cleanup, and separation of
   onboarding/VP routes.
+
+## Web browser URLs
+
+The web-only linking adapter maps the existing stacks to /student/home,
+/student/discover, /student/tribes, /student/chats and /student/profile. Details
+retain ownership and a root for Back on direct entry. Browser history and
+refresh are supported with a SPA fallback server. URLs cannot select account,
+approval or private drafts; the trusted root gate restricts available routes.
+Native linking is unchanged. See ../architecture/WEB_READINESS.md for Windows
+preview commands and pending real phone/release work.

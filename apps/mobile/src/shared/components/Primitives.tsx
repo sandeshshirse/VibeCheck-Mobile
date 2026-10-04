@@ -63,6 +63,7 @@ export function Action({
         onPressIn={() => animate(0.97)}
         onPressOut={() => animate(1)}
         style={({ pressed, hovered }: any) => [
+          { minHeight: 44 },
           style,
           stretch && { flex: 1 },
           { opacity: disabled ? 0.4 : pressed ? 0.8 : 1 },
@@ -198,9 +199,11 @@ export function Sheet({
       }
     };
     document.addEventListener("keydown", key, true);
+    window.addEventListener("popstate", onClose);
     return () => {
       clearTimeout(timer);
       document.removeEventListener("keydown", key, true);
+      window.removeEventListener("popstate", onClose);
       restoreTimer.current = setTimeout(
         () => {
           if (before?.isConnected) before.focus();
@@ -269,7 +272,7 @@ const s = StyleSheet.create({
     alignItems: "center",
     gap: 12,
   },
-  buttonText: { fontFamily: f.bold, fontSize: 15, color: c.ink },
+  buttonText: { fontFamily: f.bold, fontSize: 15, color: c.ink, flexShrink: 1 },
   headingRow: {
     flexDirection: "row",
     alignItems: "center",
@@ -280,6 +283,7 @@ const s = StyleSheet.create({
   heading: {
     fontFamily: f.display,
     fontSize: 21,
+    flexShrink: 1,
     color: c.ink,
     letterSpacing: 0.4,
   },
@@ -309,6 +313,11 @@ const s = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: c.line,
   },
-  sheetTitle: { fontFamily: f.display, fontSize: 28, color: c.ink },
+  sheetTitle: {
+    fontFamily: f.display,
+    fontSize: 28,
+    color: c.ink,
+    flexShrink: 1,
+  },
   sheetContent: { padding: 22, paddingBottom: 40, gap: 18 },
 });

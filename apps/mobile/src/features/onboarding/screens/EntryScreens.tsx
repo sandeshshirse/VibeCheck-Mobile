@@ -12,6 +12,7 @@ import {
 import { useIsFocused } from "@react-navigation/native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as ImagePicker from "expo-image-picker";
+import { chooseImage, imageSelectionError } from "../../../shared/browser/imagePicker";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { colors as c, fonts as f } from "../../../shared/theme/tokens";
 import { useLab } from "../../dna/state/LabState";
@@ -906,7 +907,7 @@ export function EntryIDScreen({ navigation }: any) {
             mediaTypes: ["images"],
             quality: 0.65,
           })
-        : ImagePicker.launchImageLibraryAsync({
+        : chooseImage({
             mediaTypes: ["images"],
             quality: 0.65,
           }));
@@ -930,9 +931,9 @@ export function EntryIDScreen({ navigation }: any) {
         return;
       }
       setDraft((x) => ({ ...x, photo: a.uri }));
-    } catch {
+    } catch (error) {
       setError(
-        "Could not open the image picker. Try choosing a sample ID instead.",
+        imageSelectionError(error, "Could not open the image picker. Try choosing a sample ID instead."),
       );
     } finally {
       setPicking(false);
@@ -1392,7 +1393,7 @@ export function EntryAvatarScreen({ navigation }: any) {
     [error, setError] = useState("");
   const choosePhoto = async () => {
     try {
-      const r = await ImagePicker.launchImageLibraryAsync({
+      const r = await chooseImage({
         mediaTypes: ["images"],
         quality: 0.65,
       });
@@ -1403,8 +1404,8 @@ export function EntryAvatarScreen({ navigation }: any) {
         return;
       }
       setDraft((x) => ({ ...x, publicPhoto: a.uri }));
-    } catch {
-      setError("Could not select a photo. You can choose an avatar instead.");
+    } catch (error) {
+      setError(imageSelectionError(error, "Could not select a photo. You can choose an avatar instead."));
     }
   };
   return (

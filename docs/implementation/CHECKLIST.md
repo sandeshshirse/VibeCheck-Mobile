@@ -168,6 +168,16 @@ Stage A answers/highlights clear on refresh; it is owner UI/content validation, 
 
 Earlier approval-review rejection and preview-export/extra-Back harness failures were not passes. Corrected full runs passed; no rejection was bypassed. Native/cloud integration and connections audience remain pending. See STATUS.md and DNA_CATALOGUE.md for runnable commands, current scope and environment limitations.
 
+### Mobile browser readiness — 2026-10-04
+
+- [x] Add web-only guarded linking, direct detail refresh, browser Back/Forward and a local SPA fallback preview server; keep native linking unchanged
+- [x] Preserve fixed five tabs while meeting 44px browser touch targets, narrow scrolling, web input sizing, sheet focus/history close and browser keyboard viewport handling
+- [x] Add browser image selection validation/cancellation/error states without creating uploads or changing native ImagePicker behavior
+- [x] Prevent cache-only membership snapshots from being treated as missing membership; fail closed with existing Retry/Sign out
+- [x] Run fresh preview/emulator exports, typecheck, navigation (12), auth-routing (11), config (6), membership errors (4), catalogue (7), URL guards (2), membership listener (2), strict UI audit, preview/Axe and demo-emulator browser checks
+- [ ] Verify Android Chrome and iPhone Safari on actual phones, including keyboard, browser chrome, safe area, rotation, larger text and picker cancellation
+- [ ] Verify real Google sign-in, native session persistence, private Storage uploads, notifications and production hosting separately
+
 ### Student profile and introductory Vibe milestone — 2026-10-04
 
 - [x] User-reported manual browser check (2026-10-04, local `demo-vibecheck-local`): created student profile returns after browser refresh

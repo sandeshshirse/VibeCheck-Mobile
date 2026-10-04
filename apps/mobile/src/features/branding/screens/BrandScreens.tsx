@@ -2,6 +2,7 @@ import React, { useState, useRef } from "react";
 import { navigateStudentRoute } from "../../../navigation/studentRoutes.cjs";
 import { View, Text, TextInput } from "react-native";
 import * as ImagePicker from "expo-image-picker";
+import { chooseImage, imageSelectionError } from "../../../shared/browser/imagePicker";
 import { VPFrame, Choices } from "../../../shared/components/VPUI";
 import {
   EntryField,
@@ -120,7 +121,7 @@ export function BrandLogoScreen({ navigation }: any) {
   const x = useBrandStep(navigation, "BrandColors");
   async function pick() {
     try {
-      const r = await ImagePicker.launchImageLibraryAsync({
+      const r = await chooseImage({
         mediaTypes: ["images"],
         base64: true,
         quality: 0.65,
@@ -141,8 +142,8 @@ export function BrandLogoScreen({ navigation }: any) {
         logo: `data:${a.mimeType || "image/jpeg"};base64,${a.base64}`,
       });
       x.setError("");
-    } catch {
-      x.setError("Could not open your photos. Try again.");
+    } catch (error) {
+      x.setError(imageSelectionError(error, "Could not open your photos. Try again."));
     }
   }
   return (
