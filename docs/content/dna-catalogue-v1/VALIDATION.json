@@ -1,0 +1,29 @@
+{
+  "result": "passed",
+  "scope": "content integrity only, not runtime/backend testing",
+  "statistics": {
+    "categories": 28,
+    "questions": 290,
+    "structured": 204,
+    "written": 86,
+    "structured_percent": 70.3,
+    "written_percent": 29.7,
+    "suggested_interest_tags": 280,
+    "name_pools": 23
+  },
+  "checks": [
+    "28 categories",
+    "290 unique question IDs",
+    "15 questions in Love and Friendship, 10 elsewhere",
+    "280 category interest tags",
+    "204 structured / 86 written",
+    "all referenced pools exist",
+    "selection limits within bounds",
+    "only future.q01 exact seven of ten",
+    "no automated scoring mappings",
+    "category, question, option and tag IDs globally unique",
+    "all category descriptions present",
+    "all questions skippable and private by default"
+  ],
+  "named_options": 263
+}

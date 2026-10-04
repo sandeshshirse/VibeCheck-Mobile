@@ -36,6 +36,19 @@ components:
 ---
 # VibeCheck Design System
 
+## DNA catalogue owner journey — Stage A, 2026-10-04
+
+Preserve the scrapbook palette, Oswald/Space Grotesk, SVG doodles and shared
+Frame/Action/DNACard motion. Profile retains its Duel card and equal-height
+DNA/Explore Tags row with shared 16px spacing. Its web groups the 28 draft
+categories into the five supplied clusters; labels reveal by gesture or accessible
+Reveal. Show answered coverage rather than invented trait percentages. Profiles
+display zero to four explicitly chosen highlights, with no automatic answer dump.
+Category/name/tag search uses bounded readable lists, wrapping choices and clear
+empty states. One optional prompt per page retains Back/Skip/Next and error recovery;
+active prompts hide the shared tab bar. Session-only status and refresh clearing
+must remain visible until Stage B provides private trusted persistence/sharing.
+
 ## Overview
 
 Current local backend milestone: in explicit emulator mode the existing profile/avatar and six-question screens persist authenticated student setup. Profile shows the chosen public identity and a separate private introductory summary, while other social/DNA content remains labelled preview/pending. Setup has no student tabs until server-confirmed completion; loading/offline/denied errors offer Retry and Sign out. Theme, controls, doodles and motion below remain unchanged. Development cloud setup services and native verification remain pending.

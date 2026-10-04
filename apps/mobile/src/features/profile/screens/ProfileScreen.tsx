@@ -11,7 +11,12 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { colors as c, fonts as f, radius, spacing } from "../../../shared/theme/tokens";
+import {
+  colors as c,
+  fonts as f,
+  radius,
+  spacing,
+} from "../../../shared/theme/tokens";
 import {
   Avatar,
   Icon,
@@ -41,13 +46,24 @@ import { useFocusEffect, useIsFocused } from "@react-navigation/native";
 import { useConnections } from "../../connections/state/Connections";
 import { useTribes } from "../../tribes/state/Tribes";
 import { useFirebaseSession } from "../../../services/firebase/FirebaseSession";
-import { useStudentSetup, saveStudentProfile } from "../../../services/firebase/studentSetupService";
+import {
+  useStudentSetup,
+  saveStudentProfile,
+} from "../../../services/firebase/studentSetupService";
 import { toStudentProfile } from "../../../shared/hooks/useProfileSnapshot";
+import { DNACard } from "../../../shared/components/DNACard";
+import {
+  useCatalogue,
+  useCatalogueWorlds,
+} from "../../dna/state/CatalogueState";
+import { CatalogueHighlights } from "../../dna/screens/CatalogueScreens";
 const STORAGE = "vibecheck.profile-preview.v1";
 type Panel = "edit" | "tags" | "dna" | "menu" | null;
 export function ProfileScreen({ navigation, route }: any) {
   const auth = useFirebaseSession();
   const setup = useStudentSetup();
+  const catalogueWorlds = useCatalogueWorlds();
+  const { highlights } = useCatalogue();
   const connected = auth.mode !== "preview";
   const inset = useSafeAreaInsets();
   const focused = useIsFocused();
@@ -72,7 +88,10 @@ export function ProfileScreen({ navigation, route }: any) {
   useFocusEffect(
     useCallback(() => {
       if (connected) {
-        if (setup.record) { setProfile(toStudentProfile(setup.record.profile)); setReady(true); }
+        if (setup.record) {
+          setProfile(toStudentProfile(setup.record.profile));
+          setReady(true);
+        }
         return;
       }
       let alive = true;
@@ -157,7 +176,12 @@ export function ProfileScreen({ navigation, route }: any) {
   }, [ready, route.params?.editProfile]);
   const save = async () => {
     if (savePending.current) return;
-    if (connected && panel === 'tags') { setError('Expanded interests remain preview-only; they are not saved to your account in this milestone.'); return; }
+    if (connected && panel === "tags") {
+      setError(
+        "Expanded interests remain preview-only; they are not saved to your account in this milestone.",
+      );
+      return;
+    }
     const invalid = validateProfile(draft);
     if (invalid) {
       setError(invalid);
@@ -175,14 +199,28 @@ export function ProfileScreen({ navigation, route }: any) {
     };
     try {
       if (connected) {
-        if (!setup.record || !auth.membership?.collegeId) throw new Error('Your server profile is not available. Retry.');
-        await saveStudentProfile(auth.membership.collegeId, { ...setup.record.profile, displayName: cleaned.name, bio: cleaned.bio, avatar: cleaned.avatar });
+        if (!setup.record || !auth.membership?.collegeId)
+          throw new Error("Your server profile is not available. Retry.");
+        await saveStudentProfile(auth.membership.collegeId, {
+          ...setup.record.profile,
+          displayName: cleaned.name,
+          bio: cleaned.bio,
+          avatar: cleaned.avatar,
+        });
       } else await AsyncStorage.setItem(STORAGE, JSON.stringify(cleaned));
       setProfile(cleaned);
       close();
-      setNotice(connected ? "Your public profile is saved by the local backend." : "Your profile preview is saved on this device.");
+      setNotice(
+        connected
+          ? "Your public profile is saved by the local backend."
+          : "Your profile preview is saved on this device.",
+      );
     } catch (e) {
-      setError(connected && e instanceof Error ? e.message : "Could not save on this device. Your edits are still here—try again.");
+      setError(
+        connected && e instanceof Error
+          ? e.message
+          : "Could not save on this device. Your edits are still here—try again.",
+      );
     } finally {
       savePending.current = false;
       setSaving(false);
@@ -368,20 +406,22 @@ export function ProfileScreen({ navigation, route }: any) {
                 >
                   <Text style={s.editText}>View full →</Text>
                 </Action>
-                <View style={s.traits}>
-                  {[
-                    ["spark", "Creative", c.lavender],
-                    ["heart", "Empathetic", c.mint],
-                    ["bolt", "Ambitious", c.yellow],
-                  ].map(([icon, label, color]) => (
-                    <View key={label} style={s.trait}>
-                      <View style={[s.traitIcon, { backgroundColor: color }]}>
-                        <Icon name={icon as IconName} size={27} />
-                      </View>
-                      <Text style={s.traitText}>{label}</Text>
-                    </View>
-                  ))}
-                </View>
+                <DNACard
+                  size={220}
+                  worlds={catalogueWorlds}
+                  onSelect={(cluster) =>
+                    navigation.navigate("Categories", { cluster })
+                  }
+                  seed={profile.avatar}
+                />
+                <CatalogueHighlights />
+                <Action
+                  label="Choose DNA highlights"
+                  onPress={() => navigation.navigate("ExploreTags")}
+                  style={{ minHeight: 44, justifyContent: "center" }}
+                >
+                  <Text style={s.editText}>Choose up to four highlights →</Text>
+                </Action>
               </View>
               <View style={s.cardRow}>
                 <View style={s.cardColumn}>
@@ -399,9 +439,7 @@ export function ProfileScreen({ navigation, route }: any) {
                       <Icon name="arrow" size={20} />
                     </View>
                     <Text style={s.cardTitle}>MY VIBE DNA</Text>
-                    <Text style={s.cardCopy}>
-                      The bits that make you, you.
-                    </Text>
+                    <Text style={s.cardCopy}>The bits that make you, you.</Text>
                     <Scribble />
                   </Action>
                 </View>
@@ -421,7 +459,7 @@ export function ProfileScreen({ navigation, route }: any) {
                       Find your people. Start with your things.
                     </Text>
                     <Text style={s.cardFooter}>
-                      {profile.tags.length} tags · make it yours
+                      {highlights.length}/4 highlights · make it yours
                     </Text>
                   </Action>
                 </View>
@@ -431,37 +469,28 @@ export function ProfileScreen({ navigation, route }: any) {
                   <Text style={s.duelTitle}>VIBE DUEL</Text>
                   <Text style={s.duelDescription}>
                     Check your compatibility with a mutual friend, or explore
-                    Same Wavelength and Know Your Friend modes in one playful duel.
+                    Same Wavelength and Know Your Friend modes in one playful
+                    duel.
                   </Text>
                 </View>
                 <PrimaryAction
                   label="Explore Vibe Duel"
-                  onPress={() =>
-                    navigateStudentRoute(navigation, "DuelStart")
-                  }
+                  onPress={() => navigateStudentRoute(navigation, "DuelStart")}
                 />
               </View>
               <View style={s.section}>
-                <Heading aside="Tap to remix">CURRENT OBSESSIONS</Heading>
-                <View style={s.tags}>
-                  {profile.tags.length ? (
-                    profile.tags.map((tag) => (
-                      <Action
-                        key={tag}
-                        label={`Edit interest ${tag}`}
-                        onPress={() => open("tags")}
-                        style={s.tag}
-                      >
-                        <Text style={s.tagText}>{tag}</Text>
-                        <Icon name="spark" size={13} />
-                      </Action>
-                    ))
-                  ) : (
-                    <Text style={s.copy}>
-                      No tags yet. Add the things you love.
-                    </Text>
-                  )}
-                </View>
+                <Heading aside="Your choice">CURRENT OBSESSIONS</Heading>
+                <Text style={s.copy}>
+                  Choose up to four highlights in Explore Tags. Your answers
+                  never appear here automatically.
+                </Text>
+                <Action
+                  label="Choose my interest highlights"
+                  onPress={() => navigation.navigate("ExploreTags")}
+                  style={s.tag}
+                >
+                  <Text style={s.tagText}>Choose highlights →</Text>
+                </Action>
               </View>
               <View style={s.roundCard}>
                 <View style={s.roundArt}>
@@ -477,12 +506,21 @@ export function ProfileScreen({ navigation, route }: any) {
                   </Text>
                 </View>
               </View>
-              <Text style={s.demo}>{connected ? "LOCAL BACKEND PROFILE · SOCIAL FEATURES REMAIN PREVIEW" : "PROFILE DESIGN PREVIEW · SAMPLE DATA"}</Text>
-              {connected && setup.record?.summary && <View style={s.notice}>
-                <Text style={s.roundTitle}>YOUR INTRODUCTORY VIBE</Text>
-                <Text style={s.copy}>{setup.record.summary.text}</Text>
-                <Text style={s.demo}>intro-v1 · six choices · private summary · full DNA assessment pending</Text>
-              </View>}
+              <Text style={s.demo}>
+                {connected
+                  ? "LOCAL BACKEND PROFILE · SOCIAL FEATURES REMAIN PREVIEW"
+                  : "PROFILE DESIGN PREVIEW · SAMPLE DATA"}
+              </Text>
+              {connected && setup.record?.summary && (
+                <View style={s.notice}>
+                  <Text style={s.roundTitle}>YOUR INTRODUCTORY VIBE</Text>
+                  <Text style={s.copy}>{setup.record.summary.text}</Text>
+                  <Text style={s.demo}>
+                    intro-v1 · six choices · private summary · full DNA
+                    assessment pending
+                  </Text>
+                </View>
+              )}
               {notice !== "" && (
                 <View style={s.notice}>
                   <Text
@@ -843,7 +881,12 @@ const s = StyleSheet.create({
     alignItems: "center",
     marginBottom: 4,
   },
-  cardTitle: { fontFamily: f.display, fontSize: 20, color: c.ink, flexShrink: 1 },
+  cardTitle: {
+    fontFamily: f.display,
+    fontSize: 20,
+    color: c.ink,
+    flexShrink: 1,
+  },
   cardCopy: { fontFamily: f.body, fontSize: 12, lineHeight: 18, color: c.ink },
   cardFooter: {
     fontFamily: f.medium,

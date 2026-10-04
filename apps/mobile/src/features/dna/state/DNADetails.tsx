@@ -6,6 +6,7 @@ import React, {
   useState,
 } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { CatalogueProvider } from "./CatalogueState";
 export const qualities = [
   "Creativity",
   "Empathy",
@@ -85,7 +86,7 @@ export function DNADetailsProvider({
   }
   return (
     <Context.Provider value={{ ...data, ready, notice, save }}>
-      {children}
+      <CatalogueProvider>{children}</CatalogueProvider>
     </Context.Provider>
   );
 }

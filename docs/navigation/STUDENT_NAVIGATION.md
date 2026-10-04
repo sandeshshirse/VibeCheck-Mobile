@@ -10,6 +10,11 @@ accessibility labels are declared in `apps/mobile/src/navigation/studentRoutes.c
 
 ## Route ownership
 
+Stage A DNA routes retain their names and Profile ownership, now using the
+28-category draft. `Questions` still hides tabs. Profile shows the web and zero
+to four explicitly chosen highlights; catalogue answers stay in session memory.
+The six-question setup gate is unchanged. See [catalogue contract](../architecture/DNA_CATALOGUE.md).
+
 | Tab | Owned routes |
 |---|---|
 | Home | College feed, `HomeAnnouncement`, `Clubs` (Coming soon), `AdminMemberPreview` (local bulletin preview) |

@@ -18,6 +18,8 @@ import {
 } from "../../../shared/components/Primitives";
 import { Avatar, Icon } from "../../../shared/components/Artwork";
 import { DNACard } from "../../../shared/components/DNACard";
+import { useCatalogueWorlds } from "../../dna/state/CatalogueState";
+import { CatalogueHighlights } from "../../dna/screens/CatalogueScreens";
 import { TribeEntrance } from "../../../shared/components/TribeArtwork";
 import {
   useProfileSnapshot,
@@ -36,6 +38,7 @@ function ProfileDNA({
 }) {
   const { profile, ready, error } = useProfileSnapshot(),
     { data } = useLab();
+  const worlds = useCatalogueWorlds();
   return (
     <Frame
       navigation={navigation}
@@ -85,13 +88,7 @@ function ProfileDNA({
             <View style={s.card}>
               <Heading>My story</Heading>
               <Text style={s.body}>{profile.bio}</Text>
-              <View style={s.wrap}>
-                {profile.tags.map((t) => (
-                  <View key={t} style={s.pill}>
-                    <Text style={s.small}>{t}</Text>
-                  </View>
-                ))}
-              </View>
+              <CatalogueHighlights />
             </View>
           )}
           <View style={[s.card, { backgroundColor: c.lavender }]}>
@@ -102,19 +99,16 @@ function ProfileDNA({
               owner="my"
               size={280}
               seed={profile.avatar}
-              worlds={categories.map((cat) => ({
-                id: cat.id,
-                title: cat.title,
-                color: cat.color,
-                ...(data[cat.id] ? { level: data[cat.id].level } : {}),
-              }))}
+              worlds={worlds}
               onSelect={
                 peek
                   ? undefined
-                  : (world) => navigation.navigate("Category", { id: world })
+                  : (world) =>
+                      navigation.navigate("Categories", { cluster: world })
               }
             />
           </View>
+          {!peek && <CatalogueHighlights />}
           <View style={[s.card, { backgroundColor: c.mint }]}>
             <View style={s.row}>
               <Icon name="dna" size={32} />
@@ -145,8 +139,9 @@ function ProfileDNA({
             </>
           )}
           <Text style={s.caption}>
-            Device-only preview. No public card or sharing link has been
-            created.
+            Session-only catalogue draft. Refresh clears answers and highlights.
+            No raw answers or highlights are published; private persistence and
+            sharing are pending.
           </Text>
         </>
       )}

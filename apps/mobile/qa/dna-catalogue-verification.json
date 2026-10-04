@@ -1,0 +1,12 @@
+{
+  "scope": "Stage A browser preview, not backend/private persistence or native verification",
+  "passed": true,
+  "checks": [
+    "axe:profile",
+    "axe:future-validation",
+    "axe:named-other",
+    "axe:narrow-profile",
+    "axe:narrow-written",
+    "profile/web navigation, exact-seven/error/retry, skip/resume/back, searchable names/exclusive/Other, written length, session-only offline/reload, explicit four highlights, no raw profile answers or remote writes"
+  ]
+}

@@ -44,24 +44,24 @@ import {
 import { ProfileScreen } from "../features/profile/screens/ProfileScreen";
 import {
   ProfileDNAScreen,
-  ExploreTagsScreen,
   VibePeekScreen,
 } from "../features/profile/screens/ProfileFlowScreens";
 import {
-  DNAOverviewScreen,
   EditDNAScreen,
-  DNACategoryViewScreen,
   DNARingsScreen,
-  DNAMiniScreen,
 } from "../features/dna/screens/DNAExtraScreens";
 import {
-  LabScreen,
-  CategoriesScreen,
-  CategoryScreen,
-  WebScreen,
-  QuestionsScreen,
-  ResultScreen,
-} from "../features/dna/screens/LabScreens";
+  CatalogueHomeScreen as LabScreen,
+  CatalogueHomeScreen as CategoriesScreen,
+  CatalogueHomeScreen as WebScreen,
+  CatalogueHomeScreen as DNAOverviewScreen,
+  CatalogueHomeScreen as DNACategoryViewScreen,
+  CatalogueCategoryScreen as CategoryScreen,
+  CatalogueQuestionScreen as QuestionsScreen,
+  CatalogueResultScreen as ResultScreen,
+  CatalogueHighlightsScreen as ExploreTagsScreen,
+} from "../features/dna/screens/CatalogueScreens";
+const DNAMiniScreen = ProfileDNAScreen;
 import {
   SettingsHomeScreen,
   SettingsPrivacyScreen,
@@ -234,7 +234,10 @@ function ProfileStack() {
         component={SettingsPermissionsScreen}
       />
       <Stack.Screen name="SettingsSupport" component={SettingsSupportScreen} />
-      <Stack.Screen name="SettingsFeedback" component={SettingsFeedbackScreen} />
+      <Stack.Screen
+        name="SettingsFeedback"
+        component={SettingsFeedbackScreen}
+      />
       <Stack.Screen name="SettingsInfo" component={SettingsInfoScreen} />
       <Stack.Screen name="SettingsAbout" component={SettingsAboutScreen} />
       <Stack.Screen name="SettingsDanger" component={SettingsDangerScreen} />
@@ -259,13 +262,14 @@ export function StudentNavigation() {
       initialRouteName="HomeTab"
       backBehavior="history"
       screenOptions={({ route }) => {
-        const rootRoute = {
-          HomeTab: "Home",
-          DiscoverTab: "Discover",
-          TribesTab: "Tribes",
-          ChatsTab: "Chats",
-          ProfileTab: "Profile",
-        }[route.name] || "";
+        const rootRoute =
+          {
+            HomeTab: "Home",
+            DiscoverTab: "Discover",
+            TribesTab: "Tribes",
+            ChatsTab: "Chats",
+            ProfileTab: "Profile",
+          }[route.name] || "";
         const focusedRoute = getFocusedRouteNameFromRoute(route) || rootRoute;
         return {
           headerShown: false,

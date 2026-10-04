@@ -18,6 +18,7 @@ export type DNAWorld = {
   title: string;
   color: string;
   level?: number;
+  progressLabel?: string;
 };
 const point = (r: number, a: number) => [
   160 + Math.cos(a) * r,
@@ -253,9 +254,10 @@ export function DNACard({
               >
                 <Text style={s.name}>{world.title}</Text>
                 <Text style={s.level}>
-                  {world.level === undefined
-                    ? "Explore →"
-                    : ["Just curious", "Into it", "My thing"][world.level]}
+                  {world.progressLabel ??
+                    (world.level === undefined
+                      ? "Explore →"
+                      : ["Just curious", "Into it", "My thing"][world.level])}
                 </Text>
               </Action>
             ) : (
@@ -265,9 +267,10 @@ export function DNACard({
               >
                 <Text style={s.name}>{world.title}</Text>
                 <Text style={s.level}>
-                  {world.level === undefined
-                    ? "Interest"
-                    : ["Just curious", "Into it", "My thing"][world.level]}
+                  {world.progressLabel ??
+                    (world.level === undefined
+                      ? "Interest"
+                      : ["Just curious", "Into it", "My thing"][world.level])}
                 </Text>
               </View>
             ),

@@ -137,6 +137,22 @@ Complete one milestone before broad migration. Every item needs success, invalid
 
 ## 3 — Identity and social features
 
+### Expanded DNA catalogue Stage A — 2026-10-04
+
+- [x] Import/validate canonical 28-category draft and deterministic mobile mirror: 290 prompts, 280 tags, 23 named pools; use the five actual JSON clusters
+- [x] Connect existing owner DNA/category routes; search/filter, optional prompts, answered/skipped progress, one-prompt Back/Skip/Next and validation/recovery
+- [x] Enforce exactly seven only for answered future.q01; other multi limits are maximums; all prompts skip; validate stable IDs/versions and 400-character plain text
+- [x] Search named labels/aliases with bounded lists; separate Other text; exclusive None/Prefer not to say
+- [x] Profile navigation web with hidden labels/accessible Reveal and zero to four explicitly selected highlights; no raw-answer publication or invented scores
+- [x] Separate session-only catalogue drafts from persisted intro/profile; scope memory by account/mode/college/auth state; preserve guards, five tabs, SDK, Duel and artwork/motion
+- [x] Typecheck/export (682 modules), catalogue 7/7, navigation 12/12, auth-routing 11/11, config 6/6; browser journey and five Axe scans including 320px/reduced motion; strict design audit zero findings
+- [x] Document Stage A limits/runnable Windows checks; preserve existing cloud configuration/rules, with no deployments/uploads/billing
+- [ ] Stage B: private persistent answers, trusted backend validation/authorization, retry/revision handling, sharing/revocation and connected-account emulator lifecycle tests on demo-vibecheck-local
+- [ ] Migrate historical Lab/profile-flow/dna-extra sample-content browser fixtures; review pending named identities before release
+- [ ] Native phone/session persistence, real Google sign-in and cloud onboarding/profile integration verification
+
+Stage A answers/highlights clear on refresh; it is owner UI/content validation, not private backend persistence. The supplied 28-category draft supersedes earlier 24-category scope references. Matching, scoring and expanded VP access remain outside this milestone.
+
 ### Student profile and introductory Vibe milestone — 2026-10-04
 
 - [x] User-reported manual browser check (2026-10-04, local `demo-vibecheck-local`): created student profile returns after browser refresh
@@ -158,7 +174,7 @@ These two checks are recorded from the user's report, not independently observed
 - [x] Document question sources/scoring, server schema and runnable Windows synthetic demonstration; preserve existing cloud config and processes, no deployments/billing
 - [ ] Verify the profile/test journey and session restoration on a native phone; independently verify real Google sign-in
 - [ ] Deploy reviewed profile/test callables and revised rules only after separate authorization and cloud readiness review
-- [ ] Persist expanded DNA/tags and populate the approved full 24-category question catalogue
+- [ ] Persist expanded DNA/tags and complete content approval for the supplied 28-category draft (Stage B onward; older 24-category scope superseded)
 
 - [ ] Discover/search pagination and visibility controls
 - [ ] Requests/connections/block/report; friend rounds

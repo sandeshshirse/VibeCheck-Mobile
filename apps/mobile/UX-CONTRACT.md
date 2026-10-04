@@ -1,5 +1,18 @@
 # Profile UI behavior contract
 
+## Expanded DNA draft: Stage A
+
+Canonical content/types/state/screens live in features/dna. Existing Profile
+routes browse 28 categories and five supplied cluster groups. LabScreens Frame
+and shared Action/DNACard own controls, artwork and motion. Questions hides tabs;
+category browsing retains Profile ownership. All prompts skip; only future.q01
+requires seven when answered. Named pools search labels/aliases, with separate
+Other text and exclusive None/Prefer not to say. Profile web labels retain
+gesture/accessible Reveal and show answered coverage, never invented scores.
+Zero to four highlights are explicitly chosen. Answers/drafts/highlights stay
+in scoped session memory, clear on refresh/account scope change and are not
+published. Stage B persistence/sharing is pending. See docs/architecture/DNA_CATALOGUE.md.
+
 ## Connected local college onboarding
 
 In explicit Firebase emulator mode, `EntryScreens.tsx` owns college selection, synthetic ID/details and persistent membership status; `VPScreens.tsx` owns the authorized college review queue. Both reuse `EntryField`, `EntryLink`, `EntryNote`, `Action` and the existing animated student/VP frames. `onboardingService.ts` is the sole callable adapter, pinned through the demo Firebase config to local Functions in `us-central1`. Server validation and membership are authoritative. Preview approvals never satisfy Firebase routing; development mode exposes service-unavailable feedback instead of preview fallback.
