@@ -2,10 +2,10 @@
 
 ### Discover backend hardening — 2026-10-05
 
-- [x] Add isolated emulator-only callable tests for eligibility denial, college isolation, exclusion rules, revocation races, stable pagination, malformed/invalid input and public-field allowlisting
+- [x] Add isolated emulator-only callable tests for eligibility denial, college isolation, exclusion rules, revocation races, stable pagination, malformed/invalid input and public-field allowlisting; correct the revoked fixture to use a non-approved membership
 - [x] Enforce and test explicit demo-project/emulator-only operation; no cloud fallback or fixture writes outside the local test scope
 - [x] Run syntax, typecheck, web export, navigation, auth-routing, Firebase configuration and domain policy regressions
-- [ ] Run the new callable suite against `demo-vibecheck-local` once Java/Firebase emulator startup is available; current attempt was blocked by `Could not spawn java -version` (`EPERM`)
+- [x] User-reported rerun of `node --test backend/functions/test/discovery-emulator.test.mjs` against `demo-vibecheck-local`: 1 test passed, 0 failed (manual terminal verification; not independently observed by Codex)
 - [ ] Review or separately change the existing direct `publicProfiles` Firestore read/list rule; it remains broader than callable eligibility and was intentionally not changed here
 Complete one milestone before broad migration. Every item needs success, invalid input, denied permission, loading/error/offline handling and appropriate tests.
 

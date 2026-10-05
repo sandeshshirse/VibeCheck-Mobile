@@ -76,7 +76,7 @@ test('Discover callable enforces eligibility, isolation, pagination and public a
   await put(`colleges/${college}/studentOnboarding/${viewer.localId}`, setup(viewer.localId));
   await put(`colleges/${college}/members/${vp.localId}`, member(vp.localId, 'approved', 'vp'));
   await put(`colleges/${college}/studentOnboarding/${vp.localId}`, setup(vp.localId));
-  for (const [uid, status, complete] of [[pending.localId, 'pending', true], [rejected.localId, 'rejected', true], [incomplete.localId, 'approved', false], [revoked.localId, 'approved', true]]) {
+  for (const [uid, status, complete] of [[pending.localId, 'pending', true], [rejected.localId, 'rejected', true], [incomplete.localId, 'approved', false], [revoked.localId, 'rejected', true]]) {
     await put(`colleges/${college}/members/${uid}`, member(uid, status));
     await put(`colleges/${college}/studentOnboarding/${uid}`, setup(uid, complete));
     await put(`colleges/${college}/publicProfiles/${uid}`, profile(uid));
