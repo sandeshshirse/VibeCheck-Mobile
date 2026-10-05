@@ -9,6 +9,11 @@
 - Passed: fresh preview export (686 modules); typecheck; navigation 12/12; auth routing 11/11; Firebase config 6/6; membership error checks 4/4; catalogue 7/7; URL guard tests 2/2; membership listener tests 2/2; strict UI audit with zero findings. Preview browser checks passed with reduced motion, including Axe. Demo emulator browser checks passed against `demo-vibecheck-local`: signed-out deep-link denial, approved direct Settings/refresh, offline failure/Retry recovery, Back and logout/history guards. The Firebase SDK attempted seven known external connectivity-probe GETs to `www.google.com/images/cleardot.gif`; the test blocked them and did not permit any cloud endpoint.
 - No deployment, cloud data write, billing action, APK build or SDK change occurred. Real phone-browser/Safari testing, native keyboard/session persistence, real Google sign-in, private Storage uploads, notifications, HTTPS hosting configuration and cloud rollout remain pending. See [WEB_READINESS.md](docs/architecture/WEB_READINESS.md).
 
+## User-reported Android phone-browser verification — 5 October 2026
+
+- The user reports that local `demo-vibecheck-local` testing on an Android phone browser passed DNA answer saving, restoration after refresh and sign-out/sign-in, fixed five-tab navigation, and written-answer keyboard use.
+- This is a manual user report, not an independent Codex observation, automated test result, or native-app verification. Real Google sign-in, cloud integration, private uploads, notifications and Safari remain pending; existing cloud configuration is unchanged.
+
 ## DNA catalogue Stage B - verified locally, 4 October 2026
 
 - Resumed the preserved uncommitted Stage B work from bd97f75. Owner-only DNA records, trusted validated/revisioned answer/skip/highlight saves, controlled per-answer college sharing/revocation and separate highlight projections are implemented locally. Connections audience is disabled. Raw answers never enter public profiles; VPs and other students cannot read canonical private answers. No cloud services/rules/data/configuration or billing changed.

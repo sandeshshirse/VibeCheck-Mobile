@@ -185,6 +185,11 @@ Earlier approval-review rejection and preview-export/extra-Back harness failures
 
 These two checks are recorded from the user's report, not independently observed by Codex; other manual tests are not marked complete by this report. Existing cloud configuration and previously deployed rules are unchanged.
 
+### Android phone-browser report — 2026-10-05
+
+- [x] User-reported manual Android phone-browser check against local `demo-vibecheck-local`: DNA answer save, restoration after refresh and sign-out/sign-in, fixed five-tab navigation, and written-answer keyboard use
+- [ ] Real Google sign-in, cloud integration, private uploads, notifications, Safari and native-app verification remain pending
+
 - [ ] Native phone testing, native session persistence and real Google sign-in verification
 - [ ] Cloud onboarding/profile integration
 
