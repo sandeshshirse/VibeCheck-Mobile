@@ -1,5 +1,11 @@
 # Status at packaging — 2 October 2026
 
+## Discover backend hardening — 5 October 2026
+
+- Added an emulator-only Discover callable regression suite with isolated synthetic fixtures. It covers signed-out/pending/rejected/VP/incomplete onboarding denial, college isolation, self/revoked/VP/incomplete/malformed/missing-profile exclusion, revocation between requests, stable pagination beyond 20 records, invalid fields/cursors, exact public-field allowlisting and the no-cloud fallback guard.
+- Syntax checks, typecheck, web export (686 modules), navigation (12/12), auth-routing (11/11), Firebase configuration (6/6) and domain policy (10/10) passed. The new emulator suite could not run in this environment because Firebase CLI could not spawn `java -version` (`EPERM`/Java unavailable); no emulator data was changed.
+- The direct Firestore rule for `colleges/{collegeId}/publicProfiles/{uid}` still allows an approved member to read/list profiles without the callable's completed-onboarding, exclusion, pagination or field-projection checks. This is an existing intentional client rule and remains a separate reported access path; it was not broadened or silently changed in this slice. Callable responses apply the stricter eligibility and allowlist checks.
+
 ## Mobile browser readiness — verified locally, 4 October 2026
 
 - The existing Expo app now has web-only route linking, direct-detail refresh support through the local SPA preview server, browser Back/Forward integration, and query sanitisation. URLs never restore a UID, membership/approval state, private form data or answers. The existing authentication, membership and profile gates decide which URLs are available.

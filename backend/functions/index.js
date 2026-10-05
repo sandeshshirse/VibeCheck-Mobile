@@ -6,6 +6,7 @@ initializeApp();
 const db = getFirestore();
 Object.assign(exports, require('./src/student-setup.cjs')(db));
 Object.assign(exports, require('./src/dna.cjs')(db));
+Object.assign(exports, require('./src/discovery.cjs')(db));
 
 function requireUid(request) {
   const uid = request.auth?.uid;

@@ -1,6 +1,8 @@
 /** Data transfer shapes only. They do not imply an authenticated session. */
 export interface PublicProfile {
   username: string;
+  /** Older profiles may not have a display name. */
+  displayName?: string;
   avatar: string | null;
   bio: string;
   /** Traits the student has explicitly chosen to share. */
