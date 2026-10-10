@@ -87,6 +87,7 @@ export function Frame({
 }) {
   const inset = useSafeAreaInsets();
   const { reduced, pauseMotion, setPauseMotion, ready } = useLab();
+  const isFocused = useIsFocused();
   const enter = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     Animated.timing(enter, {
@@ -102,6 +103,7 @@ export function Frame({
         behavior={keyboard && Platform.OS === "ios" ? "padding" : undefined}
       >
         <View
+          role={Platform.OS === "web" && isFocused ? "main" : undefined}
           style={[
             s.shell,
             { paddingTop: inset.top },

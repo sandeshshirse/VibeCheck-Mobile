@@ -253,3 +253,17 @@ test("student navigation leaves onboarding and VP route families at root", () =>
   );
   assert.match(onboarding, /routes: \[\{ name: "StudentTabs" \}\]/);
 });
+
+test("web student screens expose one focused main and a named tab navigation landmark", () => {
+  const frame = source("../src/features/dna/screens/LabScreens.tsx");
+  const tabs = source("../src/navigation/StudentNavigation.tsx");
+  assert.match(frame, /const isFocused = useIsFocused\(\)/);
+  assert.match(
+    frame,
+    /role=\{Platform\.OS === "web" && isFocused \? "main" : undefined\}/,
+  );
+  assert.match(tabs, /BottomTabBar \{\.\.\.props\}/);
+  assert.match(tabs, /role="navigation"/);
+  assert.match(tabs, /aria-label="Student navigation"/);
+  assert.equal((tabs.match(/role="navigation"/g) || []).length, 1);
+});

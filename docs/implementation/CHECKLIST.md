@@ -1,5 +1,27 @@
 # Implementation checklist
 
+### Connected Discover screens — 2026-10-05
+
+- [x] Keep preview sample people/actions isolated; development mode does not fall back to preview or emulator data
+- [x] Connect emulator list/detail screens to the authenticated selected college and trusted callables with loading, empty, retry, refresh, cursor pagination, deduplication and stale-request guards
+- [x] Render only backend public fields and keep connected DNA, contacts, scores, matching, requests and messaging unavailable
+- [x] Run typecheck, fresh web export (687 modules), navigation (12/12), auth-routing (11/11) and Firebase configuration (6/6)
+- [x] Record user-reported manual phone-browser verification of connected list, student detail, Back, username search and refresh; this is not independent automated or native verification
+- [x] Diagnose Functions startup: Node 22.17.1 with npm metadata offline loaded all 15 definitions on isolated `demo-vibecheck-local`; `listCollegeDirectory`, `listDiscoverStudents` and `getDiscoverStudent` initialized, and an authenticated synthetic directory request returned HTTP 200. A Node 24.13.0 comparison with npm metadata offline also loaded all definitions, so the host/runtime mismatch is a warning rather than the demonstrated blocker. Existing 9099/8080/5001 processes/data were preserved.
+- [x] Add a focused web `main` landmark to the shared Frame and a named `Student navigation` landmark around the existing tab bar; inactive routes do not receive the main role and native tab behavior/order/labels are unchanged.
+- [x] After the landmark fix, typecheck passed, navigation checks passed 13/13, and fresh emulator-mode `npm run export:web -- --clear` passed (687 modules).
+- [x] Existing `demo-vibecheck-local` callable path was exercised by the user's completed connected browser run; the existing emulator stack was reused without restart or data clearing.
+- [x] User-executed automated browser run reported: “Connected Discover browser checks passed (View Browser Student 5's profile).” Harness assertions covered authentication, trusted college selection, request failure then Retry/HTTP 200 list, detail, Back, no-match search/clear, refresh, Discover-list Axe scan and logout. This is user-executed automation, not Codex-observed, native or cloud verification.
+- [x] After the user-reported browser run, `npm run typecheck`, `npm run test:navigation` (13/13), `npm run test:auth-routing` (11/11), `npm run test:firebase-config` (6/6) and `git diff --check` passed. The fresh emulator-mode web export remains current because app code did not change afterward.
+- [ ] Harness pagination is not verified: Load more is conditional, and its count assertion accepts an unchanged list. Add a deterministic assertion that a subsequent page was actually appended, including filtered-empty-page/cursor behavior.
+- [ ] Add connected browser assertions for stale responses, account switching and membership revocation; current harness does not exercise these. Add Axe coverage for detail; current Axe scan covers the list only.
+- [x] Add and syntax-check `tests/discovery-connected-browser.cjs` plus `test:discover-connected-browser`; user reports its latest run completed in a normal Windows terminal.
+- [x] Fix harness setup to select the trusted synthetic college through the real accessible picker and seed a schema-valid completed profile/intro fixture; retain the Profile-tab guard
+- [x] Diagnose setup parser failure: corrected the fixture username to the required lowercase-letter format and added preflight record consistency checks
+- [x] Replace `networkidle` reload waits with DOM-ready plus settled Discover assertions; consume/remove the injected failure route before Retry and refresh and record sanitized callable statuses
+- [x] Use an explicit Playwright browser context for Axe scans while preserving the 390×844 viewport, request interception and fixture cleanup
+- [ ] If rerunning from `apps/mobile`: `$env:GCLOUD_PROJECT='demo-vibecheck-local'; $env:FIRESTORE_EMULATOR_HOST='127.0.0.1:8080'; $env:FIREBASE_AUTH_EMULATOR_HOST='127.0.0.1:9099'; $env:CHROMIUM_PATH='C:\Program Files\Google\Chrome\Application\chrome.exe'; npm run test:discover-connected-browser`. The existing fresh export may be reused unless app code changes; after app-code changes, set emulator mode/project/host and placeholder API config from `.env.example`, then run `npm run export:web -- --clear`.
+
 ### Discover backend hardening — 2026-10-05
 
 - [x] Add isolated emulator-only callable tests for eligibility denial, college isolation, exclusion rules, revocation races, stable pagination, malformed/invalid input and public-field allowlisting; correct the revoked fixture to use a non-approved membership

@@ -1,6 +1,9 @@
 import React from "react";
-import { Platform } from "react-native";
-import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import { Platform, View } from "react-native";
+import {
+  BottomTabBar,
+  createBottomTabNavigator,
+} from "@react-navigation/bottom-tabs";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { getFocusedRouteNameFromRoute } from "@react-navigation/native";
 import { Icon } from "../shared/components/Artwork";
@@ -267,6 +270,15 @@ export function StudentNavigation() {
     <Tabs.Navigator
       initialRouteName="HomeTab"
       backBehavior="history"
+      tabBar={(props) => (
+        <View
+          role="navigation"
+          aria-label="Student navigation"
+          style={{ width: "100%" }}
+        >
+          <BottomTabBar {...props} />
+        </View>
+      )}
       screenOptions={({ route }) => {
         const rootRoute =
           {

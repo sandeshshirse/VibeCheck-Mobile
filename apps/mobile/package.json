@@ -30,6 +30,7 @@
     "format": "prettier --write App.tsx index.ts src tests",
     "test:lab": "node tests/lab.cjs",
     "test:discover": "node tests/discover.cjs",
+    "test:discover-connected-browser": "node tests/discovery-connected-browser.cjs",
     "test:connections": "node tests/connections.cjs",
     "test:rounds": "node tests/rounds.cjs",
     "test:tribes": "node tests/tribes.cjs",

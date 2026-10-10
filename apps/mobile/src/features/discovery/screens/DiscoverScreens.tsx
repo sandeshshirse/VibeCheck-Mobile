@@ -1,5 +1,5 @@
 import { useSettings } from "../../settings/state/Settings";
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   View,
   Text,
@@ -25,6 +25,8 @@ import { categories } from "../../dna/data/lab";
 import { initialProfile } from "../../profile/data/profile";
 import { myCollege, students, Student } from "../data/students";
 import { useConnections } from "../../connections/state/Connections";
+import { useFirebaseSession } from "../../../services/firebase/FirebaseSession";
+import { getDiscoverStudent, listDiscoverStudents, type DiscoverStudent } from "../../../services/firebase/discoveryService";
 function useMyTags() {
   const [tags, setTags] = useState(initialProfile.tags);
   useFocusEffect(
@@ -73,7 +75,7 @@ function SharedTags({ student, tags }: { student: Student; tags: string[] }) {
     </View>
   );
 }
-export function DiscoverScreen({ navigation }: any) {
+function PreviewDiscoverScreen({ navigation }: any) {
   const [query, setQuery] = useState(""),
     [college, setCollege] = useState(false),
     [world, setWorld] = useState("all");
@@ -249,7 +251,7 @@ function Filter({
     </Action>
   );
 }
-export function StudentScreen({ navigation, route }: any) {
+function PreviewStudentScreen({ navigation, route }: any) {
   const student = students.find((s) => s.id === route.params?.id);
   const tags = useMyTags();
   const { mutual } = useConnections();
@@ -339,6 +341,107 @@ export function StudentScreen({ navigation, route }: any) {
       </Text>
     </Frame>
   );
+}
+
+function ConnectedStudentCard({ student, navigation }: { student: DiscoverStudent; navigation: any }) {
+  return (
+    <View testID="connected-student-card" style={s.student}>
+      <Action
+        label={`View ${student.displayName}'s profile`}
+        onPress={() => navigation.navigate("Student", { id: student.uid })}
+        style={s.identity}
+      >
+        <StudentAvatar variant={student.avatar.replace("preset-", "") as any} size={70} />
+        <View style={{ flex: 1 }}>
+          <Text style={s.name}>{student.displayName}</Text>
+          <Text style={s.small}>@{student.username}</Text>
+          <Text style={s.subtle}>{student.bio}</Text>
+        </View>
+        <Icon name="arrow" size={18} />
+      </Action>
+    </View>
+  );
+}
+
+function ConnectedDiscoverScreen({ navigation }: any) {
+  const auth = useFirebaseSession();
+  const [query, setQuery] = useState("");
+  const [students, setStudents] = useState<DiscoverStudent[]>([]);
+  const [cursor, setCursor] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [error, setError] = useState("");
+  const request = useRef(0);
+  const busy = useRef(false);
+  const collegeId = auth.selectedCollegeId;
+  const load = useCallback(async (append = false) => {
+    if (!collegeId || busy.current) return;
+    busy.current = true;
+    const id = ++request.current;
+    setError("");
+    append ? setLoadingMore(true) : setLoading(true);
+    try {
+      const page = await listDiscoverStudents(collegeId, append ? cursor ?? undefined : undefined);
+      if (id !== request.current) return;
+      setStudents((old) => {
+        const combined = append ? [...old, ...page.students] : page.students;
+        return Array.from(new Map(combined.map((student) => [student.uid, student])).values());
+      });
+      setCursor(page.nextCursor);
+    } catch (cause) {
+      if (id === request.current) setError(cause instanceof Error ? cause.message : "Could not load students. Retry.");
+    } finally {
+      busy.current = false;
+      if (id === request.current) { setLoading(false); setLoadingMore(false); }
+    }
+  }, [collegeId, cursor]);
+  useFocusEffect(useCallback(() => {
+    request.current += 1;
+    busy.current = false;
+    setStudents([]); setCursor(null); setLoading(true); setError("");
+    void load(false);
+    return () => { request.current += 1; };
+  }, [collegeId]));
+  const visible = students.filter((student) => `${student.displayName} ${student.username} ${student.bio}`.toLowerCase().includes(query.trim().toLowerCase()));
+  if (auth.mode === "development") return <Frame navigation={navigation} brand="VIBECHECK / DISCOVER" title="DISCOVER ISN’T AVAILABLE YET."><Text style={s.body}>The trusted Discover service is not deployed for this environment. Sample people are unavailable here.</Text></Frame>;
+  return <Frame navigation={navigation} brand="VIBECHECK / DISCOVER" title={"YOUR PEOPLE.\nYOUR KIND OF WEIRD."} subtitle="Search students loaded from your college directory.">
+    <View style={s.search}><Icon name="search" size={21} /><TextInput accessibilityLabel="Search loaded students" value={query} onChangeText={setQuery} placeholder="Search loaded students…" placeholderTextColor={c.muted} style={s.input} /></View>
+    <Text style={s.kicker}>{loading ? "LOADING STUDENTS…" : `${visible.length} LOADED STUDENT${visible.length === 1 ? "" : "S"}`}</Text>
+    {error ? <View style={s.empty}><Text style={s.body}>{error}</Text><PrimaryAction label="Retry" onPress={() => void load(false)} /></View> : null}
+    {!loading && !error && visible.length === 0 ? <View style={s.empty}><Text style={s.name}>No students to show yet.</Text><Text style={s.body}>{query ? "No loaded students match that search." : "Your college directory is empty or profiles are unavailable."}</Text></View> : null}
+    <View style={s.stack}>{visible.map((student) => <ConnectedStudentCard key={student.uid} student={student} navigation={navigation} />)}</View>
+    {cursor && !error ? <PrimaryAction label={loadingMore ? "Loading…" : "Load more"} onPress={() => void load(true)} /> : null}
+    <Text style={s.footnote}>Only public display name, username and bio are shown. Search covers the students loaded on this screen.</Text>
+  </Frame>;
+}
+
+function ConnectedStudentScreen({ navigation, route }: any) {
+  const auth = useFirebaseSession();
+  const [student, setStudent] = useState<DiscoverStudent | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const request = useRef(0);
+  const uid = route.params?.id;
+  useFocusEffect(useCallback(() => {
+    let active = true; const id = ++request.current;
+    setStudent(null); setError(""); setLoading(true);
+    if (!auth.selectedCollegeId || typeof uid !== "string") { setError("This student profile is unavailable."); setLoading(false); return () => { active = false; }; }
+    getDiscoverStudent(auth.selectedCollegeId, uid).then((value) => { if (active && id === request.current) setStudent(value); }).catch((cause) => { if (active && id === request.current) setError(cause instanceof Error ? cause.message : "This student profile is unavailable."); }).finally(() => { if (active && id === request.current) setLoading(false); });
+    return () => { active = false; request.current += 1; };
+  }, [auth.selectedCollegeId, uid]));
+  return <Frame navigation={navigation} brand="VIBECHECK / PEOPLE" title={loading ? "LOADING PROFILE…" : student ? "SOMEONE\nWORTH A HELLO." : "PROFILE UNAVAILABLE."}>
+    {loading ? <ActivityIndicator color={c.ink} /> : student ? <View style={s.hero}><StudentAvatar variant={student.avatar.replace("preset-", "") as any} size={124} /><Text accessibilityRole="header" style={s.heroName}>{student.displayName}</Text><Text style={s.body}>@{student.username}</Text><Text style={s.line}>{student.bio}</Text><Text style={s.footnote}>Connected profile data is limited to public fields. Requests, matching, messages and DNA details are unavailable.</Text></View> : <View style={s.empty}><Text style={s.body}>{error || "This student profile is unavailable."}</Text><PrimaryAction label="Retry" onPress={() => navigation.replace("Student", { id: uid })} /></View>}
+  </Frame>;
+}
+
+export function DiscoverScreen(props: any) {
+  const { mode } = useFirebaseSession();
+  return mode === "preview" ? <PreviewDiscoverScreen {...props} /> : <ConnectedDiscoverScreen {...props} />;
+}
+
+export function StudentScreen(props: any) {
+  const { mode } = useFirebaseSession();
+  return mode === "preview" ? <PreviewStudentScreen {...props} /> : <ConnectedStudentScreen {...props} />;
 }
 const s = StyleSheet.create({
   preview: {
