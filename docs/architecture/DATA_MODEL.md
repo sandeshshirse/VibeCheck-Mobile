@@ -15,8 +15,7 @@ Use Firebase Auth UID as identity. Keep public profile records separate from pri
 | .../tribes/{tribeId}/plans/{planId} | Plan details, attendance, cancelled state |
 | colleges/{collegeId}/dnaCategories/{id} | Versioned category/tag/question definitions |
 | users/{uid}/dnaResponses/{id} | Private answers; versioned test/question IDs |
-| connectionRequests/{requestId} | Participant IDs, pending/accepted/declined/cancelled |
-| connections/{pairId} | Server-approved pair membership |
+| colleges/{collegeId}/connections/{pairId} | One server-only SHA-256 canonical pair record: two participant UIDs, current sender/recipient, pending/accepted/declined/cancelled/removed state and server timestamps. Reads and writes are callable-only; callable responses include only relationship metadata and allowlisted public profile fields. |
 | duelSessions/{sessionId} | College, participants, category/question version, state |
 | .../answers/{uid} | Owner writes; opponent sees only after reveal policy |
 | colleges/{collegeId}/announcements/{id} | Draft/published/archived; scoped writer and audience |

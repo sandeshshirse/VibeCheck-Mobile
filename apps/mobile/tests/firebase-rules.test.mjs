@@ -92,6 +92,10 @@ test('only an approved student can directly get their own profile; peers and all
   await seedPublicProfile(north, owner);
   await seedPublicProfile(north, peer);
   await seedPublicProfile(north, viewer);
+  await seedDoc(`colleges/${north}/connections/synthetic-pair`, {
+    collegeId: north, participantUids: [owner, peer].sort(), senderUid: owner, recipientUid: peer,
+    status: 'pending', createdAt: new Date(), updatedAt: new Date(),
+  });
 
   const ownerDb = user(owner);
   const viewerDb = user(viewer);
@@ -100,6 +104,12 @@ test('only an approved student can directly get their own profile; peers and all
   await assertFails(getDoc(publicProfileRef(viewerDb, north, peer)));
   await assertFails(getDocs(collection(viewerDb, 'colleges', north, 'publicProfiles')));
   await assertFails(getDocs(query(collection(viewerDb, 'colleges', north, 'publicProfiles'), limit(1))));
+  await assertFails(getDoc(doc(viewerDb, 'colleges', north, 'connections', 'synthetic-pair')));
+  await assertFails(getDoc(doc(ownerDb, 'colleges', north, 'connections', 'synthetic-pair')));
+  await assertFails(getDocs(collection(viewerDb, 'colleges', north, 'connections')));
+  await assertFails(setDoc(doc(viewerDb, 'colleges', north, 'connections', 'forged-pair'), {
+    collegeId: north, participantUids: [viewer, peer], senderUid: viewer, recipientUid: peer, status: 'accepted',
+  }));
   await assertFails(setDoc(publicProfileRef(ownerDb, north, owner), profile));
   await assertFails(updateDoc(publicProfileRef(ownerDb, north, owner), { bio: 'Changed', updatedAt: serverTimestamp() }));
   await assertFails(setDoc(publicProfileRef(ownerDb, north, uid('forged')), { ...profile, phone: '5550100' }));

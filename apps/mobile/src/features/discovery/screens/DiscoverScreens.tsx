@@ -359,6 +359,7 @@ function ConnectedStudentCard({ student, navigation }: { student: DiscoverStuden
         </View>
         <Icon name="arrow" size={18} />
       </Action>
+      <RequestAction student={student} navigation={navigation} />
     </View>
   );
 }
@@ -406,6 +407,7 @@ function ConnectedDiscoverScreen({ navigation }: any) {
   if (auth.mode === "development") return <Frame navigation={navigation} brand="VIBECHECK / DISCOVER" title="DISCOVER ISN’T AVAILABLE YET."><Text style={s.body}>The trusted Discover service is not deployed for this environment. Sample people are unavailable here.</Text></Frame>;
   return <Frame navigation={navigation} brand="VIBECHECK / DISCOVER" title={"YOUR PEOPLE.\nYOUR KIND OF WEIRD."} subtitle="Search students loaded from your college directory.">
     <View style={s.search}><Icon name="search" size={21} /><TextInput accessibilityLabel="Search loaded students" value={query} onChangeText={setQuery} placeholder="Search loaded students…" placeholderTextColor={c.muted} style={s.input} /></View>
+    <Action label="View connection requests" onPress={() => navigation.navigate("Requests")} style={s.requestCount}><Icon name="heart" size={17} /><Text style={s.small}>Connection requests</Text><Icon name="arrow" size={17} /></Action>
     <Text style={s.kicker}>{loading ? "LOADING STUDENTS…" : `${visible.length} LOADED STUDENT${visible.length === 1 ? "" : "S"}`}</Text>
     {error ? <View style={s.empty}><Text style={s.body}>{error}</Text><PrimaryAction label="Retry" onPress={() => void load(false)} /></View> : null}
     {!loading && !error && visible.length === 0 ? <View style={s.empty}><Text style={s.name}>No students to show yet.</Text><Text style={s.body}>{query ? "No loaded students match that search." : "Your college directory is empty or profiles are unavailable."}</Text></View> : null}
@@ -429,8 +431,8 @@ function ConnectedStudentScreen({ navigation, route }: any) {
     getDiscoverStudent(auth.selectedCollegeId, uid).then((value) => { if (active && id === request.current) setStudent(value); }).catch((cause) => { if (active && id === request.current) setError(cause instanceof Error ? cause.message : "This student profile is unavailable."); }).finally(() => { if (active && id === request.current) setLoading(false); });
     return () => { active = false; request.current += 1; };
   }, [auth.selectedCollegeId, uid]));
-  return <Frame navigation={navigation} brand="VIBECHECK / PEOPLE" title={loading ? "LOADING PROFILE…" : student ? "SOMEONE\nWORTH A HELLO." : "PROFILE UNAVAILABLE."}>
-    {loading ? <ActivityIndicator color={c.ink} /> : student ? <View style={s.hero}><StudentAvatar variant={student.avatar.replace("preset-", "") as any} size={124} /><Text accessibilityRole="header" style={s.heroName}>{student.displayName}</Text><Text style={s.body}>@{student.username}</Text><Text style={s.line}>{student.bio}</Text><Text style={s.footnote}>Connected profile data is limited to public fields. Requests, matching, messages and DNA details are unavailable.</Text></View> : <View style={s.empty}><Text style={s.body}>{error || "This student profile is unavailable."}</Text><PrimaryAction label="Retry" onPress={() => navigation.replace("Student", { id: uid })} /></View>}
+  return <Frame navigation={navigation} brand="VIBECHECK / PEOPLE" title={loading ? "LOADING PROFILE…" : student ? "SOMEONE\nWORTH A HELLO." : "PROFILE UNAVAILABLE."} footer={student ? <RequestAction student={student} navigation={navigation} /> : undefined}>
+    {loading ? <ActivityIndicator color={c.ink} /> : student ? <View style={s.hero}><StudentAvatar variant={student.avatar.replace("preset-", "") as any} size={124} /><Text accessibilityRole="header" style={s.heroName}>{student.displayName}</Text><Text style={s.body}>@{student.username}</Text><Text style={s.line}>{student.bio}</Text><Text style={s.footnote}>Only public profile fields are shown. Connection status uses the local demo service. Chat, matching scores and DNA details are unavailable.</Text></View> : <View style={s.empty}><Text style={s.body}>{error || "This student profile is unavailable."}</Text><PrimaryAction label="Retry" onPress={() => navigation.replace("Student", { id: uid })} /></View>}
   </Frame>;
 }
 

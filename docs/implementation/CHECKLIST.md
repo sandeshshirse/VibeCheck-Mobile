@@ -1,5 +1,15 @@
 # Implementation checklist
 
+### Student connections — 2026-10-10
+- [x] Document canonical pair identity and atomic request/accept/decline/cancel/remove transitions before implementation
+- [x] Implement emulator-only trusted callables with approved-student, completed-onboarding and same-college checks on every operation/read
+- [x] Keep relationship records client-inaccessible; verify participant and unrelated read denial plus client write denial in Firestore emulator tests (7/7)
+- [x] Cover duplicate/reversed requests, recipient-only decisions, sender-only cancellation, concurrent decisions, removal, revocation and public-field allowlisting in backend emulator tests (3/3)
+- [x] Connect existing request/friends UI with retryable errors, refresh-on-focus, stale-response protection and account-scope cleanup; keep preview isolated and development fallback disabled
+- [x] Run two-account connected browser journey: request, accept/decline, cancel, remove, refresh, account switch, failure/Retry and Axe on request/friend screens
+- [x] Run existing preview connection browser checks; run typecheck, navigation (13/13), auth routing (11/11), Firebase config (6/6), Discover backend regression (1/1), and fresh emulator-mode web export
+- [ ] Standalone legacy Discover preview browser suite: pending; Playwright Chromium executable unavailable in this environment
+- [ ] Native phone, real Google sign-in and cloud integration/verification
 ### Direct public profile policy reconciliation — 2026-10-10
 
 - [x] Audit direct profile readers/writers, onboarding restoration and VP dependencies; confirm connected peer reads use the Discover callables and no VP backend reader exists

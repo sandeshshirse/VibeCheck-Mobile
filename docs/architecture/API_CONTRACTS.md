@@ -19,7 +19,11 @@ All privileged commands require authenticated actor, college scope, membership/p
 | publishDNA | Category permission; validated question content and version |
 | sendTribeMessage | Active membership, room access, block/ban/rate/size checks |
 | createPlan / joinPlan | Scope/capacity/cancellation rules, idempotent attendance |
-| respondConnectionRequest | Actual participant; valid pending state; mutual relation transaction |
+| sendConnectionRequest | Both distinct UIDs are approved same-college students with completed onboarding; canonical pair transaction prevents duplicates and atomically accepts simultaneous opposite requests |
+| listConnections | Revalidate the approved completed student and each peer; return incoming/outgoing/accepted state plus allowlisted public card data only |
+| respondConnectionRequest | Recipient only; pending -> accepted/declined; repeated same decision is idempotent; conflicting concurrent decision fails |
+| cancelConnectionRequest | Sender only; pending -> cancelled; retries are idempotent |
+| removeConnection | Either participant; accepted -> removed; retries are idempotent |
 | createDuel / submitAnswer | Same-college participants; immutable question version and reveal policy |
 | publishAnnouncement | Permission and audience checks; enqueue notification once |
 | createPoll / vote | Permission/end time/options checks; one validated ballot per user |
@@ -27,4 +31,4 @@ All privileged commands require authenticated actor, college scope, membership/p
 | submitReport | Authenticated rate-limited reporting; auditable review status |
 | requestAccountDeletion | Reauthentication; bounded asynchronous cleanup and status |
 
-Onboarding callables `listCollegeDirectory`, `submitEnrollment`, `resubmitEnrollment`, `listPendingEnrollments`, `reviewEnrollment`, and `bootstrapCollegeCreator` are implemented in `backend/functions/index.js` and tested with Auth, Firestore, and Functions emulators on `demo-vibecheck-local`. All other commands remain planned. College-email delivery/confirmation is not implemented; integration tests seed trusted proof records through Admin SDK. Server SDKs bypass rules, so every handler authorizes independently. See `ONBOARDING_BACKEND.md` for transaction, bootstrap, and deployment details.
+Onboarding, Discover, DNA and the five emulator-only connection callables are implemented in `backend/functions/index.js` and tested with Auth, Firestore and Functions emulators on `demo-vibecheck-local`. Other commands remain planned. College-email delivery/confirmation is not implemented; integration tests seed trusted proof records through Admin SDK. Server SDKs bypass rules, so every handler authorizes independently. Connection records have no direct client read/write rule; callable handlers authorize each operation. See `ONBOARDING_BACKEND.md` and `CONNECTIONS.md` for transaction and transition details.

@@ -32,6 +32,7 @@
     "test:discover": "node tests/discover.cjs",
     "test:discover-connected-browser": "node tests/discovery-connected-browser.cjs",
     "test:connections": "node tests/connections.cjs",
+    "test:connections-connected-browser": "node tests/connections-connected-browser.cjs",
     "test:rounds": "node tests/rounds.cjs",
     "test:tribes": "node tests/tribes.cjs",
     "test:profile-flow": "node tests/profile-flow.cjs",

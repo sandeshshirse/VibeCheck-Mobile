@@ -1,22 +1,34 @@
 const { chromium, expect } = require("@playwright/test");
 const AxeBuilder = require("@axe-core/playwright").default;
 const fs = require("node:fs");
-const { spawn } = require("node:child_process");
-const server = spawn(
-  "python",
-  ["-m", "http.server", "8086", "--directory", "dist", "--bind", "127.0.0.1"],
-  { stdio: "ignore" },
-);
+const http = require("node:http");
+const path = require("node:path");
+const root = path.resolve(__dirname, "../dist");
+const server = http.createServer((request, response) => {
+  let pathname;
+  try { pathname = decodeURIComponent(new URL(request.url, "http://localhost").pathname); }
+  catch { response.writeHead(400).end(); return; }
+  let file = path.resolve(root, `.${pathname}`);
+  if (file !== root && !file.startsWith(`${root}${path.sep}`)) { response.writeHead(403).end(); return; }
+  if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) {
+    if (path.extname(pathname)) { response.writeHead(404).end(); return; }
+    file = path.join(root, "index.html");
+  }
+  if (!fs.existsSync(file)) { response.writeHead(503).end("Run the web export first."); return; }
+  const types = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".ttf": "font/ttf" };
+  response.writeHead(200, { "Content-Type": types[path.extname(file)] || "application/octet-stream", "Cache-Control": "no-store" });
+  fs.createReadStream(file).pipe(response);
+});
+async function enterPreview(page) {
+  const skip = page.getByRole("button", { name: "Skip splash animation", exact: true });
+  if (await skip.count()) await skip.click();
+  await page.getByRole("button", { name: "Explore existing UI", exact: true }).click();
+}
 (async () => {
   let browser;
   const checks = [];
   try {
-    for (let i = 0; i < 40; i++) {
-      try {
-        if ((await fetch("http://127.0.0.1:8086")).ok) break;
-      } catch {}
-      await new Promise((r) => setTimeout(r, 100));
-    }
+    await new Promise((resolve, reject) => { server.once("error", reject); server.listen(8086, "127.0.0.1", resolve); });
     browser = await chromium.launch({
       executablePath: process.env.CHROMIUM_PATH,
       headless: true,
@@ -48,11 +60,10 @@ const server = spawn(
       expect(r.violations, name).toEqual([]);
     };
     await page.goto("http://127.0.0.1:8086");
-    await page
-      .getByRole("button", { name: "Explore existing UI", exact: true })
-      .click();
-    await button("Discover people").click();
-    await button("View connection requests").click();
+    await enterPreview(page);
+    await page.getByLabel("Discover tab", { exact: true }).click();
+    await button("View pending requests").click();
+    await button("Incoming requests").click();
     await expect(button("Accept request from Zoya Khan")).toBeVisible();
     await scan("incoming");
     await page.mouse.move(1, 1);
@@ -142,28 +153,10 @@ const server = spawn(
     await button("All my mutuals").click();
     checks.push("Mutual profile states and combined search/college filters");
     await page.reload();
-    await expect
-      .poll(
-        async () =>
-          (await page
-            .getByRole("button", { name: "Explore existing UI", exact: true })
-            .isVisible()) ||
-          (await page
-            .getByRole("button", { name: "Edit profile", exact: true })
-            .isVisible()),
-        { timeout: 10000 },
-      )
-      .toBe(true);
-    if (
-      await page
-        .getByRole("button", { name: "Explore existing UI", exact: true })
-        .isVisible()
-    )
-      await page
-        .getByRole("button", { name: "Explore existing UI", exact: true })
-        .click();
-    await button("Discover people").click();
-    await button("View connection requests").click();
+    await expect(page.getByLabel("Home tab", { exact: true })).toBeVisible();
+    await page.getByLabel("Discover tab", { exact: true }).click();
+    await button("View pending requests").click();
+    await button("Incoming requests").click();
     await expect(button("Accept request from Zoya Khan")).toHaveCount(0);
     await button("Accept request from Dev Kulkarni").click();
     await button("See my new mutuals").click();
@@ -272,15 +265,14 @@ const server = spawn(
     });
     const f = await failed.newPage();
     await f.goto("http://127.0.0.1:8086");
+    await enterPreview(f);
     await f
-      .getByRole("button", { name: "Explore existing UI", exact: true })
+      .getByLabel("Discover tab", { exact: true })
       .click();
     await f
-      .getByRole("button", { name: "Discover people", exact: true })
+      .getByRole("button", { name: "View pending requests", exact: true })
       .click();
-    await f
-      .getByRole("button", { name: "View connection requests", exact: true })
-      .click();
+    await f.getByRole("button", { name: "Incoming requests", exact: true }).click();
     await f
       .getByRole("button", {
         name: "Accept request from Zoya Khan",
@@ -323,11 +315,9 @@ const server = spawn(
     });
     const m = await migration.newPage();
     await m.goto("http://127.0.0.1:8086");
+    await enterPreview(m);
     await m
-      .getByRole("button", { name: "Explore existing UI", exact: true })
-      .click();
-    await m
-      .getByRole("button", { name: "Discover people", exact: true })
+      .getByLabel("Discover tab", { exact: true })
       .click();
     await m
       .getByRole("button", { name: "View pending requests", exact: true })
@@ -382,7 +372,7 @@ const server = spawn(
     console.log(checks.map((c) => "PASS " + c).join("\n"));
   } finally {
     await browser?.close();
-    server.kill();
+    if (server.listening) await new Promise((resolve) => server.close(resolve));
   }
 })().catch((e) => {
   console.error(e);

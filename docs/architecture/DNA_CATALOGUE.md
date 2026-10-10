@@ -36,9 +36,11 @@ limits. Only answered `future.q01` requires seven of ten. The importer generates
 the backend JSON and CommonJS validator from the canonical JSON/mobile typed
 validator; tests reject drift rather than maintaining a different server model.
 
-`readSharedDNA` returns only the controlled college projections. Connections
-audience is disabled and rejected until a trusted connection service exists.
-There is no new Discover/visitor-profile UI or matching service in this slice.
+`readSharedDNA` returns only the controlled college projections. The local
+connection service does not enable Connections-audience DNA access; that
+audience remains disabled until a separate authorization and sharing milestone.
+There is no new Discover/visitor-profile DNA UI or matching service in this
+slice.
 
 ### Save, sharing and lifecycle
 

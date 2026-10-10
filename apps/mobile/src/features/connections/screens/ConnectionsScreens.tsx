@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
+import { useFocusEffect } from "@react-navigation/native";
 import {
   ActivityIndicator,
   View,
@@ -23,6 +24,8 @@ import {
 import { RelationshipAction } from "../../../shared/components/RelationshipAction";
 import { DNACard } from "../../../shared/components/DNACard";
 import { useConnections } from "../state/Connections";
+import { useFirebaseSession } from "../../../services/firebase/FirebaseSession";
+import type { ConnectionSummary } from "../../../services/firebase/connectionsService";
 import { students, myCollege } from "../../discovery/data/students";
 import { categories } from "../../dna/data/lab";
 import { colors as c, fonts as f } from "../../../shared/theme/tokens";
@@ -50,8 +53,26 @@ function FriendsLink({ navigation }: { navigation: any }) {
     </Action>
   );
 }
+function ConnectedRelationshipCard({ relationship, navigation }: { relationship: ConnectionSummary; navigation: any }) {
+  const { student } = relationship;
+  return (
+    <View style={s.card}>
+      <Action label={`View ${student.displayName}'s profile`} onPress={() => navigation.navigate("Student", { id: student.uid })} style={s.identity}>
+        <StudentAvatar variant={student.avatar.replace("preset-", "") as any} size={72} />
+        <View style={{ flex: 1 }}>
+          <Text style={s.name}>{student.displayName}</Text>
+          <Text style={s.small}>@{student.username}</Text>
+          <Text style={s.body}>{student.bio}</Text>
+        </View>
+        <Icon name="arrow" size={18} />
+      </Action>
+      <RelationshipAction student={student} navigation={navigation} />
+    </View>
+  );
+}
 export function RequestsScreen({ navigation, route }: any) {
-  const { incoming, pending, mutual, ready, notice, restoreIncoming } =
+  const auth = useFirebaseSession();
+  const { incoming, pending, mutual, ready, notice, error: serviceError, unavailable, remote, reload, restoreIncoming } =
     useConnections();
   const [view, setView] = useState<"incoming" | "sent">(
     route.params?.view === "sent" ? "sent" : "incoming",
@@ -61,6 +82,10 @@ export function RequestsScreen({ navigation, route }: any) {
     [busy, setBusy] = useState(false),
     [error, setError] = useState("");
   const ids = view === "incoming" ? incoming : pending;
+  const remoteRows = remote.filter((item) => item.direction === (view === "incoming" ? "incoming" : "outgoing"));
+  useFocusEffect(useCallback(() => {
+    if (auth.mode === "emulator") void reload();
+  }, [auth.mode, reload]));
   const undo = async () => {
     if (!declined || busy) return;
     setBusy(true);
@@ -75,6 +100,7 @@ export function RequestsScreen({ navigation, route }: any) {
       setBusy(false);
     }
   };
+  if (unavailable) return <Frame navigation={navigation} brand="VIBECHECK / REQUESTS" title="CONNECTIONS ARE NOT AVAILABLE."><View style={s.empty}><Text style={s.body}>{serviceError}</Text></View></Frame>;
   return (
     <Frame
       navigation={navigation}
@@ -83,7 +109,8 @@ export function RequestsScreen({ navigation, route }: any) {
       subtitle="Good friendships start somewhere."
       footer={<FriendsLink navigation={navigation} />}
     >
-      <PreviewNote />
+      {auth.mode === "preview" ? <PreviewNote /> : null}
+      {unavailable ? <View style={s.empty}><Text style={s.body}>{serviceError}</Text></View> : null}
       <View style={s.controls}>
         <Toggle
           label={`Incoming requests · ${incoming.length}`}
@@ -136,14 +163,19 @@ export function RequestsScreen({ navigation, route }: any) {
           {error}
         </Text>
       )}
+      {serviceError && !unavailable ? <View style={{ gap: 8 }}><Text accessibilityRole="alert" style={s.error}>{serviceError}</Text><PrimaryAction label="Retry connections" onPress={() => void reload()} /></View> : null}
       <Text style={s.kicker}>
         {view === "incoming" ? "IN YOUR INBOX" : "WAITING FOR A HELLO BACK"}
       </Text>
       {!ready ? (
         <ActivityIndicator
-          accessibilityLabel="Loading connection previews"
+          accessibilityLabel={auth.mode === "emulator" ? "Loading connections" : "Loading connection previews"}
           color={c.purple}
         />
+      ) : auth.mode === "emulator" ? remoteRows.length ? (
+        <View style={s.stack}>{remoteRows.map((relationship) => <ConnectedRelationshipCard key={relationship.otherUid} relationship={relationship} navigation={navigation} />)}</View>
+      ) : (
+        <View style={s.empty}><Icon name={view === "incoming" ? "spark" : "heart"} size={44} /><Text style={s.name}>{view === "incoming" ? "Inbox clear. Your pace, always." : "No requests waiting."}</Text><Text style={s.body}>{view === "incoming" ? "New connection requests from eligible students will appear here." : "Requests you send will stay here until they are answered or cancelled."}</Text><PrimaryAction label="Discover students" onPress={() => navigation.popTo("Discover")} /></View>
       ) : ids.length ? (
         <View style={s.stack}>
           {students
@@ -224,8 +256,7 @@ export function RequestsScreen({ navigation, route }: any) {
         </Text>
       </View>
       <Text style={s.caption}>
-        Only fictional incoming requests are seeded here. Live requests,
-        notifications and verified mutual friendship need the backend.
+        {auth.mode === "preview" ? "Only fictional incoming requests are seeded here. They stay on this device; no live request is sent." : "Requests are limited to approved students with completed onboarding in your college. No notifications or messaging are sent."}
       </Text>
     </Frame>
   );
@@ -257,29 +288,35 @@ function Toggle({
   );
 }
 export function FriendsScreen({ navigation }: any) {
-  const { mutual, ready, notice, removeFriend } = useConnections();
+  const auth = useFirebaseSession();
+  const { mutual, remote, ready, notice, error: serviceError, unavailable, reload, removeFriend } = useConnections();
   const [query, setQuery] = useState(""),
     [college, setCollege] = useState(false),
     [remove, setRemove] = useState<string | null>(null),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [feedback, setFeedback] = useState("");
-  const list = students.filter(
+  const list = auth.mode === "preview" ? students.filter(
     (student) =>
       mutual.includes(student.id) &&
       (!college || student.college === myCollege) &&
       `${student.name} ${student.tags.join(" ")}`
         .toLowerCase()
         .includes(query.trim().toLowerCase()),
-  );
+  ) : [];
+  const remoteList = remote.filter((item) => item.direction === "accepted" && `${item.student.displayName} ${item.student.username} ${item.student.bio}`.toLowerCase().includes(query.trim().toLowerCase()));
+  useFocusEffect(useCallback(() => {
+    if (auth.mode === "emulator") void reload();
+  }, [auth.mode, reload]));
   const selected = students.find((student) => student.id === remove);
+  const selectedRemote = remote.find((item) => item.otherUid === remove)?.student;
   const confirm = async () => {
     if (!remove || busy) return;
     setBusy(true);
     setError("");
     try {
       await removeFriend(remove);
-      setFeedback("Friend removed from this local preview.");
+      setFeedback(auth.mode === "preview" ? "Friend removed from this local preview." : "Connection removed.");
       setRemove(null);
     } catch {
       setError("Could not remove this friend. Please try again.");
@@ -287,6 +324,7 @@ export function FriendsScreen({ navigation }: any) {
       setBusy(false);
     }
   };
+  if (unavailable) return <Frame navigation={navigation} brand="VIBECHECK / MUTUALS" title="CONNECTIONS ARE NOT AVAILABLE."><View style={s.empty}><Text style={s.body}>{serviceError}</Text></View></Frame>;
   return (
     <Frame
       navigation={navigation}
@@ -300,38 +338,38 @@ export function FriendsScreen({ navigation }: any) {
         />
       }
     >
-      <PreviewNote />
+      {auth.mode === "preview" ? <PreviewNote /> : null}
       <View style={s.counter}>
         <View style={s.badge}>
           <Icon name="tribes" size={30} />
         </View>
         <View style={{ flex: 1 }}>
           <Text style={s.name}>
-            {mutual.length} mutual {mutual.length === 1 ? "friend" : "friends"}
+            {auth.mode === "emulator" ? `${remoteList.length} accepted connection${remoteList.length === 1 ? "" : "s"}` : `${mutual.length} mutual ${mutual.length === 1 ? "friend" : "friends"}`}
           </Text>
-          <Text style={s.small}>Accepted connections in this preview.</Text>
+          <Text style={s.small}>{auth.mode === "preview" ? "Accepted connections in this preview." : "Accepted connections in your college."}</Text>
         </View>
         <Icon name="star" size={29} />
       </View>
       <View style={s.search}>
         <Icon name="search" size={21} />
         <TextInput
-          accessibilityLabel="Search mutual friends"
+          accessibilityLabel={auth.mode === "emulator" ? "Search connections" : "Search mutual friends"}
           value={query}
           onChangeText={setQuery}
-          placeholder="Find a friend or a shared obsession…"
+          placeholder={auth.mode === "emulator" ? "Find a connection…" : "Find a friend or a shared obsession…"}
           placeholderTextColor={c.muted}
           style={s.input}
         />
         {query && (
           <CircleButton
             icon="close"
-            label="Clear mutual friend search"
+            label={auth.mode === "emulator" ? "Clear connection search" : "Clear mutual friend search"}
             onPress={() => setQuery("")}
           />
         )}
       </View>
-      <View style={s.controls}>
+      {auth.mode === "preview" ? <View style={s.controls}>
         <Toggle
           label="All my mutuals"
           selected={!college}
@@ -342,8 +380,9 @@ export function FriendsScreen({ navigation }: any) {
           selected={college}
           onPress={() => setCollege(true)}
         />
-      </View>
+      </View> : null}
       {notice && <Text style={s.error}>{notice}</Text>}
+      {serviceError ? <View style={{ gap: 8 }}><Text accessibilityRole="alert" style={s.error}>{serviceError}</Text>{!unavailable ? <PrimaryAction label="Retry connections" onPress={() => void reload()} /> : null}</View> : null}
       {feedback && (
         <Text accessibilityLiveRegion="polite" style={s.medium}>
           {feedback}
@@ -354,6 +393,19 @@ export function FriendsScreen({ navigation }: any) {
           color={c.purple}
           accessibilityLabel="Loading mutual friends"
         />
+      ) : auth.mode === "emulator" ? remoteList.length ? (
+        <View style={s.stack}>{remoteList.map((relationship) => (
+          <View style={s.card} key={relationship.otherUid}>
+            <Action label={`View ${relationship.student.displayName}'s profile`} onPress={() => navigation.navigate("Student", { id: relationship.student.uid })} style={s.identity}>
+              <StudentAvatar variant={relationship.student.avatar.replace("preset-", "") as any} size={76} />
+              <View style={{ flex: 1 }}><Text style={s.name}>{relationship.student.displayName}</Text><Text style={s.small}>@{relationship.student.username}</Text><Text style={s.body}>{relationship.student.bio}</Text><Text style={s.kicker}>ACCEPTED CONNECTION</Text></View>
+              <Icon name="check" size={20} />
+            </Action>
+            <Action label={`Remove ${relationship.student.displayName} as a connection`} onPress={() => { setRemove(relationship.otherUid); setError(""); }} style={s.link}><Text style={s.small}>Manage this connection</Text></Action>
+          </View>
+        ))}</View>
+      ) : (
+        <View style={s.empty}><Icon name="tribes" size={48} /><Text style={s.name}>Your circle starts with a hello.</Text><Text style={s.body}>Accept a request from an eligible student to see connections here.</Text><PrimaryAction label="See incoming requests" onPress={() => navigation.navigate("Requests", { view: "incoming" })} /></View>
       ) : list.length ? (
         <View style={s.stack}>
           {list.map((student) => (
@@ -429,14 +481,14 @@ export function FriendsScreen({ navigation }: any) {
           />
         </View>
       )}
-      <View style={s.soft}>
+      {auth.mode === "preview" ? <View style={s.soft}>
         <Icon name="dna" size={30} />
         <Text style={s.name}>Same web. Different worlds.</Text>
         <Text style={s.body}>
           Next: a private 10-question round with a mutual friend. Explore the
           setup now; live play comes later.
         </Text>
-      </View>
+      </View> : <Text style={s.caption}>Only approved, completed same-college students appear here. Private answers and contact details are never included.</Text>}
       <Sheet
         visible={!!remove}
         title="Manage this connection"
@@ -446,9 +498,7 @@ export function FriendsScreen({ navigation }: any) {
       >
         <View style={{ gap: 17 }}>
           <Text style={s.body}>
-            Remove {selected?.name} from your local mutual-friend preview?
-            Nobody will be notified. You can send a new sample request
-            afterwards.
+            {auth.mode === "emulator" ? `Remove ${selectedRemote?.displayName ?? "this person"} from your accepted connections?` : `Remove ${selected?.name ?? "this person"} from your local mutual-friend preview? Nobody will be notified. You can send a new sample request afterwards.`}
           </Text>
           {error && (
             <Text accessibilityRole="alert" style={s.error}>
@@ -456,7 +506,7 @@ export function FriendsScreen({ navigation }: any) {
             </Text>
           )}
           <PrimaryAction
-            label={busy ? "Removing…" : "Remove preview friendship"}
+            label={busy ? "Removing…" : auth.mode === "emulator" ? "Remove connection" : "Remove preview friendship"}
             disabled={busy}
             onPress={confirm}
           />
@@ -474,9 +524,11 @@ export function FriendsScreen({ navigation }: any) {
   );
 }
 export function FriendRoundScreen({ navigation, route }: any) {
+  const auth = useFirebaseSession();
   const { mutual, ready } = useConnections();
   const [avatar, setAvatar] = useState(0);
   useEffect(() => {
+    if (auth.mode !== "preview") return;
     let alive = true;
     AsyncStorage.getItem("vibecheck.profile-preview.v1")
       .then((raw) => {
@@ -492,10 +544,11 @@ export function FriendRoundScreen({ navigation, route }: any) {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [auth.mode]);
   const student = students.find((s) => s.id === route.params?.id);
   const [category, setCategory] = useState("friendship");
   const cat = categories.find((c) => c.id === category)!;
+  if (auth.mode !== "preview") return <Frame navigation={navigation} brand="VIBECHECK / FRIEND ROUND" title="FRIEND ROUNDS ARE PREVIEW ONLY."><View style={s.empty}><Text style={s.body}>Live rounds are not part of the connections service yet.</Text></View></Frame>;
   if (!ready)
     return (
       <Frame navigation={navigation} title="LOADING YOUR CIRCLE.">
