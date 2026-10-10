@@ -24,6 +24,7 @@ All privileged commands require authenticated actor, college scope, membership/p
 | respondConnectionRequest | Recipient only; pending -> accepted/declined; repeated same decision is idempotent; conflicting concurrent decision fails |
 | cancelConnectionRequest | Sender only; pending -> cancelled; retries are idempotent |
 | removeConnection | Either participant; accepted -> removed; retries are idempotent |
+| blockStudent / listBlockedStudents / unblockStudent | Approved completed student; block is blocker-owned/private, atomically removes any pair relationship, and both directions are checked by connection, Discover and peer shared-answer operations. Only blocker lists/unblocks; unblock works if target is ineligible and never restores connection or DNA consent. |
 | shareDNAAnswer / readSharedDNA | Owner explicitly sets one saved answer to private, college or accepted connections; trusted transactions revoke/switch the old projection atomically. Connection reads recheck owner and reader membership/setup plus the current accepted pair generation; reconnecting requires renewed owner consent. |
 | createDuel / submitAnswer | Same-college participants; immutable question version and reveal policy |
 | publishAnnouncement | Permission and audience checks; enqueue notification once |

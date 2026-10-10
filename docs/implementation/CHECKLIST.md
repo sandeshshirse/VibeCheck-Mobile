@@ -1,5 +1,18 @@
 # Implementation checklist
 
+### Student blocking and unblocking — 2026-10-11
+- [x] Define the blocker-owned private record, lifecycle, access policy, unblock behavior for ineligible targets, no-restoration rule, and limits on previously downloaded content in the connection/DNA/security/data/API contracts
+- [x] Add emulator-only `blockStudent`, `listBlockedStudents` and `unblockStudent` callables with Auth-derived identity, same-college approved/completed student checks, input validation, duplicate-safe operations and owner-scoped list/unblock
+- [x] Atomically remove pending/accepted canonical pair records on block; check both directions in connection request/decision/list, Discover list/detail and peer shared-DNA operations; keep client block writes and direct block-record reads denied
+- [x] Make Firestore college-audience shared-DNA rules check both block directions without changing canonical owner-answer access; leave connection-audience projections callable-only
+- [x] Connect the existing Discover detail confirmation and Profile → Settings → Safety list/unblock controls; preserve preview behavior and show unavailable in development mode without sample fallback
+- [x] Test authorization, private records, both directions, idempotency, filtered pagination, ineligible-target unblock, no restored consent, and concurrent block/request, block/accept and block/share on `demo-vibecheck-local` (blocking 1/1; Firestore rules 8/8)
+- [x] Run existing backend connection (3/3), DNA (5/5), Discover (1/1), and connected browser Discover, connections, DNA-sharing and two-account blocking suites
+- [x] Run typecheck, navigation (13/13), auth routing (11/11), Firebase configuration (6/6), DNA catalogue (7/7), fresh emulator-mode web export (689 modules), syntax checks and `git diff --check`
+- [ ] Native phone verification and real Google sign-in/session persistence
+- [ ] Cloud rollout and cloud verification; local rules have not been deployed
+
+
 ### Student connections — 2026-10-10
 - [x] Document canonical pair identity and atomic request/accept/decline/cancel/remove transitions before implementation
 - [x] Implement emulator-only trusted callables with approved-student, completed-onboarding and same-college checks on every operation/read

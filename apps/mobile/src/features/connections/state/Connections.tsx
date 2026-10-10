@@ -11,6 +11,7 @@ import {
   sendConnectionRequest,
   type ConnectionSummary,
 } from "../../../services/firebase/connectionsService";
+import { blockStudent as blockStudentCallable } from "../../../services/firebase/blockingService";
 
 const KEY = "vibecheck.connections-preview.v2";
 const OLD_KEY = "vibecheck.request-preview.v1";
@@ -45,6 +46,7 @@ type ContextValue = {
   respond: (id: string, accept: boolean) => Promise<{ status: string; duplicate: boolean } | void>;
   restoreIncoming: (id: string) => Promise<void>;
   removeFriend: (id: string) => Promise<void>;
+  blockStudent: (id: string) => Promise<void>;
 };
 const Context = createContext<ContextValue | null>(null);
 
@@ -177,11 +179,19 @@ export function ConnectionsProvider({ children }: { children: React.ReactNode })
     await reload();
   };
 
+  const blockStudent = async (id: string) => {
+    if (auth.mode !== "emulator" || !auth.selectedCollegeId || !approvedStudent)
+      throw Error("The trusted student safety service is unavailable.");
+    await blockStudentCallable(auth.selectedCollegeId, id);
+    setRemote((current) => current.filter((relationship) => relationship.otherUid !== id));
+    await reload();
+  };
+
   const incoming = auth.mode === "emulator" ? remote.filter((item) => item.direction === "incoming").map((item) => item.otherUid) : auth.mode === "preview" ? preview.incoming : [];
   const pending = auth.mode === "emulator" ? remote.filter((item) => item.direction === "outgoing").map((item) => item.otherUid) : auth.mode === "preview" ? preview.outgoing : [];
   const mutual = auth.mode === "emulator" ? remote.filter((item) => item.direction === "accepted").map((item) => item.otherUid) : auth.mode === "preview" ? preview.mutual : [];
 
-  return <Context.Provider value={{ pending, incoming, mutual, remote, mode: auth.mode, ready, notice, error, unavailable, reload, change, respond, restoreIncoming, removeFriend }}>{children}</Context.Provider>;
+  return <Context.Provider value={{ pending, incoming, mutual, remote, mode: auth.mode, ready, notice, error, unavailable, reload, change, respond, restoreIncoming, removeFriend, blockStudent }}>{children}</Context.Provider>;
 }
 
 export function useConnections() {

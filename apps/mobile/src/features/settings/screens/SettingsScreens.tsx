@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { View, Text, TextInput, Platform, Share, Linking } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useFocusEffect, usePreventRemove } from "@react-navigation/native";
@@ -45,6 +45,7 @@ import { tribes } from "../../tribes/data/tribes";
 import { categories } from "../../dna/data/lab";
 import { colors as c } from "../../../shared/theme/tokens";
 import { useFirebaseSession } from "../../../services/firebase/FirebaseSession";
+import { listBlockedStudents, unblockStudent, type BlockedStudent } from "../../../services/firebase/blockingService";
 function Info({ children }: { children: React.ReactNode }) {
   return (
     <View style={[s.card, { backgroundColor: c.mint }]}>
@@ -195,6 +196,7 @@ export function SettingsHomeScreen({ navigation }: any) {
 }
 export function SettingsPrivacyScreen({ navigation }: any) {
   const { prefs, update } = useSettings();
+  const auth = useFirebaseSession();
   return (
     <SettingsFrame
       navigation={navigation}
@@ -267,7 +269,7 @@ export function SettingsPrivacyScreen({ navigation }: any) {
       <SettingsRow
         art="eye"
         label="Blocked users"
-        detail={`${prefs.blocked.length} sample accounts`}
+        detail={auth.mode === "preview" ? `${prefs.blocked.length} sample accounts` : "Manage your private blocked-student list"}
         onPress={() =>
           navigation.navigate("SettingsSafety", { tab: "Blocked" })
         }
@@ -827,11 +829,44 @@ export function SettingsTribesScreen({ navigation, route }: any) {
 }
 export function SettingsSafetyScreen({ navigation, route }: any) {
   const { prefs, busy, update } = useSettings();
+  const auth = useFirebaseSession();
   const [tab, setTab] = useState(route.params?.tab || "Blocked"),
     [word, setWord] = useState(""),
     [error, setError] = useState(""),
     [pending, setPending] = useState<string | null>(null);
+  const [remoteBlocked, setRemoteBlocked] = useState<BlockedStudent[]>([]);
+  const [remoteBusy, setRemoteBusy] = useState(false);
+  const [remoteError, setRemoteError] = useState("");
+  const [pendingRemote, setPendingRemote] = useState<string | null>(null);
+  const remoteRequest = useRef(0);
   const input = useRef<TextInput>(null);
+  const loadRemoteBlocked = useCallback(async () => {
+    const requestId = ++remoteRequest.current;
+    if (auth.mode !== "emulator" || auth.phase !== "approved" || auth.membership?.role !== "student" || !auth.selectedCollegeId) {
+      setRemoteBlocked([]);
+      setRemoteError(auth.mode === "development" ? "The trusted blocking service is not deployed for this environment. Preview accounts are not substituted." : "Approved student access is required to manage blocked students.");
+      setRemoteBusy(false);
+      return;
+    }
+    setRemoteBlocked([]);
+    setRemoteBusy(true);
+    setRemoteError("");
+    try {
+      const result = await listBlockedStudents(auth.selectedCollegeId);
+      if (requestId === remoteRequest.current) setRemoteBlocked(result.blocked);
+    } catch (cause) {
+      if (requestId === remoteRequest.current) {
+        setRemoteBlocked([]);
+        setRemoteError(cause instanceof Error ? cause.message : "Blocked students could not load. Retry.");
+      }
+    } finally {
+      if (requestId === remoteRequest.current) setRemoteBusy(false);
+    }
+  }, [auth.mode, auth.phase, auth.membership?.role, auth.selectedCollegeId, auth.session?.uid]);
+  useFocusEffect(useCallback(() => {
+    if (tab === "Blocked" && auth.mode !== "preview") void loadRemoteBlocked();
+    return () => { remoteRequest.current += 1; };
+  }, [tab, auth.mode, loadRemoteBlocked]));
   const add = async () => {
     const w = word.trim();
     if (
@@ -856,7 +891,7 @@ export function SettingsSafetyScreen({ navigation, route }: any) {
       navigation={navigation}
       keyboard
       title={"YOUR SPACE.\nYOUR BOUNDARIES."}
-      subtitle="Sample safety controls."
+      subtitle={auth.mode === "preview" ? "Sample safety controls." : "Manage your private student safety choices."}
     >
       <SettingsBanner
         art="shield"
@@ -877,7 +912,23 @@ export function SettingsSafetyScreen({ navigation, route }: any) {
           </Action>
         ))}
       </View>
-      {tab === "Hidden words" ? (
+      {tab === "Blocked" && auth.mode === "emulator" ? (
+        <>
+          <Info>Blocks are private to your account. Either direction stops connection requests and peer shared-answer access. Unblocking does not restore a connection or old sharing consent.</Info>
+          {remoteBusy ? <Text accessibilityLiveRegion="polite" style={s.body}>Loading your blocked students…</Text> : null}
+          {remoteError ? <><Text accessibilityRole="alert" style={s.error}>{remoteError}</Text><PrimaryAction label="Retry blocked students" onPress={() => void loadRemoteBlocked()} /></> : null}
+          {!remoteBusy && !remoteError && remoteBlocked.length === 0 ? <Text style={s.body}>You have not blocked any students.</Text> : null}
+          {remoteBlocked.map((item) => {
+            const name = item.student?.displayName ?? "Unavailable student";
+            return <View key={item.uid} style={s.card}>
+              {item.student ? <View style={s.row}><StudentAvatar variant={item.student.avatar.replace("preset-", "") as any} size={52} /><View style={{ flex: 1 }}><Text style={s.bold}>{name}</Text><Text style={s.small}>@{item.student.username}</Text></View></View> : <Text style={s.bold}>{name}</Text>}
+              <PrimaryAction label={`Unblock ${name}`} disabled={remoteBusy} onPress={() => setPendingRemote(item.uid)} />
+            </View>;
+          })}
+        </>
+      ) : tab === "Blocked" && auth.mode === "development" ? (
+        <Info>The trusted blocking service is unavailable in this environment. Sample accounts are not substituted.</Info>
+      ) : tab === "Hidden words" ? (
         <>
           <SettingsToggle
             art="eye"
@@ -1006,6 +1057,18 @@ export function SettingsSafetyScreen({ navigation, route }: any) {
               setPending(null);
           }}
         />
+      </Sheet>
+      <Sheet visible={!!pendingRemote} title="Unblock this student?" onClose={() => !remoteBusy && setPendingRemote(null)}>
+        <Text style={s.body}>They may appear in Discover again if eligible. Any connection or DNA sharing must be started again separately.</Text>
+        <PrimaryAction label="Keep blocked" disabled={remoteBusy} onPress={() => setPendingRemote(null)} />
+        <PrimaryAction label={remoteError ? "Retry unblock" : "Confirm unblock"} disabled={remoteBusy} onPress={async () => {
+          const targetUid = pendingRemote;
+          if (!targetUid || !auth.selectedCollegeId) return;
+          setRemoteBusy(true); setRemoteError("");
+          try { await unblockStudent(auth.selectedCollegeId, targetUid); setPendingRemote(null); await loadRemoteBlocked(); }
+          catch (cause) { setRemoteError(cause instanceof Error ? cause.message : "Could not unblock this student. Retry."); }
+          finally { setRemoteBusy(false); }
+        }} />
       </Sheet>
     </SettingsFrame>
   );

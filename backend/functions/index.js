@@ -8,6 +8,7 @@ Object.assign(exports, require('./src/student-setup.cjs')(db));
 Object.assign(exports, require('./src/dna.cjs')(db));
 Object.assign(exports, require('./src/discovery.cjs')(db));
 Object.assign(exports, require('./src/connections.cjs')(db));
+Object.assign(exports, require('./src/blocking.cjs')(db));
 
 function requireUid(request) {
   const uid = request.auth?.uid;

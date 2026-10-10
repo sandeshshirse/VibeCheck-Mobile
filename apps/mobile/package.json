@@ -19,6 +19,8 @@
     "test:dna-catalogue-ui": "node tests/dna-catalogue-ui.cjs",
     "test:dna-emulator": "node tests/dna-emulator-runner.cjs",
     "test:dna-connections-browser": "node tests/dna-connections-browser.cjs",
+    "test:blocking-emulator": "node --test --experimental-test-isolation=none ../../backend/functions/test/blocking-emulator.test.mjs",
+    "test:blocking-connected-browser": "node tests/blocking-connected-browser.cjs",
     "test:firebase-config": "node tests/firebase-config.cjs",
     "test:auth-routing": "node tests/auth-routing.cjs",
     "test:membership-errors": "node tests/membership-errors.cjs",

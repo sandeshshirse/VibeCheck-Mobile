@@ -21,6 +21,7 @@ if (!process.env.CHROMIUM_PATH) throw new Error('Set CHROMIUM_PATH to installed 
 const expect = baseExpect.configure({ timeout: 30000 });
 const runId = `${Date.now().toString(36)}${randomBytes(4).toString('hex')}`;
 const collegeId = `discover-browser-${runId}`;
+const collegeLabel = `BROWSER TEST ${runId.slice(-6).toUpperCase()}`;
 const uidAt = (index) => `${runId}-u${String(index).padStart(3, '0')}`;
 const emailFor = (name) => `discover-${name}-${runId}@example.test`;
 const password = 'DiscoverBrowser-2026!';
@@ -105,7 +106,7 @@ async function seedStudent(uid, username, displayName, status = 'approved') {
 
 async function seedFixture() {
   await Promise.all([createAccount(accounts.first), createAccount(accounts.second)]);
-  await db.doc(`collegeDirectory/${collegeId}`).set({ collegeId, name: 'Browser Test College', label: 'BROWSER TEST', city: 'Local', emailDomain: 'browser.test', active: true });
+  await db.doc(`collegeDirectory/${collegeId}`).set({ collegeId, name: `Browser Test College ${runId.slice(-6)}`, label: collegeLabel, city: 'Local', emailDomain: 'browser.test', active: true });
   await seedStudent(accounts.first.uid, 'browserfixture', 'Browser Fixture Student');
   await seedStudent(accounts.second.uid, 'browsersecond', 'Browser Second Student');
 
@@ -146,7 +147,7 @@ async function signIn(account) {
   await page.getByRole('button', { name: 'Sign in to local emulator', exact: true }).click();
   const collegeHeading = page.getByRole('heading', { name: 'CHOOSE YOUR COLLEGE', exact: true });
   await expect(collegeHeading).toBeVisible();
-  const collegeButton = page.getByRole('button', { name: /Apply to BROWSER TEST/i });
+  const collegeButton = page.getByRole('button', { name: new RegExp(`Apply to ${collegeLabel}`) });
   await expect(collegeButton).toBeVisible();
   await collegeButton.click();
   const routingError = page.getByRole('alert');
@@ -216,7 +217,9 @@ async function postCallable(name, token, data) {
         firstListFailure.active = false;
         return route.abort('failed');
       }
-      const upstream = await route.fetch();
+      let upstream;
+      try { upstream = await route.fetch(); }
+      catch { await route.abort('failed').catch(() => undefined); return; }
       const body = await upstream.json();
       const requestData = route.request().postDataJSON()?.data || {};
       const headers = route.request().headers();
@@ -242,7 +245,9 @@ async function postCallable(name, token, data) {
       return route.fulfill({ response: upstream });
     });
     await page.route(detailPattern, async (route) => {
-      const upstream = await route.fetch();
+      let upstream;
+      try { upstream = await route.fetch(); }
+      catch { await route.abort('failed').catch(() => undefined); return; }
       if (delayedDetail) {
         const gate = delayedDetail;
         delayedDetail = null;
@@ -296,7 +301,7 @@ async function postCallable(name, token, data) {
 
     const detailName = displayNameFor(5);
     await page.getByRole('button', { name: `View ${detailName}'s profile`, exact: true }).click();
-    await expect(page.getByText(/Connected profile data is limited to public fields/)).toBeVisible();
+    await expect(page.getByText(/Only public profile fields are shown here\. Chat, matching scores and private answers are unavailable\./)).toBeVisible();
     const detailAxe = await new AxeBuilder({ page }).analyze();
     expect(detailAxe.violations, JSON.stringify(detailAxe.violations)).toEqual([]);
     await page.goBack();
@@ -312,7 +317,7 @@ async function postCallable(name, token, data) {
     await expect(search).toBeVisible();
     detailGate.release.resolve();
     await detailGate.completed.promise;
-    await expect(page.getByText(/Connected profile data is limited to public fields/)).toHaveCount(0);
+    await expect(page.getByText(/Only public profile fields are shown here/)).toHaveCount(0);
     expect(page.url()).toContain('/discover');
 
     // Hold a successful old list response, update its server record, then
@@ -385,4 +390,4 @@ async function postCallable(name, token, data) {
     if (server?.listening) await new Promise((resolve) => server.close(resolve));
     await cleanupFixture();
   }
-})().catch((error) => { console.error(error.stack || error.message); process.exitCode = 1; });
+})().catch((error) => { console.error(sanitized(error.stack || error.message)); process.exitCode = 1; });

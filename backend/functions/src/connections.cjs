@@ -1,6 +1,7 @@
 const { createHash } = require('node:crypto');
 const { FieldPath, FieldValue } = require('firebase-admin/firestore');
 const { onCall, HttpsError } = require('firebase-functions/v2/https');
+const { readPairBlocks, blockedFailure } = require('./blocking.cjs');
 
 const PAGE_SIZE = 40;
 const STATES = new Set(['pending', 'accepted', 'declined', 'cancelled', 'removed']);
@@ -104,7 +105,9 @@ module.exports = function connectionHandlers(db) {
       const ref = db.doc(`colleges/${data.collegeId}/connections/${pair.id}`);
       return db.runTransaction(async (tx) => {
         await authorizePair(tx, data.collegeId, uid, data.targetUid);
+        const blocks = await readPairBlocks(tx, db, data.collegeId, uid, data.targetUid);
         const current = await tx.get(ref);
+        if (blocks.blocked) blockedFailure();
         const record = relationshipRecord(current, data.collegeId, uid);
         if (record?.status === 'accepted') return { status: 'accepted', duplicate: true, reciprocal: false };
         if (record?.status === 'pending' && record.senderUid === uid && record.recipientUid === data.targetUid) {
@@ -146,13 +149,14 @@ module.exports = function connectionHandlers(db) {
           const record = relationshipRecord(snapshot, data.collegeId, uid);
           if (!record || !['pending', 'accepted'].includes(record.status)) continue;
           const otherUid = record.senderUid === uid ? record.recipientUid : record.senderUid;
-          const [member, setup, profile] = await Promise.all([
+          const [blocks, member, setup, profile] = await Promise.all([
+            readPairBlocks(tx, db, data.collegeId, uid, otherUid),
             tx.get(db.doc(`colleges/${data.collegeId}/members/${otherUid}`)),
             tx.get(db.doc(`colleges/${data.collegeId}/studentOnboarding/${otherUid}`)),
             tx.get(db.doc(`colleges/${data.collegeId}/publicProfiles/${otherUid}`)),
           ]);
           const student = publicCard(profile);
-          if (!approvedStudent(member) || !completedSetup(setup) || !student) continue;
+          if (blocks.blocked || !approvedStudent(member) || !completedSetup(setup) || !student) continue;
           candidates.push({
             otherUid,
             status: record.status,
@@ -177,7 +181,9 @@ module.exports = function connectionHandlers(db) {
       const ref = db.doc(`colleges/${data.collegeId}/connections/${pair.id}`);
       return db.runTransaction(async (tx) => {
         await authorizePair(tx, data.collegeId, uid, data.senderUid);
+        const blocks = await readPairBlocks(tx, db, data.collegeId, uid, data.senderUid);
         const snapshot = await tx.get(ref);
+        if (blocks.blocked) blockedFailure();
         const record = relationshipRecord(snapshot, data.collegeId, uid);
         if (!record) fail('not-found', 'This connection request is unavailable.');
         if (record.recipientUid !== uid || record.senderUid !== data.senderUid) fail('permission-denied', 'Only the request recipient can respond.');
@@ -200,7 +206,9 @@ module.exports = function connectionHandlers(db) {
       const ref = db.doc(`colleges/${data.collegeId}/connections/${pair.id}`);
       return db.runTransaction(async (tx) => {
         await authorizePair(tx, data.collegeId, uid, data.recipientUid);
+        const blocks = await readPairBlocks(tx, db, data.collegeId, uid, data.recipientUid);
         const snapshot = await tx.get(ref);
+        if (blocks.blocked) blockedFailure();
         const record = relationshipRecord(snapshot, data.collegeId, uid);
         if (!record) fail('not-found', 'This outgoing request is unavailable.');
         if (record.senderUid !== uid || record.recipientUid !== data.recipientUid) fail('permission-denied', 'Only the request sender can cancel.');
@@ -218,7 +226,9 @@ module.exports = function connectionHandlers(db) {
       const ref = db.doc(`colleges/${data.collegeId}/connections/${pair.id}`);
       return db.runTransaction(async (tx) => {
         await authorizePair(tx, data.collegeId, uid, data.otherUid);
+        const blocks = await readPairBlocks(tx, db, data.collegeId, uid, data.otherUid);
         const snapshot = await tx.get(ref);
+        if (blocks.blocked) blockedFailure();
         const record = relationshipRecord(snapshot, data.collegeId, uid);
         if (!record) fail('not-found', 'This connection is unavailable.');
         if (!record.participantUids.includes(uid) || !record.participantUids.includes(data.otherUid)) fail('permission-denied', 'Only a connection participant can remove it.');

@@ -35,6 +35,15 @@ service cloud.firestore {
       return /databases/$(database)/documents/colleges/$(collegeId)/studentOnboarding/$(uid);
     }
 
+    function studentBlockPath(collegeId, blockerUid, blockedUid) {
+      return /databases/$(database)/documents/colleges/$(collegeId)/studentBlocks/$(blockerUid)/targets/$(blockedUid);
+    }
+
+    function noStudentBlock(collegeId, a, b) {
+      return !exists(studentBlockPath(collegeId, a, b))
+        && !exists(studentBlockPath(collegeId, b, a));
+    }
+
     function completedStudent(collegeId, uid) {
       return approvedStudent(collegeId, uid)
         && exists(onboardingPath(collegeId, uid))
@@ -50,8 +59,16 @@ service cloud.firestore {
 
     match /colleges/{collegeId}/sharedDNA/{uid}/answers/{questionId} {
       allow get, list: if signedIn() && completedStudent(collegeId, request.auth.uid)
-        && completedStudent(collegeId, uid) && resource.data.audience == 'college';
+        && completedStudent(collegeId, uid)
+        && resource.data.ownerUid == uid
+        && resource.data.collegeId == collegeId
+        && resource.data.audience == 'college'
+        && noStudentBlock(collegeId, request.auth.uid, uid);
       allow write: if false;
+    }
+
+    match /colleges/{collegeId}/studentBlocks/{blockerUid}/targets/{blockedUid} {
+      allow read, write: if false;
     }
 
     match /colleges/{collegeId}/dnaHighlights/{uid} {

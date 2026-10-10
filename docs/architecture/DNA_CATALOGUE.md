@@ -28,9 +28,11 @@ See STATUS.md for actual verification results; native testing remains pending.
 - Canonical private reads require authenticated ownership and approved student
   membership. Other students, other colleges and VPs are denied. College-shared
   answers require both users to have approved student membership and completed
-  onboarding in the same college. Connection-shared answers are callable-only:
+  onboarding in the same college and neither may have blocked the other.
+  Connection-shared answers are callable-only:
   both users must remain eligible and their canonical connection must currently
-  be accepted. All client writes and private collection lists are denied.
+  be accepted, with no block in either direction. All client writes and private
+  collection lists are denied.
   Trusted handlers authorize membership and relationship state on every read.
 
 `saveDNAAnswer`, `saveDNAHighlights` and `shareDNAAnswer` infer owner from Auth,

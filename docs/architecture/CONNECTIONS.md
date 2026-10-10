@@ -45,6 +45,46 @@ mutation revalidates both participants' approved student membership and
 completed onboarding in this college. Revoked or newly ineligible peers are
 omitted from reads and cannot be acted on.
 
+## Student block lifecycle and access policy
+
+Blocking is an explicit, confirmed student action. A private record is stored
+at `colleges/{collegeId}/studentBlocks/{blockerUid}/targets/{blockedUid}`;
+only the blocker and trusted backend may access it, and clients cannot read or
+write any block record. Blocker and target must be distinct approved,
+completed students in the same college when a new block is created. UIDs and
+college paths are validated by the callable; the caller UID comes from Auth.
+A blocked peer receives only a neutral unavailable result and is never told
+who blocked them.
+
+Block is idempotent. In one Firestore transaction the callable checks the
+block record, validates both students, writes the block if absent, and removes
+the canonical connection pair if present (pending or accepted). Connection
+request, response, list, and block operations read both directional block
+records transactionally; either direction therefore denies the operation.
+Concurrent request/accept/share transactions conflict with a committed block
+and retry against the new block state. Every Discover candidate and peer
+shared-answer read also checks both directions. Pagination advances by
+examined candidates even when blocked candidates are filtered, so later
+eligible profiles remain reachable.
+
+Only the blocker can list or remove their own records. The list is
+callable-only and may include an allowlisted public card when one exists;
+otherwise it shows a neutral unavailable entry. Unblock validates Auth
+ownership of the private record and does not require the target to remain
+eligible or have a profile. The blocker must remain an approved student in
+that college to use the student Safety screen; after the blocker is restored
+to eligible membership, the list and unblock action are available again. An
+ineligible target never traps an eligible blocker. Unblock deletes only the
+block record: it never recreates a relationship or restores answer consent.
+A new connection and explicit DNA sharing are required.
+
+Blocking denies requests/acceptance, hides the pair from Discover and
+connection lists, and prevents peer `readSharedDNA` access for both college
+and connections audiences. The owner retains access to canonical answers.
+Shared-answer views recheck on each request and while focused; refresh/recheck
+clears visible content when access is unavailable. Previously downloaded,
+copied or remembered content cannot be recalled.
+
 All relationship documents remain server-only. No participant read rule or
 listener is added. The owner-only `publicProfiles` direct-read policy remains
 unchanged; peer cards are projected by trusted handlers.

@@ -251,4 +251,23 @@ test('shared DNA direct reads require completed student access and never expose 
   await assertFails(getDoc(doc(user(owner), connectionsPath)));
   await assertFails(getDocs(collection(user(reader), 'colleges', north, 'sharedDNA', owner, 'answers')));
   await assertFails(setDoc(doc(user(owner), connectionsPath), { audience: 'college' }));
+
+  const forwardBlock = `colleges/${north}/studentBlocks/${owner}/targets/${reader}`;
+  const reverseBlock = `colleges/${north}/studentBlocks/${reader}/targets/${owner}`;
+  const privatePath = `colleges/${north}/privateDNA/${owner}`;
+  await seedDoc(privatePath, { ownerUid: owner, collegeId: north, answers: ['private fixture'] });
+  await seedDoc(forwardBlock, { blockerUid: owner, blockedUid: reader, collegeId: north });
+  await assertFails(getDoc(doc(user(reader), collegePath)), 'a block in the owner-to-reader direction denies peer college-answer reads');
+  await assertSucceeds(getDoc(doc(user(owner), privatePath)), 'blocking does not affect owner access to canonical private answers');
+  await assertFails(getDoc(doc(user(reader), privatePath)));
+  await assertFails(getDoc(doc(user(owner), forwardBlock)), 'blocker record is not directly readable');
+  await assertFails(getDoc(doc(user(reader), forwardBlock)), 'blocker record is not readable by the blocked student');
+  await assertFails(getDocs(collection(user(owner), 'colleges', north, 'studentBlocks', owner, 'targets')));
+  await assertFails(getDocs(collection(user(reader), 'colleges', north, 'studentBlocks', owner, 'targets')));
+  await assertFails(setDoc(doc(user(owner), `colleges/${north}/studentBlocks/${owner}/targets/${unrelated}`), { blockerUid: owner, blockedUid: unrelated, collegeId: north }));
+  await testEnv.withSecurityRulesDisabled((context) => deleteDoc(doc(context.firestore(), forwardBlock)));
+  await seedDoc(reverseBlock, { blockerUid: reader, blockedUid: owner, collegeId: north });
+  await assertFails(getDoc(doc(user(reader), collegePath)), 'a block in the reader-to-owner direction also denies peer reads');
+  await testEnv.withSecurityRulesDisabled((context) => deleteDoc(doc(context.firestore(), reverseBlock)));
+  await assertSucceeds(getDoc(doc(user(reader), collegePath)), 'removing the block restores only existing college-audience access');
 });

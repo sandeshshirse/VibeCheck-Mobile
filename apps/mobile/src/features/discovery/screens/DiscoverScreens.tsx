@@ -16,6 +16,7 @@ import {
   PrimaryAction,
   Heading,
   CircleButton,
+  Sheet,
 } from "../../../shared/components/Primitives";
 import { Icon, StudentAvatar } from "../../../shared/components/Artwork";
 import { DNACard } from "../../../shared/components/DNACard";
@@ -420,10 +421,13 @@ function ConnectedDiscoverScreen({ navigation }: any) {
 
 function ConnectedStudentScreen({ navigation, route }: any) {
   const auth = useFirebaseSession();
-  const { mutual } = useConnections();
+  const { mutual, blockStudent } = useConnections();
   const [student, setStudent] = useState<DiscoverStudent | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [confirmBlock, setConfirmBlock] = useState(false);
+  const [blockBusy, setBlockBusy] = useState(false);
+  const [blockError, setBlockError] = useState("");
   const request = useRef(0);
   const uid = route.params?.id;
   useFocusEffect(useCallback(() => {
@@ -434,7 +438,13 @@ function ConnectedStudentScreen({ navigation, route }: any) {
     return () => { active = false; request.current += 1; };
   }, [auth.selectedCollegeId, uid]));
   return <Frame navigation={navigation} brand="VIBECHECK / PEOPLE" title={loading ? "LOADING PROFILE…" : student ? "SOMEONE\nWORTH A HELLO." : "PROFILE UNAVAILABLE."} footer={student ? <RequestAction student={student} navigation={navigation} /> : undefined}>
-    {loading ? <ActivityIndicator color={c.ink} /> : student ? <View style={s.hero}><StudentAvatar variant={student.avatar.replace("preset-", "") as any} size={124} /><Text accessibilityRole="header" style={s.heroName}>{student.displayName}</Text><Text style={s.body}>@{student.username}</Text><Text style={s.line}>{student.bio}</Text><Text style={s.footnote}>Only public profile fields are shown here. Chat, matching scores and private answers are unavailable.</Text>{mutual.includes(student.uid) && <PrimaryAction label={`View answers ${student.displayName} shared with accepted connections`} onPress={() => navigation.navigate("SharedAnswers", { ownerUid: student.uid, ownerName: student.displayName })} />}</View> : <View style={s.empty}><Text style={s.body}>{error || "This student profile is unavailable."}</Text><PrimaryAction label="Retry" onPress={() => navigation.replace("Student", { id: uid })} /></View>}
+    {loading ? <ActivityIndicator color={c.ink} /> : student ? <View style={s.hero}><StudentAvatar variant={student.avatar.replace("preset-", "") as any} size={124} /><Text accessibilityRole="header" style={s.heroName}>{student.displayName}</Text><Text style={s.body}>@{student.username}</Text><Text style={s.line}>{student.bio}</Text><Text style={s.footnote}>Only public profile fields are shown here. Chat, matching scores and private answers are unavailable.</Text>{mutual.includes(student.uid) && <PrimaryAction label={`View answers ${student.displayName} shared with accepted connections`} onPress={() => navigation.navigate("SharedAnswers", { ownerUid: student.uid, ownerName: student.displayName })} />}<PrimaryAction label={`Block ${student.displayName}`} onPress={() => { setBlockError(""); setConfirmBlock(true); }} /></View> : <View style={s.empty}><Text style={s.body}>{error || "This student profile is unavailable."}</Text><PrimaryAction label="Retry" onPress={() => navigation.replace("Student", { id: uid })} /></View>}
+    <Sheet visible={confirmBlock} title="Block this student?" onClose={() => !blockBusy && setConfirmBlock(false)}>
+      <Text style={s.body}>They will be hidden from Discover and future shared-answer reads will stop. Any existing request or connection will be removed. They will not be told who blocked them. You can unblock them in Profile settings; unblocking does not restore a connection or answer sharing.</Text>
+      {blockError ? <Text accessibilityRole="alert" style={s.body}>{blockError}</Text> : null}
+      <PrimaryAction label="Keep student unblocked" disabled={blockBusy} onPress={() => setConfirmBlock(false)} />
+      <PrimaryAction label={blockError ? "Retry block" : "Confirm block"} disabled={blockBusy} onPress={async () => { if (typeof uid !== "string") return; setBlockBusy(true); setBlockError(""); try { await blockStudent(uid); setConfirmBlock(false); navigation.goBack(); } catch (cause) { setBlockError(cause instanceof Error ? cause.message : "Could not block this student. Retry."); } finally { setBlockBusy(false); } }} />
+    </Sheet>
   </Frame>;
 }
 

@@ -1,5 +1,6 @@
 const { onCall, HttpsError } = require('firebase-functions/v2/https');
 const { FieldPath } = require('firebase-admin/firestore');
+const { readPairBlocks } = require('./blocking.cjs');
 
 function validateRequest(request, allowedFields) {
   // This slice is deliberately available only on the local demo backend.
@@ -134,19 +135,17 @@ module.exports = function discoveryHandlers(db) {
         for (const profile of page.docs) {
           if (profile.id === uid) continue;
 
-          const member = await tx.get(
-            db.doc(`colleges/${data.collegeId}/members/${profile.id}`)
-          );
-          const setup = await tx.get(
-            db.doc(
-              `colleges/${data.collegeId}/studentOnboarding/${profile.id}`
-            )
-          );
+          const [blocks, member, setup] = await Promise.all([
+            readPairBlocks(tx, db, data.collegeId, uid, profile.id),
+            tx.get(db.doc(`colleges/${data.collegeId}/members/${profile.id}`)),
+            tx.get(db.doc(`colleges/${data.collegeId}/studentOnboarding/${profile.id}`)),
+          ]);
 
           const card = publicCard(profile);
           if (
             approvedStudent(member) &&
             completedSetup(setup) &&
+            !blocks.blocked &&
             card
           ) {
             students.push(card);
@@ -175,24 +174,18 @@ module.exports = function discoveryHandlers(db) {
       return db.runTransaction(async (tx) => {
         await authorize(tx, data.collegeId, uid);
 
-        const member = await tx.get(
-          db.doc(`colleges/${data.collegeId}/members/${data.studentUid}`)
-        );
-        const setup = await tx.get(
-          db.doc(
-            `colleges/${data.collegeId}/studentOnboarding/${data.studentUid}`
-          )
-        );
-        const profile = await tx.get(
-          db.doc(
-            `colleges/${data.collegeId}/publicProfiles/${data.studentUid}`
-          )
-        );
+        const [blocks, member, setup, profile] = await Promise.all([
+          readPairBlocks(tx, db, data.collegeId, uid, data.studentUid),
+          tx.get(db.doc(`colleges/${data.collegeId}/members/${data.studentUid}`)),
+          tx.get(db.doc(`colleges/${data.collegeId}/studentOnboarding/${data.studentUid}`)),
+          tx.get(db.doc(`colleges/${data.collegeId}/publicProfiles/${data.studentUid}`)),
+        ]);
 
         const student = publicCard(profile);
         if (
           !approvedStudent(member) ||
           !completedSetup(setup) ||
+          blocks.blocked ||
           !student
         ) {
           throw new HttpsError(

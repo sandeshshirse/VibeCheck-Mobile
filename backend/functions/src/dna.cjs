@@ -1,4 +1,5 @@
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
+const { readPairBlocks } = require('./blocking.cjs');
 const { Timestamp } = require("firebase-admin/firestore");
 const { createHash } = require("node:crypto");
 const {
@@ -197,6 +198,8 @@ module.exports = (db) => {
             !relation.get("acceptedAt")
           )
             continue;
+          const blocks = await readPairBlocks(tx, db, d.collegeId, uid, otherUid);
+          if (blocks.blocked) continue;
           const [member, setup] = await Promise.all([
             tx.get(db.doc(`colleges/${d.collegeId}/members/${otherUid}`)),
             tx.get(db.doc(`colleges/${d.collegeId}/studentOnboarding/${otherUid}`)),
@@ -311,6 +314,9 @@ module.exports = (db) => {
           throw new HttpsError("invalid-argument", "Choose a supported sharing audience.");
         await completeStudent(tx, db, d.collegeId, uid);
         await completeStudent(tx, db, d.collegeId, d.ownerUid);
+        const blocks = await readPairBlocks(tx, db, d.collegeId, uid, d.ownerUid);
+        if (blocks.blocked)
+          throw new HttpsError('not-found', 'This shared content is unavailable.');
         let pairId = null;
         let acceptedAt = null;
         if (audience === "connections") {
