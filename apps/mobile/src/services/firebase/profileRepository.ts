@@ -28,25 +28,6 @@ function cleanCollegeId(collegeId: string): string {
   return value;
 }
 
-function validatePublicProfile(profile: PublicProfile): void {
-  if (profile.username.trim().length < 2 || profile.username.length > 32) {
-    throw new ProfileValidationError(
-      "Username must contain 2 to 32 characters.",
-    );
-  }
-  if (profile.bio.length > 280)
-    throw new ProfileValidationError("Bio must be 280 characters or fewer.");
-  if (
-    profile.sharedTraits.length > 8 ||
-    profile.sharedTraits.some((trait) => typeof trait !== "string")
-  ) {
-    throw new ProfileValidationError("Share no more than eight valid traits.");
-  }
-  if (profile.avatar !== null && profile.avatar.length > 2048) {
-    throw new ProfileValidationError("Avatar reference is too long.");
-  }
-}
-
 function validatePrivateRecord(
   record: Pick<PrivateUserRecord, "originalName" | "phone">,
 ): void {
@@ -122,6 +103,8 @@ export function watchPublicProfile(
   onError: (error: Error) => void = () => undefined,
 ): Unsubscribe {
   const { firestore } = requireFirebaseServices();
+  // Rules allow this direct read only when uid is the signed-in approved
+  // student's own UID. Peer profiles belong behind discovery callables.
   return onSnapshot(
     doc(
       firestore,
@@ -133,33 +116,6 @@ export function watchPublicProfile(
     (snapshot) =>
       onProfile(snapshot.exists() ? (snapshot.data() as PublicProfile) : null),
     onError,
-  );
-}
-
-/** Explicit owner action only. Preview/sample profiles are never migrated automatically. */
-export async function saveMyPublicProfile(
-  collegeId: string,
-  uid: string,
-  profile: PublicProfile,
-): Promise<void> {
-  validatePublicProfile(profile);
-  const { firestore } = requireFirebaseServices();
-  await setDoc(
-    doc(
-      firestore,
-      "colleges",
-      cleanCollegeId(collegeId),
-      "publicProfiles",
-      uid,
-    ),
-    {
-      username: profile.username.trim(),
-      avatar: profile.avatar,
-      bio: profile.bio.trim(),
-      sharedTraits: profile.sharedTraits,
-      updatedAt: serverTimestamp(),
-    },
-    { merge: true },
   );
 }
 

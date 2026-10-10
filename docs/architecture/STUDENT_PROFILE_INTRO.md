@@ -9,7 +9,7 @@ Approved student membership is necessary but does not complete onboarding. Serve
 | Record | Contents and permissions |
 | --- | --- |
 | `usernames/{username}` | Global UID reservation; backend-only, no client reads/writes. |
-| `colleges/{collegeId}/publicProfiles/{uid}` | Username, deliberately chosen public display name, bio, `preset-N` avatar, empty shared traits. Approved same-college reads; backend writes. No email, phone, ID, verification name or answers. |
+| `colleges/{collegeId}/publicProfiles/{uid}` | Username, deliberately chosen public display name, bio, `preset-N` avatar, empty shared traits. Direct Firestore `get` is owner-only for an approved student; direct list and peer reads are denied. Discover callables authorize eligible same-college peers and return a field allowlist. Backend transactions write profiles after reserving the username. No email, phone, ID, verification name or answers. |
 | `colleges/{collegeId}/studentOnboarding/{uid}` | Profile setup, private answers, revision, summary, completion. Approved student owner get only; no client list/write or VP access. |
 
 `saveStudentProfile` checks membership inside the same transaction as global username reservation and publication. Per PRD, usernames use **4–20 lowercase letters only**; display name is 1–40 characters, bio at most 140, preset avatar 0–8. Conflicts return `already-exists`; same-owner retries are safe. Username changes and photo uploads are deferred. Profile's existing edit sheet saves display name, bio and avatar. Expanded interests remain preview-only.

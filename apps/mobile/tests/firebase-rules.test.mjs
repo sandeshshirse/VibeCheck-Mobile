@@ -1,24 +1,33 @@
 import assert from 'node:assert/strict';
+import { randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { after, before, beforeEach, test } from 'node:test';
+import { after, before, test } from 'node:test';
 import { assertFails, assertSucceeds, initializeTestEnvironment } from '@firebase/rules-unit-testing';
-import { collection, doc, getDoc, getDocs, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore';
+import { collection, deleteDoc, doc, getDoc, getDocs, limit, query, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const projectId = 'demo-vibecheck-local';
+const runId = randomBytes(6).toString('hex');
+const north = `rules-${runId}-north`;
+const south = `rules-${runId}-south`;
+const uid = (name) => `rules-${runId}-${name}`;
 const profile = {
-  username: 'campusfriend',
-  avatar: null,
+  username: `student${runId}`,
+  displayName: 'Synthetic Student',
+  avatar: 'preset-1',
   bio: 'A short public bio',
-  sharedTraits: ['curious'],
-  updatedAt: serverTimestamp(),
+  sharedTraits: [],
+  updatedAt: new Date(),
 };
 
 let testEnv;
+const createdPaths = new Set();
 
 before(async () => {
+  assert.equal(process.env.GCLOUD_PROJECT, projectId, 'rules tests must stay on demo-vibecheck-local');
+  assert.ok(process.env.FIRESTORE_EMULATOR_HOST, 'refusing to connect without Firestore emulator');
   testEnv = await initializeTestEnvironment({
     projectId,
     firestore: {
@@ -29,124 +38,169 @@ before(async () => {
   });
 });
 
-beforeEach(async () => testEnv.clearFirestore());
-after(async () => testEnv?.cleanup());
-
-async function seedMembers(entries) {
+after(async () => {
+  if (!testEnv) return;
+  // Remove only documents this run created. Never clear shared emulator data.
   await testEnv.withSecurityRulesDisabled(async (context) => {
-    const firestore = context.firestore();
-    await Promise.all(
-      entries.map(({ collegeId, uid, status = 'approved', role = 'student' }) =>
-        setDoc(doc(firestore, 'colleges', collegeId, 'members', uid), { status, role }),
-      ),
-    );
+    const db = context.firestore();
+    await Promise.all([...createdPaths].map((pathName) => deleteDoc(doc(db, pathName))));
   });
+  await testEnv.cleanup();
+});
+
+async function seedDoc(pathName, data) {
+  createdPaths.add(pathName);
+  await testEnv.withSecurityRulesDisabled((context) => setDoc(doc(context.firestore(), pathName), data));
 }
 
-function user(uid, token = {}) {
-  return testEnv.authenticatedContext(uid, token).firestore();
+async function seedMember(collegeId, name, { status = 'approved', role = 'student' } = {}) {
+  const memberUid = uid(name);
+  await seedDoc(`colleges/${collegeId}/members/${memberUid}`, { status, role });
+  return memberUid;
 }
 
-test('unauthenticated clients cannot read private profiles, college profiles, or memberships', async () => {
+async function seedPublicProfile(collegeId, profileUid, data = profile) {
+  await seedDoc(`colleges/${collegeId}/publicProfiles/${profileUid}`, data);
+}
+
+function user(userUid, token = {}) {
+  return testEnv.authenticatedContext(userUid, token).firestore();
+}
+
+function publicProfileRef(db, collegeId, profileUid) {
+  return doc(db, 'colleges', collegeId, 'publicProfiles', profileUid);
+}
+
+test('signed-out clients cannot read profiles, memberships, private data, directory or enrollment', async () => {
+  const owner = await seedMember(north, 'signedout-owner');
+  await seedPublicProfile(north, owner);
   const db = testEnv.unauthenticatedContext().firestore();
-  await assertFails(getDoc(doc(db, 'privateUsers', 'alice')));
-  await assertFails(getDoc(doc(db, 'colleges', 'north', 'publicProfiles', 'alice')));
-  await assertFails(getDoc(doc(db, 'colleges', 'north', 'members', 'alice')));
-  await assertFails(setDoc(doc(db, 'colleges', 'north', 'publicProfiles', 'alice'), profile));
-  await assertFails(setDoc(doc(db, 'privateUsers', 'alice'), {
-    originalName: 'Alice Example', phone: '555-0000', createdAt: serverTimestamp(), updatedAt: serverTimestamp(),
-  }));
-  await assertFails(getDoc(doc(db, 'collegeDirectory', 'north')));
-  await assertFails(getDoc(doc(db, 'colleges', 'north', 'enrollments', 'alice')));
-  await assertFails(setDoc(doc(db, 'collegeEmailVerifications', 'alice'), { status: 'verified' }));
+  await assertFails(getDoc(doc(db, 'privateUsers', owner)));
+  await assertFails(getDoc(publicProfileRef(db, north, owner)));
+  await assertFails(getDoc(doc(db, 'colleges', north, 'members', owner)));
+  await assertFails(getDocs(collection(db, 'colleges', north, 'publicProfiles')));
+  await assertFails(setDoc(publicProfileRef(db, north, owner), profile));
+  await assertFails(getDoc(doc(db, 'collegeDirectory', north)));
+  await assertFails(getDoc(doc(db, 'colleges', north, 'enrollments', owner)));
+  await assertFails(setDoc(doc(db, 'collegeEmailVerifications', owner), { status: 'verified' }));
 });
 
-test('approved members read college profiles but all profile writes require trusted username transactions', async () => {
-  await seedMembers([
-    { collegeId: 'north', uid: 'alice' },
-    { collegeId: 'north', uid: 'bob' },
-  ]);
-  const aliceDb = user('alice');
-  await testEnv.withSecurityRulesDisabled((context) => setDoc(doc(context.firestore(), 'colleges', 'north', 'publicProfiles', 'alice'), { ...profile, updatedAt: new Date() }));
-  await assertFails(setDoc(doc(aliceDb, 'colleges', 'north', 'publicProfiles', 'alice'), profile));
-  await assertSucceeds(getDoc(doc(aliceDb, 'colleges', 'north', 'publicProfiles', 'alice')));
-  await assertFails(updateDoc(doc(aliceDb, 'colleges', 'north', 'publicProfiles', 'alice'), {
-    bio: 'Updated public bio',
-    updatedAt: serverTimestamp(),
-  }));
-  await assertFails(setDoc(doc(aliceDb, 'colleges', 'north', 'publicProfiles', 'alice'), {
-    ...profile,
-    phone: '555-0000',
-  }));
-  await assertFails(setDoc(doc(aliceDb, 'colleges', 'north', 'publicProfiles', 'alice'), {
-    ...profile,
-    idDocumentPath: 'verification/alice/id.jpg',
-  }));
-  await assertFails(setDoc(doc(aliceDb, 'colleges', 'north', 'publicProfiles', 'bob'), profile));
-  await assertFails(updateDoc(doc(aliceDb, 'colleges', 'north', 'members', 'alice'), { role: 'vp' }));
-  await assertFails(updateDoc(doc(aliceDb, 'colleges', 'north', 'members', 'alice'), { role: 'admin' }));
-});
-test('introductory answers, completion and username reservations are private and server-controlled', async () => {
-  await seedMembers([{ collegeId: 'north', uid: 'alice' }, { collegeId: 'north', uid: 'bob' }, { collegeId: 'north', uid: 'vp', role: 'vp' }]);
-  await testEnv.withSecurityRulesDisabled((context) => setDoc(doc(context.firestore(), 'colleges', 'north', 'studentOnboarding', 'alice'), { answers: ['private'], introComplete: true }));
-  await assertSucceeds(getDoc(doc(user('alice'), 'colleges', 'north', 'studentOnboarding', 'alice')));
-  await assertFails(getDoc(doc(user('bob'), 'colleges', 'north', 'studentOnboarding', 'alice')));
-  await assertFails(getDoc(doc(user('vp'), 'colleges', 'north', 'studentOnboarding', 'alice')));
-  await assertFails(getDoc(doc(user('vp'), 'colleges', 'north', 'studentOnboarding', 'vp')));
-  await assertFails(getDoc(doc(testEnv.unauthenticatedContext().firestore(), 'colleges', 'north', 'studentOnboarding', 'alice')));
-  await assertFails(updateDoc(doc(user('alice'), 'colleges', 'north', 'studentOnboarding', 'alice'), { introComplete: true }));
-  await assertFails(getDoc(doc(user('alice'), 'usernames', 'campusfriend')));
-  await assertFails(setDoc(doc(user('alice'), 'usernames', 'campusfriend'), { uid: 'alice' }));
-  await seedMembers([{ collegeId: 'north', uid: 'alice', status: 'rejected' }]);
-  await assertFails(getDoc(doc(user('alice'), 'colleges', 'north', 'studentOnboarding', 'alice')));
+test('only an approved student can directly get their own profile; peers and all list/query reads use callables', async () => {
+  const owner = await seedMember(north, 'owner');
+  const peer = await seedMember(north, 'peer');
+  const viewer = await seedMember(north, 'viewer');
+  await seedPublicProfile(north, owner);
+  await seedPublicProfile(north, peer);
+  await seedPublicProfile(north, viewer);
+
+  const ownerDb = user(owner);
+  const viewerDb = user(viewer);
+  await assertSucceeds(getDoc(publicProfileRef(ownerDb, north, owner)));
+  await assertFails(getDoc(publicProfileRef(viewerDb, north, owner)));
+  await assertFails(getDoc(publicProfileRef(viewerDb, north, peer)));
+  await assertFails(getDocs(collection(viewerDb, 'colleges', north, 'publicProfiles')));
+  await assertFails(getDocs(query(collection(viewerDb, 'colleges', north, 'publicProfiles'), limit(1))));
+  await assertFails(setDoc(publicProfileRef(ownerDb, north, owner), profile));
+  await assertFails(updateDoc(publicProfileRef(ownerDb, north, owner), { bio: 'Changed', updatedAt: serverTimestamp() }));
+  await assertFails(setDoc(publicProfileRef(ownerDb, north, uid('forged')), { ...profile, phone: '5550100' }));
+  await assertFails(setDoc(publicProfileRef(ownerDb, north, uid('forged-id')), { ...profile, idDocumentPath: 'private/id.jpg' }));
+  await assertFails(updateDoc(doc(ownerDb, 'colleges', north, 'members', owner), { role: 'vp' }));
+  await assertFails(updateDoc(doc(ownerDb, 'colleges', north, 'members', owner), { role: 'admin' }));
 });
 
-test('private records are owner-only and cannot contain membership or ID fields', async () => {
-  const aliceDb = user('alice');
-  const privateRecord = doc(aliceDb, 'privateUsers', 'alice');
+test('owner profile and onboarding restoration work during incomplete setup; peers and VPs cannot read onboarding', async () => {
+  const owner = await seedMember(north, 'setup-owner');
+  const peer = await seedMember(north, 'setup-peer');
+  const vp = await seedMember(north, 'setup-vp', { role: 'vp' });
+  await seedPublicProfile(north, owner);
+  await seedDoc(`colleges/${north}/studentOnboarding/${owner}`, { profileComplete: true, introComplete: false, answers: ['private'] });
+
+  await assertSucceeds(getDoc(publicProfileRef(user(owner), north, owner)));
+  await assertSucceeds(getDoc(doc(user(owner), 'colleges', north, 'studentOnboarding', owner)));
+  await assertFails(getDoc(publicProfileRef(user(peer), north, owner)));
+  await assertFails(getDocs(collection(user(peer), 'colleges', north, 'publicProfiles')));
+  await assertFails(getDoc(doc(user(peer), 'colleges', north, 'studentOnboarding', owner)));
+  await assertFails(getDoc(doc(user(vp), 'colleges', north, 'studentOnboarding', owner)));
+  await assertFails(getDoc(publicProfileRef(user(vp), north, vp)));
+  await assertFails(updateDoc(doc(user(owner), 'colleges', north, 'studentOnboarding', owner), { introComplete: true }));
+  await assertFails(getDoc(doc(user(owner), 'usernames', profile.username)));
+  await assertFails(setDoc(doc(user(owner), 'usernames', profile.username), { uid: owner }));
+});
+
+test('pending, rejected and revoked students and VP owners cannot read public profiles or query peers', async () => {
+  const pending = await seedMember(north, 'pending', { status: 'pending' });
+  const rejected = await seedMember(north, 'rejected', { status: 'rejected' });
+  const revoked = uid('revoked');
+  const vp = await seedMember(north, 'vp-reader', { role: 'vp' });
+  const peer = await seedMember(north, 'status-peer');
+  await seedPublicProfile(north, pending);
+  await seedPublicProfile(north, rejected);
+  await seedPublicProfile(north, revoked);
+  await seedPublicProfile(north, vp);
+  await seedPublicProfile(north, peer);
+  // A missing membership is the revoked state; no client mutation is used.
+
+  for (const deniedUid of [pending, rejected, revoked, vp]) {
+    const db = user(deniedUid);
+    await assertFails(getDoc(publicProfileRef(db, north, deniedUid)), `${deniedUid} owner read`);
+    await assertFails(getDoc(publicProfileRef(db, north, peer)), `${deniedUid} peer read`);
+    await assertFails(getDocs(collection(db, 'colleges', north, 'publicProfiles')), `${deniedUid} list`);
+  }
+  await assertFails(getDoc(doc(user(rejected), 'colleges', north, 'studentOnboarding', rejected)));
+});
+
+test('approved and completed viewers still cannot directly read eligible or ineligible peer profiles or cross-college profiles', async () => {
+  const viewer = await seedMember(north, 'complete-viewer');
+  const eligible = await seedMember(north, 'eligible-target');
+  const missingSetup = await seedMember(north, 'incomplete-target');
+  const pending = await seedMember(north, 'pending-target', { status: 'pending' });
+  const otherCollege = await seedMember(south, 'cross-college-target');
+  await seedPublicProfile(north, viewer);
+  await seedPublicProfile(north, eligible);
+  await seedPublicProfile(north, missingSetup);
+  await seedPublicProfile(north, pending);
+  await seedPublicProfile(south, otherCollege);
+  await seedDoc(`colleges/${north}/studentOnboarding/${viewer}`, { profileComplete: true, introComplete: true });
+  await seedDoc(`colleges/${north}/studentOnboarding/${eligible}`, { profileComplete: true, introComplete: true });
+  await seedDoc(`colleges/${north}/studentOnboarding/${pending}`, { profileComplete: true, introComplete: true });
+  const db = user(viewer);
+  await assertSucceeds(getDoc(publicProfileRef(db, north, viewer)));
+  await assertFails(getDoc(publicProfileRef(db, north, eligible)));
+  await assertFails(getDoc(publicProfileRef(db, north, missingSetup)));
+  await assertFails(getDoc(publicProfileRef(db, north, pending)));
+  await assertFails(getDoc(publicProfileRef(db, south, otherCollege)));
+  await assertFails(getDocs(collection(db, 'colleges', north, 'publicProfiles')));
+});
+
+test('private answers and verification records remain owner-only and inaccessible to peers and VPs', async () => {
+  const owner = await seedMember(north, 'private-owner');
+  const peer = await seedMember(north, 'private-peer');
+  const vp = await seedMember(north, 'private-vp', { role: 'vp' });
+  await seedDoc(`colleges/${north}/studentOnboarding/${owner}`, { answers: ['raw DNA answer'], introComplete: true });
+  const ownerDb = user(owner);
+  await assertSucceeds(getDoc(doc(ownerDb, 'colleges', north, 'studentOnboarding', owner)));
+  await assertFails(getDoc(doc(user(peer), 'colleges', north, 'studentOnboarding', owner)));
+  await assertFails(getDoc(doc(user(vp), 'colleges', north, 'studentOnboarding', owner)));
+  await assertFails(getDocs(collection(ownerDb, 'colleges', north, 'studentOnboarding')));
+  await assertFails(updateDoc(doc(ownerDb, 'colleges', north, 'studentOnboarding', owner), { answers: ['forged'] }));
+
+  const privateRecord = doc(ownerDb, 'privateUsers', owner);
   await assertSucceeds(setDoc(privateRecord, {
-    originalName: 'Alice Example', phone: '555-0000', createdAt: serverTimestamp(), updatedAt: serverTimestamp(),
+    originalName: 'Synthetic Example', phone: '555-0100', createdAt: serverTimestamp(), updatedAt: serverTimestamp(),
   }));
   await assertSucceeds(getDoc(privateRecord));
-  await assertFails(getDoc(doc(user('bob'), 'privateUsers', 'alice')));
-  await assertFails(getDocs(collection(user('alice'), 'privateUsers')));
+  await assertFails(getDoc(doc(user(peer), 'privateUsers', owner)));
+  await assertFails(getDoc(doc(user(vp), 'privateUsers', owner)));
+  await assertFails(getDocs(collection(ownerDb, 'privateUsers')));
   await assertFails(updateDoc(privateRecord, { approvalStatus: 'approved' }));
   await assertFails(updateDoc(privateRecord, { role: 'admin' }));
-  await assertFails(updateDoc(privateRecord, { idDocumentPath: 'verification/alice/id.jpg' }));
+  await assertFails(updateDoc(privateRecord, { idDocumentPath: 'verification/private.jpg' }));
 });
 
-test('verified Google email does not grant college membership or bypass pending status', async () => {
-  await seedMembers([{ collegeId: 'north', uid: 'pending-student', status: 'pending' }]);
-  const pendingDb = user('pending-student', { email: 'student@example.edu', email_verified: true });
-  await assertFails(getDoc(doc(pendingDb, 'colleges', 'north', 'publicProfiles', 'alice')));
-  await assertFails(setDoc(doc(pendingDb, 'colleges', 'north', 'members', 'pending-student'), {
-    status: 'approved', role: 'vp',
-  }));
-});
-
-test('approved college access is isolated and users cannot create or self-approve membership', async () => {
-  await seedMembers([
-    { collegeId: 'north', uid: 'alice' },
-    { collegeId: 'south', uid: 'bob' },
-  ]);
-  await testEnv.withSecurityRulesDisabled(async (context) => {
-    const firestore = context.firestore();
-    await setDoc(doc(firestore, 'colleges', 'south', 'publicProfiles', 'bob'), {
-      ...profile,
-      updatedAt: new Date(),
-    });
-  });
-
-  const aliceDb = user('alice');
-  await assertFails(getDoc(doc(aliceDb, 'colleges', 'south', 'publicProfiles', 'bob')));
-  await assertSucceeds(getDoc(doc(aliceDb, 'colleges', 'north', 'members', 'alice')));
-  await assertFails(setDoc(doc(aliceDb, 'colleges', 'north', 'members', 'alice'), {
-    status: 'approved', role: 'vp',
-  }));
-  await assertFails(setDoc(doc(aliceDb, 'colleges', 'north', 'members', 'new-user'), {
-    status: 'approved', role: 'admin',
-  }));
-  await assertFails(getDoc(doc(aliceDb, 'colleges', 'north', 'enrollments', 'alice')));
-  await assertFails(setDoc(doc(aliceDb, 'colleges', 'north', 'enrollments', 'alice'), { status: 'approved' }));
-  await assertFails(getDoc(doc(aliceDb, 'collegeEmailVerifications', 'alice')));
+test('verified email does not grant membership; client cannot self-approve or assign roles', async () => {
+  const pending = await seedMember(north, 'email-pending', { status: 'pending' });
+  const pendingDb = user(pending, { email: 'student@example.edu', email_verified: true });
+  await assertFails(getDoc(publicProfileRef(pendingDb, north, pending)));
+  await assertFails(setDoc(doc(pendingDb, 'colleges', north, 'members', pending), { status: 'approved', role: 'vp' }));
+  await assertFails(setDoc(doc(pendingDb, 'colleges', north, 'members', uid('forged-member')), { status: 'approved', role: 'admin' }));
 });

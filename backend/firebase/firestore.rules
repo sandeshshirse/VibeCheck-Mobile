@@ -50,7 +50,13 @@ service cloud.firestore {
     }
 
     match /colleges/{collegeId}/publicProfiles/{uid} {
-      allow get, list: if isApprovedMember(collegeId);
+      // The owner may restore their profile while completing setup. Peer
+      // profiles are read only through the eligibility-checked callables,
+      // which return an explicit field allowlist. Firestore rules cannot
+      // project fields from a document, so direct peer/list reads stay closed.
+      allow get: if signedIn() && request.auth.uid == uid
+        && approvedStudent(collegeId, request.auth.uid);
+      allow list: if false;
       // Trusted transactions reserve globally unique usernames before writing.
       allow create, update, delete: if false;
     }

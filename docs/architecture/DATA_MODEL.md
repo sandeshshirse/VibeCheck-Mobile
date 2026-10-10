@@ -3,7 +3,7 @@ Use Firebase Auth UID as identity. Keep public profile records separate from pri
 
 | Collection/path | Contents and access |
 |---|---|
-| colleges/{collegeId}/publicProfiles/{uid} | Public username, avatar, bio, explicitly shared traits; readable only by approved members of that college |
+| colleges/{collegeId}/publicProfiles/{uid} | Public username, avatar, bio, explicitly shared traits; direct Firestore `get` is owner-only for an approved student, and direct list/peer reads are denied. Peer cards are read through eligibility-checked Discover callables with a field allowlist. |
 | usernames/{username} | Local global username reservation; backend-only, no client reads/writes |
 | colleges/{collegeId}/studentOnboarding/{uid} | Local private profile/test progress and versioned intro summary; approved student owner get only, backend writes |
 | privateUsers/{uid} | Original name, phone and later verification references; owner-only until a separately authorized support workflow exists |

@@ -1,5 +1,19 @@
 # Implementation checklist
 
+### Direct public profile policy reconciliation — 2026-10-10
+
+- [x] Audit direct profile readers/writers, onboarding restoration and VP dependencies; confirm connected peer reads use the Discover callables and no VP backend reader exists
+- [x] Restrict direct `publicProfiles` access to approved-student owner `get`; deny all peer gets and list/query reads while preserving owner `studentOnboarding` restoration during incomplete intro setup
+- [x] Remove the unused client public-profile writer; all profile creation/editing remains behind the trusted username-reservation transaction
+- [x] Document the stored public writer field set and the Firestore no-field-projection limitation; the reused emulator had no existing public profile documents at read-only inspection time
+- [x] Add safe rules tests with unique synthetic fixtures and targeted cleanup (no `clearFirestore`); cover signed-out, pending, rejected, revoked/missing, VP, incomplete and approved viewers, owner setup restoration, eligible/ineligible and cross-college peers, get/list/query behavior, denied writes/roles and private-data isolation
+- [x] Run Firestore rules tests against the running `demo-vibecheck-local` emulator: 7/7 passed; no emulator processes were restarted or data-wide clears performed
+- [x] Run backend Discover regression against `demo-vibecheck-local`: 1/1 passed
+- [x] Run connected Discover browser harness against `demo-vibecheck-local`: passed pagination/deduplication across 41 eligible profiles, empty filtered cursor page, Retry, stale response/navigation/account-switch handling, logout reset, membership revocation denial and list/detail Axe
+- [x] Run typecheck, navigation (13/13), auth-routing (11/11), Firebase config (6/6), and fresh emulator-mode web export with `--clear` (687 modules); inspected bundle to confirm demo project and absence of the development project ID
+- [ ] Legacy profile/onboarding screenshot suites (`test:ui`, `test:onboarding`) not executed: their Playwright-managed Chromium binary is not installed; existing QA screenshots were preserved. Owner setup/access behavior was checked by the emulator rules suite and auth-routing regressions.
+- [x] Update security/data contracts; no Firestore rules or Functions deployment, cloud write, billing, dependency change, native verification or cloud verification
+
 ### Connected Discover screens — 2026-10-05
 
 - [x] Keep preview sample people/actions isolated; development mode does not fall back to preview or emulator data
@@ -28,7 +42,7 @@ Manual rerun from `apps/mobile` (requires Auth 9099, Firestore 8080 and Function
 - [x] Enforce and test explicit demo-project/emulator-only operation; no cloud fallback or fixture writes outside the local test scope
 - [x] Run syntax, typecheck, web export, navigation, auth-routing, Firebase configuration and domain policy regressions
 - [x] User-reported rerun of `node --test backend/functions/test/discovery-emulator.test.mjs` against `demo-vibecheck-local`: 1 test passed, 0 failed (manual terminal verification; not independently observed by Codex)
-- [ ] Review or separately change the existing direct `publicProfiles` Firestore read/list rule; it remains broader than callable eligibility and was intentionally not changed here
+- [x] Direct `publicProfiles` rule reviewed and narrowed in the 10 October reconciliation section above; direct peers/list queries are denied and peer reads use trusted eligibility-checked Discover callables
 Complete one milestone before broad migration. Every item needs success, invalid input, denied permission, loading/error/offline handling and appropriate tests.
 
 ## 0 — Repository and preview
