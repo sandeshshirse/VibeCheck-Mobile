@@ -112,7 +112,7 @@ module.exports = function connectionHandlers(db) {
         }
         const now = FieldValue.serverTimestamp();
         if (record?.status === 'pending' && record.senderUid === data.targetUid && record.recipientUid === uid) {
-          tx.update(ref, { status: 'accepted', updatedAt: now });
+          tx.update(ref, { status: 'accepted', acceptedAt: FieldValue.serverTimestamp(), updatedAt: now });
           return { status: 'accepted', duplicate: false, reciprocal: true };
         }
         tx.set(ref, {
@@ -184,7 +184,11 @@ module.exports = function connectionHandlers(db) {
         const target = data.decision === 'accept' ? 'accepted' : 'declined';
         if (record.status === target) return { status: target, duplicate: true };
         if (record.status !== 'pending') fail('failed-precondition', 'This request has already changed. Refresh before trying again.');
-        tx.update(ref, { status: target, updatedAt: FieldValue.serverTimestamp() });
+        tx.update(ref, {
+          status: target,
+          ...(target === 'accepted' ? { acceptedAt: FieldValue.serverTimestamp() } : {}),
+          updatedAt: FieldValue.serverTimestamp(),
+        });
         return { status: target, duplicate: false };
       });
     }),

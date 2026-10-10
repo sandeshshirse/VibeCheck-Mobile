@@ -59,6 +59,13 @@ async function seedMember(collegeId, name, { status = 'approved', role = 'studen
   return memberUid;
 }
 
+async function seedCompletedStudent(collegeId, memberUid, complete = true) {
+  await seedDoc(`colleges/${collegeId}/studentOnboarding/${memberUid}`, {
+    profileComplete: true,
+    introComplete: complete,
+  });
+}
+
 async function seedPublicProfile(collegeId, profileUid, data = profile) {
   await seedDoc(`colleges/${collegeId}/publicProfiles/${profileUid}`, data);
 }
@@ -213,4 +220,35 @@ test('verified email does not grant membership; client cannot self-approve or as
   await assertFails(getDoc(publicProfileRef(pendingDb, north, pending)));
   await assertFails(setDoc(doc(pendingDb, 'colleges', north, 'members', pending), { status: 'approved', role: 'vp' }));
   await assertFails(setDoc(doc(pendingDb, 'colleges', north, 'members', uid('forged-member')), { status: 'approved', role: 'admin' }));
+});
+
+test('shared DNA direct reads require completed student access and never expose connection-only projections', async () => {
+  const owner = await seedMember(north, 'shared-dna-owner');
+  const reader = await seedMember(north, 'shared-dna-reader');
+  const unrelated = await seedMember(north, 'shared-dna-unrelated');
+  const incomplete = await seedMember(north, 'shared-dna-incomplete');
+  const pending = await seedMember(north, 'shared-dna-pending', { status: 'pending' });
+  const vp = await seedMember(north, 'shared-dna-vp', { role: 'vp' });
+  const collegePath = `colleges/${north}/sharedDNA/${owner}/answers/style.q08`;
+  const connectionsPath = `colleges/${north}/sharedDNA/${owner}/answers/style.q09`;
+  const response = { questionId: 'style.q08', state: 'answered', text: 'explicit college answer' };
+  await seedDoc(`colleges/${north}/studentOnboarding/${owner}`, { profileComplete: true, introComplete: true });
+  await seedCompletedStudent(north, reader);
+  await seedCompletedStudent(north, unrelated);
+  await seedCompletedStudent(north, vp);
+  await seedCompletedStudent(north, pending);
+  await seedCompletedStudent(north, incomplete, false);
+  await seedDoc(collegePath, { ownerUid: owner, collegeId: north, audience: 'college', response });
+  await seedDoc(connectionsPath, { ownerUid: owner, collegeId: north, audience: 'connections', response, connectionGrants: { synthetic: { acceptedAt: new Date() } } });
+
+  await assertSucceeds(getDoc(doc(user(reader), collegePath)));
+  await assertSucceeds(getDoc(doc(user(owner), collegePath)));
+  await assertSucceeds(getDoc(doc(user(unrelated), collegePath)));
+  for (const denied of [incomplete, pending, vp])
+    await assertFails(getDoc(doc(user(denied), collegePath)));
+  await assertFails(getDoc(doc(user(reader), 'colleges', south, 'sharedDNA', owner, 'answers', 'style.q08')));
+  await assertFails(getDoc(doc(user(reader), connectionsPath)));
+  await assertFails(getDoc(doc(user(owner), connectionsPath)));
+  await assertFails(getDocs(collection(user(reader), 'colleges', north, 'sharedDNA', owner, 'answers')));
+  await assertFails(setDoc(doc(user(owner), connectionsPath), { audience: 'college' }));
 });

@@ -9,7 +9,7 @@ import {
 } from "../../features/dna/data/catalogue";
 
 export type StoredResponse = Response & {
-  visibility: "private" | "college";
+  visibility: "private" | "college" | "connections";
   revision: number;
 };
 export type DNARecord = {
@@ -67,7 +67,7 @@ export function watchDNA(
           if (
             id !== answer.questionId ||
             validateResponse(response) ||
-            !["private", "college"].includes(visibility) ||
+            !["private", "college", "connections"].includes(visibility) ||
             !Number.isInteger(revision)
           )
             throw new Error("Saved DNA answer could not be validated. Retry.");
@@ -125,5 +125,66 @@ export async function dnaMutation(
         "DNA save was not confirmed. Check the emulator connection and Retry.",
       );
     throw e;
+  }
+}
+
+export type SharedConnectionAnswer = {
+  questionId: string;
+  categoryTitle: string;
+  prompt: string;
+  answerLines: string[];
+};
+
+export async function readConnectionSharedDNA(
+  collegeId: string,
+  ownerUid: string,
+): Promise<SharedConnectionAnswer[]> {
+  const services = requireFirebaseServices();
+  if (services.mode !== "emulator")
+    throw new Error(
+      "Connection-shared DNA is unavailable outside the local demo.",
+    );
+  try {
+    const result = await httpsCallable<
+      { collegeId: string; ownerUid: string; audience: "connections" },
+      { answers: SharedConnectionAnswer[] }
+    >(services.functions, "readSharedDNA", { timeout: 30000 })({
+      collegeId,
+      ownerUid,
+      audience: "connections",
+    });
+    if (
+      !result.data ||
+      !Array.isArray(result.data.answers) ||
+      result.data.answers.some(
+        (answer) =>
+          typeof answer.questionId !== "string" ||
+          typeof answer.categoryTitle !== "string" ||
+          typeof answer.prompt !== "string" ||
+          !Array.isArray(answer.answerLines) ||
+          answer.answerLines.some((line) => typeof line !== "string"),
+      )
+    )
+      throw new Error("The shared answer response could not be validated.");
+    return result.data.answers;
+  } catch (cause) {
+    const code = (cause as { code?: string })?.code;
+    if (code === "functions/permission-denied")
+      throw new Error(
+        "These answers are unavailable. A current accepted connection and completed student access are required.",
+      );
+    if (code === "functions/unauthenticated")
+      throw new Error("Sign in again to view shared answers.");
+    if (
+      [
+        "functions/unavailable",
+        "functions/deadline-exceeded",
+        "functions/internal",
+      ].includes(code || "")
+    )
+      throw new Error(
+        "Shared answers could not load from the local emulator. Check the connection and Retry.",
+      );
+    throw cause;
   }
 }

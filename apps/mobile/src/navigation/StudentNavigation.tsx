@@ -17,6 +17,7 @@ import * as AdminScreens from "../features/admin-onboarding/screens/AdminScreens
 import * as ClubsScreens from "../features/clubs/screens/ClubsScreen";
 import {
   DiscoverScreen,
+  SharedAnswersScreen,
   StudentScreen,
 } from "../features/discovery/screens/DiscoverScreens";
 import {
@@ -133,6 +134,7 @@ function DiscoverStack() {
     >
       <Stack.Screen name="Discover" component={DiscoverScreen} />
       <Stack.Screen name="Student" component={StudentScreen} />
+      <Stack.Screen name="SharedAnswers" component={SharedAnswersScreen} />
       <Stack.Screen name="Requests" component={RequestsScreen} />
       <Stack.Screen name="Friends" component={FriendsScreen} />
       <Stack.Screen name="FriendRound" component={FriendRoundScreen} />

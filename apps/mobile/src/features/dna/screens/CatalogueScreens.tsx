@@ -30,6 +30,7 @@ import {
   Prompt,
 } from "../data/catalogue";
 import { useCatalogue, useCatalogueWorlds } from "../state/CatalogueState";
+import { useConnections } from "../../connections/state/Connections";
 
 function Note() {
   const session = useCatalogue();
@@ -346,6 +347,7 @@ function QuestionJourney({
 }) {
   const session = useCatalogue(),
     category = findCategory(categoryId)!;
+  const connections = useConnections();
   const [index, setIndex] = useState(initialIndex);
   const [draft, setDraft] = useState<Response>(() =>
     session.draftFor(category.questions[initialIndex].id),
@@ -359,7 +361,7 @@ function QuestionJourney({
   const lastSkip = useRef(false);
   const [busy, setBusy] = useState(false);
   const [confirmShare, setConfirmShare] = useState<{
-    audience: "private" | "college";
+    audience: "private" | "college" | "connections";
     revision: number;
   } | null>(null);
   const q: Prompt = category.questions[index];
@@ -611,48 +613,55 @@ function QuestionJourney({
             Saved answer:{" "}
             {session.visibility[q.id] === "college"
               ? "shared with approved students in your college"
-              : "private to you"}
+              : session.visibility[q.id] === "connections"
+                ? "shared with your current eligible accepted connections"
+                : "private to you"}
             . Saving an answer resets sharing to private. VPs cannot read it.
           </Text>
           <Text style={s.caption}>
-            Connections audience unavailable until a trusted connection service
-            exists. Sharing applies only to the saved answer.
+            Sharing applies to this answer only. Removing or changing its
+            audience revokes future reads; people who already saw or copied it
+            cannot have that content erased.
           </Text>
-          <PrimaryAction
-            disabled={
-              busy ||
-              JSON.stringify(session.responses[q.id]) !== JSON.stringify(draft)
-            }
-            label={
-              session.visibility[q.id] === "college"
-                ? "Make saved answer private"
-                : "Share saved answer with college students"
-            }
-            onPress={() =>
-              setConfirmShare({
-                audience:
-                  session.visibility[q.id] === "college"
-                    ? "private"
-                    : "college",
-                revision: session.revision,
-              })
-            }
-          />
+          {(() => {
+            const current = session.visibility[q.id] || "private";
+            const disabled = busy || JSON.stringify(session.responses[q.id]) !== JSON.stringify(draft);
+            const choose = (audience: "private" | "college" | "connections") =>
+              setConfirmShare({ audience, revision: session.revision });
+            return (
+              <>
+                {current !== "private" && <PrimaryAction disabled={disabled} label="Make saved answer private" onPress={() => choose("private")} />}
+                {current !== "college" && <PrimaryAction disabled={disabled} label="Share saved answer with college students" onPress={() => choose("college")} />}
+                {current !== "connections" && connections.mode === "emulator" && connections.ready && connections.mutual.length > 0 && (
+                  <PrimaryAction disabled={disabled} label="Share saved answer with accepted connections" onPress={() => choose("connections")} />
+                )}
+                {current === "connections" && <PrimaryAction disabled={disabled} label="Update sharing to accepted connections" onPress={() => choose("connections")} />}
+                {connections.mode === "emulator" && !connections.ready && <Text accessibilityLiveRegion="polite" style={s.caption}>Checking accepted connections before enabling this audience.</Text>}
+                {connections.mode === "emulator" && connections.ready && connections.mutual.length === 0 && current !== "connections" && <Text style={s.caption}>The accepted-connections audience becomes available after an eligible connection is accepted.</Text>}
+                {connections.mode === "emulator" && connections.error ? <><Text accessibilityRole="alert" style={s.error}>{connections.error}</Text><PrimaryAction label="Retry accepted connections" onPress={() => void connections.reload()} /></> : null}
+                {connections.mode === "development" && <Text style={s.caption}>Connection sharing is unavailable in this environment. No preview audience is substituted.</Text>}
+              </>
+            );
+          })()}
           <Sheet
             visible={!!confirmShare}
             title={
               confirmShare?.audience === "private"
                 ? "MAKE THIS ANSWER PRIVATE?"
-                : "SHARE THIS SAVED ANSWER?"
+                : confirmShare?.audience === "connections"
+                  ? "SHARE WITH ACCEPTED CONNECTIONS?"
+                  : "SHARE THIS SAVED ANSWER?"
             }
             onClose={() => {
               if (!busy) setConfirmShare(null);
             }}
           >
             <Text style={s.body}>
-              {session.visibility[q.id] === "college"
-                ? "Remove it from future college reads. People who already saw it cannot unsee it."
-                : "Approved students in this college can read this answer. Other answers stay private. VPs cannot access it. You can revoke future reads."}
+              {confirmShare?.audience === "private"
+                ? "Remove it from future reads for the previous audience. People who already saw it cannot unsee it."
+                : confirmShare?.audience === "connections"
+                  ? "Only your currently accepted, eligible student connections in this college can read this one answer. Accepting a connection never shares answers. Removing the connection or your consent blocks future reads; reconnecting does not restore consent. VPs and other college students are denied."
+                  : "Approved students in this college can read this answer. Other answers stay private. VPs cannot access it. You can revoke future reads."}
             </Text>
             <PrimaryAction
               label="Cancel sharing change"

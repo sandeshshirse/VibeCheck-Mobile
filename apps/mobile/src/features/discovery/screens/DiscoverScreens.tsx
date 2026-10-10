@@ -27,6 +27,7 @@ import { myCollege, students, Student } from "../data/students";
 import { useConnections } from "../../connections/state/Connections";
 import { useFirebaseSession } from "../../../services/firebase/FirebaseSession";
 import { getDiscoverStudent, listDiscoverStudents, type DiscoverStudent } from "../../../services/firebase/discoveryService";
+import { readConnectionSharedDNA, type SharedConnectionAnswer } from "../../../services/firebase/dnaService";
 function useMyTags() {
   const [tags, setTags] = useState(initialProfile.tags);
   useFocusEffect(
@@ -419,6 +420,7 @@ function ConnectedDiscoverScreen({ navigation }: any) {
 
 function ConnectedStudentScreen({ navigation, route }: any) {
   const auth = useFirebaseSession();
+  const { mutual } = useConnections();
   const [student, setStudent] = useState<DiscoverStudent | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -432,7 +434,66 @@ function ConnectedStudentScreen({ navigation, route }: any) {
     return () => { active = false; request.current += 1; };
   }, [auth.selectedCollegeId, uid]));
   return <Frame navigation={navigation} brand="VIBECHECK / PEOPLE" title={loading ? "LOADING PROFILE…" : student ? "SOMEONE\nWORTH A HELLO." : "PROFILE UNAVAILABLE."} footer={student ? <RequestAction student={student} navigation={navigation} /> : undefined}>
-    {loading ? <ActivityIndicator color={c.ink} /> : student ? <View style={s.hero}><StudentAvatar variant={student.avatar.replace("preset-", "") as any} size={124} /><Text accessibilityRole="header" style={s.heroName}>{student.displayName}</Text><Text style={s.body}>@{student.username}</Text><Text style={s.line}>{student.bio}</Text><Text style={s.footnote}>Only public profile fields are shown. Connection status uses the local demo service. Chat, matching scores and DNA details are unavailable.</Text></View> : <View style={s.empty}><Text style={s.body}>{error || "This student profile is unavailable."}</Text><PrimaryAction label="Retry" onPress={() => navigation.replace("Student", { id: uid })} /></View>}
+    {loading ? <ActivityIndicator color={c.ink} /> : student ? <View style={s.hero}><StudentAvatar variant={student.avatar.replace("preset-", "") as any} size={124} /><Text accessibilityRole="header" style={s.heroName}>{student.displayName}</Text><Text style={s.body}>@{student.username}</Text><Text style={s.line}>{student.bio}</Text><Text style={s.footnote}>Only public profile fields are shown here. Chat, matching scores and private answers are unavailable.</Text>{mutual.includes(student.uid) && <PrimaryAction label={`View answers ${student.displayName} shared with accepted connections`} onPress={() => navigation.navigate("SharedAnswers", { ownerUid: student.uid, ownerName: student.displayName })} />}</View> : <View style={s.empty}><Text style={s.body}>{error || "This student profile is unavailable."}</Text><PrimaryAction label="Retry" onPress={() => navigation.replace("Student", { id: uid })} /></View>}
+  </Frame>;
+}
+
+export function SharedAnswersScreen({ navigation, route }: any) {
+  const auth = useFirebaseSession();
+  const ownerUid = route.params?.ownerUid;
+  const ownerName = typeof route.params?.ownerName === "string" ? route.params.ownerName : "This student";
+  const scope = `${auth.mode}:${auth.session?.uid ?? ""}:${auth.membership?.collegeId ?? ""}:${auth.phase}:${auth.membership?.role ?? ""}:${ownerUid ?? ""}`;
+  const [answers, setAnswers] = useState<SharedConnectionAnswer[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const generation = useRef(0);
+  const load = useCallback(async (quiet = false) => {
+    const requestId = ++generation.current;
+    if (auth.mode !== "emulator" || auth.phase !== "approved" || auth.membership?.status !== "approved" || auth.membership.role !== "student" || !auth.selectedCollegeId || typeof ownerUid !== "string") {
+      setAnswers([]);
+      setError("Shared answers are unavailable outside approved local student access.");
+      setLoading(false);
+      return;
+    }
+    if (!quiet) setLoading(true);
+    setError("");
+    try {
+      const result = await readConnectionSharedDNA(auth.selectedCollegeId, ownerUid);
+      if (requestId === generation.current) setAnswers(result);
+    } catch (cause) {
+      if (requestId === generation.current) {
+        setAnswers([]);
+        setError(cause instanceof Error ? cause.message : "Shared answers could not load. Retry.");
+      }
+    } finally {
+      if (requestId === generation.current) setLoading(false);
+    }
+  }, [auth.mode, auth.phase, auth.membership?.status, auth.membership?.role, auth.selectedCollegeId, ownerUid, scope]);
+  useFocusEffect(useCallback(() => {
+    let active = true;
+    setAnswers([]);
+    setError("");
+    setLoading(true);
+    void load();
+    const timer = setInterval(() => { if (active) void load(true); }, 15000);
+    return () => {
+      active = false;
+      clearInterval(timer);
+      generation.current += 1;
+      setAnswers([]);
+    };
+  }, [load]));
+  return <Frame navigation={navigation} brand="VIBECHECK / PEOPLE" title={`${ownerName.toUpperCase()} / SHARED ANSWERS`} subtitle="Only answers they deliberately shared with current accepted connections.">
+    <View style={s.preview}><Icon name="heart" size={18} /><Text style={s.small}>ACCEPTED CONNECTIONS · EXPLICITLY SHARED ANSWERS</Text></View>
+    {loading ? <View style={s.empty}><ActivityIndicator color={c.purple} /><Text accessibilityLiveRegion="polite" style={s.body}>Checking current connection access…</Text></View> : null}
+    {error ? <View style={s.empty}><Text accessibilityRole="alert" style={s.body}>{error}</Text>{auth.mode === "emulator" && <PrimaryAction label="Retry shared answers" onPress={() => void load()} />}</View> : null}
+    {!loading && !error && answers.length === 0 ? <View style={s.empty}><Text style={s.name}>No answers shared with connections.</Text><Text style={s.body}>They may not have shared an answer, or their sharing may have changed.</Text></View> : null}
+    {!loading && !error && answers.map((answer) => <View key={answer.questionId} style={s.student}>
+      <Text style={s.kicker}>{answer.categoryTitle.toUpperCase()} · SHARED WITH ACCEPTED CONNECTIONS</Text>
+      <Text style={s.name}>{answer.prompt}</Text>
+      {answer.answerLines.map((line, index) => <Text key={`${answer.questionId}:${index}`} style={s.body}>{line}</Text>)}
+    </View>)}
+    <Text style={s.footnote}>Access is checked again while this screen is open. Content already seen or copied cannot be remotely erased.</Text>
   </Frame>;
 }
 

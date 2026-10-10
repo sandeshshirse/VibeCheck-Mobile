@@ -7,15 +7,20 @@ connections. It uses the existing Expo Discover, profile, Requests and Friends
 screens. Preview remains device-local. Emulator calls are restricted to
 `demo-vibecheck-local`; development mode reports that the service is
 unavailable without showing preview data. There are no notifications, matching
-scores, chat, automatic DNA sharing or connection-audience DNA reads.
+scores or chat. Accepting a connection never automatically shares DNA answers.
 
 Each relationship is one document at
 `colleges/{collegeId}/connections/{pairId}`. `pairId` is a SHA-256 digest of
 the college ID and the two distinct, lexically sorted Auth UIDs, so both request
 directions resolve to one record. The record stores only college ID, the
 canonical participant UID pair, current sender/recipient, state and server
-timestamps. Client Firestore access is denied; callables return only state,
-timestamps and the other eligible student's Discover public-card allowlist.
+timestamps, including `acceptedAt`, a fresh generation set whenever a pending
+request becomes accepted. Client Firestore access is denied; callables return
+only state, timestamps and the other eligible student's Discover public-card
+allowlist. Answer sharing is a separate per-answer owner action; connection
+removal makes current shared reads fail, and reconnecting uses a new
+`acceptedAt` so prior consent cannot return automatically. See
+`DNA_CATALOGUE.md` for the separate shared-answer contract.
 
 ## State transitions (defined before implementation)
 

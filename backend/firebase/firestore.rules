@@ -31,6 +31,17 @@ service cloud.firestore {
         && get(memberPath(collegeId, uid)).data.role == 'student';
     }
 
+    function onboardingPath(collegeId, uid) {
+      return /databases/$(database)/documents/colleges/$(collegeId)/studentOnboarding/$(uid);
+    }
+
+    function completedStudent(collegeId, uid) {
+      return approvedStudent(collegeId, uid)
+        && exists(onboardingPath(collegeId, uid))
+        && get(onboardingPath(collegeId, uid)).data.profileComplete == true
+        && get(onboardingPath(collegeId, uid)).data.introComplete == true;
+    }
+
     match /colleges/{collegeId}/privateDNA/{uid} {
       allow get: if signedIn() && request.auth.uid == uid
         && approvedStudent(collegeId, uid);
@@ -38,8 +49,8 @@ service cloud.firestore {
     }
 
     match /colleges/{collegeId}/sharedDNA/{uid}/answers/{questionId} {
-      allow get, list: if signedIn() && approvedStudent(collegeId, request.auth.uid)
-        && approvedStudent(collegeId, uid) && resource.data.audience == 'college';
+      allow get, list: if signedIn() && completedStudent(collegeId, request.auth.uid)
+        && completedStudent(collegeId, uid) && resource.data.audience == 'college';
       allow write: if false;
     }
 

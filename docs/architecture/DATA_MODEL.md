@@ -16,6 +16,8 @@ Use Firebase Auth UID as identity. Keep public profile records separate from pri
 | colleges/{collegeId}/dnaCategories/{id} | Versioned category/tag/question definitions |
 | users/{uid}/dnaResponses/{id} | Private answers; versioned test/question IDs |
 | colleges/{collegeId}/connections/{pairId} | One server-only SHA-256 canonical pair record: two participant UIDs, current sender/recipient, pending/accepted/declined/cancelled/removed state and server timestamps. Reads and writes are callable-only; callable responses include only relationship metadata and allowlisted public profile fields. |
+| colleges/{collegeId}/privateDNA/{uid} | Canonical per-owner DNA answers, skips, progress, selected highlights, visibility and idempotency receipts; owner-only direct reads, trusted writes. |
+| colleges/{collegeId}/sharedDNA/{uid}/answers/{questionId} | Atomic explicit per-answer projection. College audience reads require completed approved students and college scope; connections audience includes per-pair acceptedAt consent generations and is callable-only. Connection removal denies future reads, and reconnecting cannot reuse the old grant. |
 | duelSessions/{sessionId} | College, participants, category/question version, state |
 | .../answers/{uid} | Owner writes; opponent sees only after reveal policy |
 | colleges/{collegeId}/announcements/{id} | Draft/published/archived; scoped writer and audience |

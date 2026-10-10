@@ -213,14 +213,26 @@ Stage A answers/highlights clear on refresh; it is owner UI/content validation, 
 
 - [x] Implement private answer/skip/category progress and explicit 0–4 highlight persistence with trusted ownership/membership/version/ID/limit validation
 - [x] Implement atomic revision checks, bounded idempotency receipts and acknowledgement-only save feedback; keep preview/cloud modes isolated
-- [x] Implement per-answer confirmed college sharing and revocation using separate projections; deny VPs/private cross-user reads; connections audience disabled
+- [x] Implement per-answer confirmed college sharing and revocation using separate projections; deny VPs/private cross-user reads; connections audience disabled at this milestone; implemented separately in the 10 October section above
 - [x] Confirm reused emulators target demo-vibecheck-local and preserve unrelated data/processes/screenshots
 - [x] Rerun trusted DNA/Firestore tests 4/4, typecheck/export (683 modules), catalogue 7/7, navigation 12/12, auth-routing 11/11, config 6/6 and membership errors 4/4
 - [x] Complete browser persistence after refresh/sign-in, failed answer/skip/highlight saves and Retry, confirmed sharing/revocation, other-student/VP private denial, account switching/concurrent edits, malformed-record recovery and membership revocation; Axe passed
 - [x] Required Stage B checks passed before preparing the local commit
 - [ ] Native phone/session persistence, real Google sign-in and cloud integration verification
 
-Earlier approval-review rejection and preview-export/extra-Back harness failures were not passes. Corrected full runs passed; no rejection was bypassed. Native/cloud integration and connections audience remain pending. See STATUS.md and DNA_CATALOGUE.md for runnable commands, current scope and environment limitations.
+Earlier approval-review rejection and preview-export/extra-Back harness failures were not passes. Corrected full runs passed; no rejection was bypassed. At this 4 October milestone, native/cloud integration and connections audience remained pending; see the 10 October emulator implementation above. See STATUS.md and DNA_CATALOGUE.md for runnable commands, current scope and environment limitations.
+
+### Explicit DNA answer sharing with accepted connections — 10 October 2026
+
+- [x] Enable the connections audience only through the trusted accepted-connection model; each answer/audience change requires explicit owner confirmation.
+- [x] Recheck owner and reader approved-student membership, completed onboarding, same-college scope, current accepted relationship and matching acceptance generation on every callable read; keep VP, incomplete, revoked and cross-college access denied.
+- [x] Keep canonical answers owner-only and client writes denied. Keep projections separate; return only deliberately shared answer labels/content, never answers in Discover lists, public profiles or highlights.
+- [x] Atomically replace/delete grants for audience changes, unsharing, editing and skipping. Removed relationships cannot read; reconnecting does not restore old consent. Reject new sharing against a removed pair even if its stale acceptedAt remains.
+- [x] Add the accepted-connections confirmation and Discover-owned shared-answer detail with loading, empty, denied, unavailable, Retry, refresh/revocation clearing, stale-response handling and account-scope cleanup; keep development unavailable and preview separate.
+- [x] Emulator tests on demo-vibecheck-local: DNA 5/5, connections 3/3, Discover 1/1, Firestore rules 8/8.
+- [x] Two-account connected browser journey: explicit share/reader access, unrelated-reader denial, Retry, refresh, unshare, removal, account switching and Axe on connected profile/shared-answer detail.
+- [x] Typecheck, catalogue 7/7, navigation 13/13, auth-routing 11/11, Firebase configuration 6/6, syntax and diff checks; fresh emulator web export 688 modules.
+- [ ] Native phone verification, native session persistence, real Google sign-in and cloud rollout/deployment of the reviewed rules and callables.
 
 ### Mobile browser readiness — 2026-10-04
 

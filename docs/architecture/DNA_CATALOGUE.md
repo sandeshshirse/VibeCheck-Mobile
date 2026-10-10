@@ -20,14 +20,18 @@ See STATUS.md for actual verification results; native testing remains pending.
   explicitly shared answer projection. No neighbouring private answers, receipt
   digests, verification fields or private record are exposed. Publishing and
   deleting the projection occur atomically with the owner's visibility update.
+  Connection audience projections carry per-pair acceptedAt consent generations;
+  Firestore clients cannot read these projections directly.
 - `colleges/{collegeId}/dnaHighlights/{uid}`: only the owner's explicitly chosen
   zero-to-four stable tag IDs and scope/version/timestamp. Public-profile
   documents remain unchanged and contain no raw DNA answers.
 - Canonical private reads require authenticated ownership and approved student
-  membership. Other students, other colleges and VPs are denied. Shared answer
-  and highlight reads require approved student membership for both viewer and
-  owner in the same college. All client writes and private collection lists are
-  denied. Trusted handlers authorize membership within every transaction.
+  membership. Other students, other colleges and VPs are denied. College-shared
+  answers require both users to have approved student membership and completed
+  onboarding in the same college. Connection-shared answers are callable-only:
+  both users must remain eligible and their canonical connection must currently
+  be accepted. All client writes and private collection lists are denied.
+  Trusted handlers authorize membership and relationship state on every read.
 
 `saveDNAAnswer`, `saveDNAHighlights` and `shareDNAAnswer` infer owner from Auth,
 reject undocumented fields and validate supported catalogue/version, known IDs,
@@ -36,11 +40,15 @@ limits. Only answered `future.q01` requires seven of ten. The importer generates
 the backend JSON and CommonJS validator from the canonical JSON/mobile typed
 validator; tests reject drift rather than maintaining a different server model.
 
-`readSharedDNA` returns only the controlled college projections. The local
-connection service does not enable Connections-audience DNA access; that
-audience remains disabled until a separate authorization and sharing milestone.
-There is no new Discover/visitor-profile DNA UI or matching service in this
-slice.
+`readSharedDNA` returns controlled college projections or a label-only response
+for explicitly shared accepted-connection answers. It checks owner and reader
+eligibility and the canonical accepted connection inside a transaction. An
+answer shared to connections stores the acceptedAt timestamp for each eligible
+pair. Removal immediately denies later reads; a new acceptedAt after reconnect
+does not match the old consent, so the owner must share again. This grant map is
+bounded to 100 accepted connections per answer; sharing fails closed above that
+limit. Discover exposes answers only from an accepted-connection detail route,
+never from list cards or public profile summaries.
 
 ### Save, sharing and lifecycle
 
@@ -53,11 +61,14 @@ overwriting another session. Idempotency receipts are bounded to 32 operations;
 older stale retries fail closed rather than silently rewriting newer state.
 
 Sharing is per saved answered prompt, confirmed in the existing accessible
-Sheet. Private is the default. Saving an answer resets its sharing to private;
-the owner must explicitly share again. Revocation removes future server reads;
-it cannot recall content already seen or copied. Membership revocation blocks
-owner and shared reads immediately through rules/callable checks, while the
-existing session guard removes student navigation. It does not delete historical
+Sheet. Private is the default. College and current accepted connections are
+separate audiences; switching or returning to private atomically replaces or
+deletes the projection and grant map. Accepting a connection never changes DNA
+visibility. Saving or skipping an answer resets sharing to private; the owner
+must explicitly share again. Revocation removes future server reads; it cannot
+recall content already seen or copied. Membership revocation blocks owner and
+shared reads immediately through rules/callable checks, while the existing
+session guard removes student navigation. It does not delete historical
 records or revoke membership through client state.
 
 The scoped provider unsubscribes listeners and clears drafts, response/highlight

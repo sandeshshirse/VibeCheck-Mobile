@@ -19,6 +19,7 @@ const STUDENT_ROUTE_OWNERS = {
   AdminMemberPreview: "HomeTab",
   Discover: "DiscoverTab",
   Student: "DiscoverTab",
+  SharedAnswers: "DiscoverTab",
   Requests: "DiscoverTab",
   Friends: "DiscoverTab",
   FriendRound: "DiscoverTab",

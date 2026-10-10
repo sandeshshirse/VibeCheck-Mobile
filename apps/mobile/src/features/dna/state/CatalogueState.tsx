@@ -21,7 +21,7 @@ import { colors } from "../../../shared/theme/tokens";
 type Session = {
   responses: Record<string, Response>;
   highlights: string[];
-  visibility: Record<string, "private" | "college">;
+  visibility: Record<string, "private" | "college" | "connections">;
   revision: number;
 };
 const empty = (): Session => ({
@@ -42,7 +42,7 @@ type Value = Session & {
   chooseHighlights: (ids: string[], revision: number) => Promise<number>;
   share: (
     id: string,
-    audience: "private" | "college",
+    audience: "private" | "college" | "connections",
     revision: number,
   ) => Promise<number>;
 };
