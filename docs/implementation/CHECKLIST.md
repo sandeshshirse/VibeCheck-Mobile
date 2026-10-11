@@ -1,5 +1,18 @@
 # Implementation checklist
 
+### College-scoped Tribes — 2026-10-11
+- [x] Define the open Tribe lifecycle, college scope, ownership, archive, membership-count, blocking-display and preview policy in `docs/architecture/TRIBES.md` and update the API/data/security contracts before implementation
+- [x] Add emulator-only trusted create/list/detail/join/leave/list-my/archive operations with Auth-derived identity, approved completed-student checks, college isolation, input/cursor validation, idempotency and transaction-safe membership/count/archive behavior
+- [x] Keep Tribe/member documents client-inaccessible; Firestore emulator tests deny signed-out and approved-owner direct get/list/write (rules 9/9); rules were not deployed
+- [x] Connect the existing Tribes tab and Settings entry to trusted browsing, creation, detail and membership controls; keep preview data separate, development unavailable without fallback, and connected conversations/plans unavailable
+- [x] Clear Tribe list/create/detail state and ignore stale responses on account, college, role, environment and route changes; retain safe error/Retry, empty, duplicate-tap and confirmation states
+- [x] Test trusted backend authorization, validation, idempotency, membership revocation/count cleanup, owner-leave denial, archive/join races and 23-row pagination on `demo-vibecheck-local` (1/1 suite); run existing blocking, connections, Discover and DNA backend regressions (10/10)
+- [x] Run connected two-account browser flow: trusted directory + approved setup, injected list/create failure and Retry, create/owner membership, second student browse/join, refresh, account switch/logout, leave, archive cancel/confirm, direct-link denial, active-detail no-sample-content assertion, and Axe on list/detail
+- [x] Run typecheck, navigation (13/13), auth-routing (11/11), Firebase config (6/6), fresh emulator-mode web export (691 modules), and Firestore rules tests (9/9) without restarting/clearing shared emulators
+- [x] Add and run a source-level mode-isolation check: preview-only local rooms, connected messages/plans unavailable, trusted client service emulator-only, and no Settings sample fallback
+- [ ] Update and rerun the legacy preview Tribe browser harness: current run timed out at its initial “Explore existing UI” locator before Tribe assertions; do not count it as a preview pass
+- [ ] Native phone testing, real Google sign-in/native session persistence and cloud service rollout/verification
+
 ### Student blocking and unblocking — 2026-10-11
 - [x] Define the blocker-owned private record, lifecycle, access policy, unblock behavior for ineligible targets, no-restoration rule, and limits on previously downloaded content in the connection/DNA/security/data/API contracts
 - [x] Add emulator-only `blockStudent`, `listBlockedStudents` and `unblockStudent` callables with Auth-derived identity, same-college approved/completed student checks, input validation, duplicate-safe operations and owner-scoped list/unblock

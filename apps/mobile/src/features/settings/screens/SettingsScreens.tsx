@@ -740,8 +740,15 @@ export function SettingsRetakeScreen({ navigation }: any) {
 export function SettingsTribesScreen({ navigation, route }: any) {
   const { prefs, update } = useSettings(),
     { plans } = useTribes();
+  const auth = useFirebaseSession();
   const id = route.params?.id;
   const tribe = tribes.find((t) => t.id === id);
+  if (auth.mode !== "preview") return (
+    <SettingsFrame navigation={navigation} title="TRIBE MEMBERSHIP." subtitle="College-scoped community access.">
+      <SettingsBanner art="people" title="Tribe preferences aren’t connected." copy={auth.mode === "development" ? "The trusted Tribe service is unavailable in this build. Sample memberships and conversations are not substituted." : "Use the Tribes tab to browse or manage your college’s connected Tribes. Conversations and local preview preferences are unavailable here."} />
+      <PrimaryAction label="Browse college Tribes" onPress={() => navigateStudentRoute(navigation, "Tribes")} />
+    </SettingsFrame>
+  );
   return (
     <SettingsFrame
       navigation={navigation}

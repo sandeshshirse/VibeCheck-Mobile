@@ -71,6 +71,15 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Tribe metadata and membership are served only by trusted callables.
+    // No member roster, membership count, or client mutation is directly readable.
+    match /colleges/{collegeId}/tribes/{tribeId} {
+      allow read, write: if false;
+      match /{subcollection}/{document=**} {
+        allow read, write: if false;
+      }
+    }
+
     match /colleges/{collegeId}/dnaHighlights/{uid} {
       allow get, list: if signedIn() && approvedStudent(collegeId, request.auth.uid)
         && approvedStudent(collegeId, uid);

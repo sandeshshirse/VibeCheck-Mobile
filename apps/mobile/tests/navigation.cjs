@@ -40,6 +40,8 @@ test("routes stay in their owning tab, including all detail routes", () => {
     DuelQuestion: "DiscoverTab",
     Tribes: "TribesTab",
     TribeRoom: "TribesTab",
+    TribeCreate: "TribesTab",
+    TribeDetail: "TribesTab",
     CreateTribePlan: "TribesTab",
     Chats: "ChatsTab",
     ChatConversation: "ChatsTab",

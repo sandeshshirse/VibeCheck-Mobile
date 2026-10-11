@@ -21,6 +21,8 @@ import {
 } from "../../../shared/components/TribeArtwork";
 import { tribes, Plan } from "../data/tribes";
 import { useTribes } from "../state/Tribes";
+import { useFirebaseSession } from "../../../services/firebase/FirebaseSession";
+import { ConnectedTribeCreateScreen, ConnectedTribeDetailScreen, ConnectedTribesScreen } from "./ConnectedTribesScreens";
 import { colors as c, fonts as f } from "../../../shared/theme/tokens";
 function Note() {
   return (
@@ -67,6 +69,7 @@ function PlanCard({ plan, navigation }: { plan: Plan; navigation: any }) {
   );
 }
 export function TribesScreen({ navigation }: any) {
+  const auth = useFirebaseSession();
   const { ready, notice, messages, plans } = useTribes();
   const [query, setQuery] = useState(""),
     [mine, setMine] = useState(false);
@@ -76,6 +79,7 @@ export function TribesScreen({ navigation }: any) {
       (!mine || plans.some((p) => p.tribe === t.id && p.joined)) &&
       `${t.title} ${t.line}`.toLowerCase().includes(query.trim().toLowerCase()),
   );
+  if (auth.mode !== "preview") return <ConnectedTribesScreen navigation={navigation} />;
   return (
     <Frame
       navigation={navigation}
@@ -181,6 +185,7 @@ export function TribesScreen({ navigation }: any) {
   );
 }
 export function TribeRoomScreen({ navigation, route }: any) {
+  const auth = useFirebaseSession();
   const { prefs } = useSettings();
   const tribe = tribes.find((t) => t.id === route.params?.id);
   const { messages, plans, ready, notice, send, drafts, setDraft } =
@@ -194,6 +199,7 @@ export function TribeRoomScreen({ navigation, route }: any) {
     input = useRef<TextInput>(null);
   const key = `message-${tribe?.id}`,
     text = drafts[key] || "";
+  if (auth.mode !== "preview") return <Frame navigation={navigation} brand="VIBECHECK / TRIBE" title="CONVERSATIONS AREN’T CONNECTED." subtitle="No sample messages are shown in this account."><Text style={s.body}>Tribe membership is available. Messages and plans are not implemented in this build.</Text></Frame>;
   async function post() {
     if (!tribe || lock.current || !text.trim()) return;
     lock.current = true;
@@ -404,6 +410,7 @@ export function TribeRoomScreen({ navigation, route }: any) {
   );
 }
 export function CreateTribePlanScreen({ navigation, route }: any) {
+  const auth = useFirebaseSession();
   const tribe = tribes.find((t) => t.id === route.params?.id);
   const { create, drafts, setDraft, ready } = useTribes();
   const key = `plan-${tribe?.id}`;
@@ -413,6 +420,7 @@ export function CreateTribePlanScreen({ navigation, route }: any) {
     [invalid, setInvalid] = useState("");
   const refs = useRef<Record<string, TextInput | null>>({}),
     lock = useRef(false);
+  if (auth.mode !== "preview") return <Frame navigation={navigation} brand="VIBECHECK / TRIBE" title="PLANS AREN’T CONNECTED." subtitle="No sample plans are shown in this account."><Text style={s.body}>Campus plans are not implemented in this build.</Text></Frame>;
   const fields = [
     ["title", "Plan title", 80, "What are we doing?"],
     ["when", "When", 100, "Example: Saturday afternoon, time to agree"],
@@ -532,6 +540,7 @@ export function CreateTribePlanScreen({ navigation, route }: any) {
   );
 }
 export function TribePlanScreen({ navigation, route }: any) {
+  const auth = useFirebaseSession();
   const { plans, ready, join } = useTribes();
   const plan = plans.find((p) => p.id === route.params?.id),
     tribe = tribes.find((t) => t.id === plan?.tribe);
@@ -539,6 +548,7 @@ export function TribePlanScreen({ navigation, route }: any) {
     [error, setError] = useState(""),
     [feedback, setFeedback] = useState("");
   const lock = useRef(false);
+  if (auth.mode !== "preview") return <Frame navigation={navigation} brand="VIBECHECK / TRIBE" title="PLANS AREN’T CONNECTED." subtitle="No sample plans are shown in this account."><Text style={s.body}>Campus plans are not implemented in this build.</Text></Frame>;
   async function toggle() {
     if (!plan || lock.current) return;
     lock.current = true;

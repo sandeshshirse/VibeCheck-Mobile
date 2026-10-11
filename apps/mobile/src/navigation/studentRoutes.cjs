@@ -33,6 +33,8 @@ const STUDENT_ROUTE_OWNERS = {
   DuelResult: "DiscoverTab",
   DuelBoard: "DiscoverTab",
   Tribes: "TribesTab",
+  TribeCreate: "TribesTab",
+  TribeDetail: "TribesTab",
   TribeRoom: "TribesTab",
   CreateTribePlan: "TribesTab",
   TribePlan: "TribesTab",

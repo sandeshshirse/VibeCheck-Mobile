@@ -42,6 +42,7 @@ import {
   CreateTribePlanScreen,
   TribePlanScreen,
 } from "../features/tribes/screens/TribeScreens";
+import { ConnectedTribeCreateScreen, ConnectedTribeDetailScreen } from "../features/tribes/screens/ConnectedTribesScreens";
 import {
   ChatsScreen,
   ChatConversationScreen,
@@ -162,6 +163,8 @@ function TribesStack() {
       }}
     >
       <Stack.Screen name="Tribes" component={TribesScreen} />
+      <Stack.Screen name="TribeCreate" component={ConnectedTribeCreateScreen} />
+      <Stack.Screen name="TribeDetail" component={ConnectedTribeDetailScreen} />
       <Stack.Screen name="TribeRoom" component={TribeRoomScreen} />
       <Stack.Screen name="CreateTribePlan" component={CreateTribePlanScreen} />
       <Stack.Screen name="TribePlan" component={TribePlanScreen} />

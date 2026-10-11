@@ -10,7 +10,8 @@ Use Firebase Auth UID as identity. Keep public profile records separate from pri
 | colleges/{collegeId} | Directory information, creatorUid, VP roster, branding |
 | colleges/{collegeId}/members/{uid} | Server-controlled status/role/permissions |
 | colleges/{collegeId}/enrollments/{requestId} | Owner and scoped reviewing VP; private ID object reference, status and reason |
-| colleges/{collegeId}/tribes/{tribeId} | Topic configuration and membership |
+| colleges/{collegeId}/tribes/{tribeId} | Server-only Tribe metadata: validated name/description, configured category/artwork, immutable owner UID, active/archived status and timestamps. Eligible member count is recomputed by trusted handlers from membership rows. |
+| .../tribes/{tribeId}/members/{uid} | Server-only membership row with owner/member role and server timestamp. Created atomically with Tribe creation or idempotent join; deleted on leave. No current callable returns a member roster. |
 | .../tribes/{tribeId}/messages/{messageId} | Author, text, timestamps, moderation state; authorised room members |
 | .../tribes/{tribeId}/plans/{planId} | Plan details, attendance, cancelled state |
 | colleges/{collegeId}/dnaCategories/{id} | Versioned category/tag/question definitions |

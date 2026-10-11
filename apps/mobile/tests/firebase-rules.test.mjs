@@ -271,3 +271,22 @@ test('shared DNA direct reads require completed student access and never expose 
   await testEnv.withSecurityRulesDisabled((context) => deleteDoc(doc(context.firestore(), reverseBlock)));
   await assertSucceeds(getDoc(doc(user(reader), collegePath)), 'removing the block restores only existing college-audience access');
 });
+
+test('Tribe metadata and membership are callable-only with all client reads and writes denied', async () => {
+  const eligible = await seedMember(north, 'tribe-owner');
+  await seedCompletedStudent(north, eligible);
+  const tribePath = `colleges/${north}/tribes/t_${runId}${'a'.repeat(58)}`;
+  const memberPath = `${tribePath}/members/${eligible}`;
+  await seedDoc(tribePath, {
+    collegeId: north, name: 'Rules fixture', description: 'Synthetic only', category: 'study', artwork: 'study',
+    ownerUid: eligible, status: 'active', memberCount: 1, createdAt: new Date(), updatedAt: new Date(),
+  });
+  await seedDoc(memberPath, { uid: eligible, role: 'owner', joinedAt: new Date() });
+  const db = user(eligible);
+  await assertFails(getDoc(doc(db, tribePath)));
+  await assertFails(getDocs(collection(db, 'colleges', north, 'tribes')));
+  await assertFails(getDoc(doc(db, memberPath)));
+  await assertFails(getDocs(collection(db, 'colleges', north, 'tribes', tribePath.split('/').at(-1), 'members')));
+  await assertFails(setDoc(doc(db, tribePath), { name: 'Forged Tribe', status: 'active', ownerUid: eligible, memberCount: 999 }));
+  await assertFails(setDoc(doc(db, memberPath.replace(eligible, uid('forged'))), { uid: uid('forged'), role: 'owner' }));
+});

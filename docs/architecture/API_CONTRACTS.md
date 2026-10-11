@@ -25,6 +25,7 @@ All privileged commands require authenticated actor, college scope, membership/p
 | cancelConnectionRequest | Sender only; pending -> cancelled; retries are idempotent |
 | removeConnection | Either participant; accepted -> removed; retries are idempotent |
 | blockStudent / listBlockedStudents / unblockStudent | Approved completed student; block is blocker-owned/private, atomically removes any pair relationship, and both directions are checked by connection, Discover and peer shared-answer operations. Only blocker lists/unblocks; unblock works if target is ineligible and never restores connection or DNA consent. |
+| createTribe / listTribes / getTribe / joinTribe / leaveTribe / listMyTribes / archiveTribe | Approved completed student in selected college; open college-scoped lifecycle, creator atomically owner+member, server-computed eligible member count, idempotent membership actions, active owner cannot leave, owner archives and archived Tribes reject joins. Tribe metadata is allowlisted; member rosters are not returned. |
 | shareDNAAnswer / readSharedDNA | Owner explicitly sets one saved answer to private, college or accepted connections; trusted transactions revoke/switch the old projection atomically. Connection reads recheck owner and reader membership/setup plus the current accepted pair generation; reconnecting requires renewed owner consent. |
 | createDuel / submitAnswer | Same-college participants; immutable question version and reveal policy |
 | publishAnnouncement | Permission and audience checks; enqueue notification once |
