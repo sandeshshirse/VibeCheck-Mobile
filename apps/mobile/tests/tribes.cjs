@@ -3,9 +3,9 @@ const AxeBuilder = require("@axe-core/playwright").default;
 const fs = require("fs");
 const { spawn } = require("child_process");
 const server = spawn(
-  "python",
-  ["-m", "http.server", "8088", "--directory", "dist", "--bind", "127.0.0.1"],
-  { stdio: "ignore" },
+  process.execPath,
+  ["scripts/serve-web.cjs"],
+  { env: { ...process.env, PORT: "8088", HOST: "127.0.0.1" }, stdio: "ignore" },
 );
 (async () => {
   let browser;
@@ -30,6 +30,32 @@ const server = spawn(
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
     const b = (n) => page.getByRole("button", { name: n, exact: true });
+    const tab = (n) => page.getByRole("tab", { name: n, exact: true });
+    const openPreviewTribes = async () => {
+      // The preview may start at the splash, welcome screen, or a persisted
+      // student shell. Follow only visible controls; never force a route.
+      const skip = b("Skip splash animation");
+      if (await skip.isVisible().catch(() => false)) await skip.click();
+      const explore = b("Explore existing UI");
+      if (await explore.isVisible().catch(() => false)) {
+        await expect(explore).toBeEnabled({ timeout: 15000 });
+        await explore.click();
+        try {
+        await expect(tab("Profile tab")).toBeVisible({ timeout: 15000 });
+        await expect(page.getByRole("heading", { name: "CAMPUS FEED", exact: true })).toBeVisible({ timeout: 15000 });
+        } catch (cause) {
+          console.error("Preview entry did not reach student shell", {
+            url: page.url(),
+            text: (await page.locator("body").innerText()).slice(0, 1200),
+            errors,
+          });
+          throw cause;
+        }
+      }
+      await expect(tab("Tribes tab")).toBeVisible();
+      await tab("Tribes tab").click();
+      await expect(page.getByRole("textbox", { name: "Search Tribes" })).toBeVisible();
+    };
     const scan = async (name) => {
       const r = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
@@ -41,10 +67,10 @@ const server = spawn(
       expect(r.violations).toEqual([]);
     };
     await page.goto("http://127.0.0.1:8088");
-    await page
-      .getByRole("button", { name: "Explore existing UI", exact: true })
-      .click();
-    await b("Browse Tribes").click();
+    // Let the preview auth provider finish its initial no-account resolution
+    // before the welcome action can reset the root navigator.
+    await page.waitForTimeout(1000);
+    await openPreviewTribes();
     await expect(
       page.getByRole("button", { name: /^Open .* Tribe$/ }),
     ).toHaveCount(6);
@@ -69,7 +95,7 @@ const server = spawn(
     await message.fill("A weekend walk sounds good.");
     await b("Post local message").click();
     await expect(
-      page.getByText("A weekend walk sounds good.", { exact: true }),
+      page.getByRole("main").getByText("A weekend walk sounds good.", { exact: true }),
     ).toBeVisible();
     await expect(message).toHaveValue("");
     await message.fill("draft survives navigation");
@@ -116,9 +142,7 @@ const server = spawn(
     await page.evaluate(() => (Storage.prototype.setItem = window.orig));
     await b("Create local plan").click();
     await expect(
-      page
-        .getByText("Sunset campus walk", { exact: true })
-        .filter({ visible: true }),
+      page.getByRole("main").getByText("Sunset campus walk", { exact: true }),
     ).toBeVisible();
     await scan("detail");
     await page.screenshot({ path: "qa/tribes-detail.png" });
@@ -144,28 +168,8 @@ const server = spawn(
     await expect(message).toHaveValue("draft survives navigation");
     await page.evaluate(() => (Storage.prototype.setItem = window.orig));
     await b("Post local message").click();
-    await page.reload();
-    await expect
-      .poll(
-        async () =>
-          (await page
-            .getByRole("button", { name: "Explore existing UI", exact: true })
-            .isVisible()) ||
-          (await page
-            .getByRole("button", { name: "Edit profile", exact: true })
-            .isVisible()),
-        { timeout: 10000 },
-      )
-      .toBe(true);
-    if (
-      await page
-        .getByRole("button", { name: "Explore existing UI", exact: true })
-        .isVisible()
-    )
-      await page
-        .getByRole("button", { name: "Explore existing UI", exact: true })
-        .click();
-    await b("Browse Tribes").click();
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await openPreviewTribes();
     await b("Open Travel & Trips Tribe").click();
     await expect(
       page.getByText("draft survives navigation", { exact: true }),

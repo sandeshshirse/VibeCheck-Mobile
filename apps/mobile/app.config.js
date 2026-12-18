@@ -13,5 +13,9 @@ module.exports = ({ config }) => {
   const android = { ...(config.android || {}) };
   if (googleServicesFile) android.googleServicesFile = googleServicesFile;
 
-  return { ...config, android, plugins };
+  const baseUrl = process.env.EXPO_WEB_BASE_URL?.trim();
+  const experiments = { ...(config.experiments || {}) };
+  if (baseUrl) experiments.baseUrl = baseUrl;
+
+  return { ...config, android, experiments, plugins };
 };

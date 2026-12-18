@@ -317,6 +317,7 @@ export function EntrySplashScreen({ navigation }: any) {
 }
 export function EntryWelcomeScreen({ navigation }: any) {
   const { go, save } = useEntryNav(navigation);
+  const { ready } = useOnboarding();
   return (
     <EntryFrame
       navigation={navigation}
@@ -332,6 +333,7 @@ export function EntryWelcomeScreen({ navigation }: any) {
       </EntryNote>
       <EntryLink
         label="Explore existing UI"
+        disabled={!ready}
         onPress={async () => {
           if (await save({ stage: "Profile" }))
             navigation.reset({ index: 0, routes: [{ name: "StudentTabs" }] });
